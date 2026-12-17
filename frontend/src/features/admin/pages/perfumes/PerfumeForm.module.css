@@ -1,0 +1,525 @@
+/* Estrutura e cabeçalho */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 24px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #79552c;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: #492819;
+}
+
+.title {
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #492819;
+}
+
+.description {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #51443a;
+}
+
+/* Formulário */
+
+.form,
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 24px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 24px;
+}
+
+.panel {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e5ded5;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(73, 40, 25, 0.03);
+}
+
+.panelHeader {
+  padding: 20px 24px;
+  border-bottom: 1px solid #eee7de;
+}
+
+.panelHeader h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #492819;
+}
+
+.panelHeader p {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #51443a;
+}
+
+/* Campos */
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+}
+
+.fieldsRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+
+.field label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #492819;
+}
+
+.field input,
+.field select,
+.field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #d8c7af;
+  border-radius: 7px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #492819;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #756458;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #b58236;
+  box-shadow: 0 0 0 3px rgba(198, 161, 107, 0.12);
+}
+
+.field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.field select {
+  cursor: pointer;
+}
+
+.field .readOnly {
+  background: #f5f1ec;
+  color: #756458;
+  cursor: default;
+}
+
+/* Aviso de estoque */
+
+.stockNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  background: #f9f6f1;
+  border: 1px solid #e8d5b9;
+  border-radius: 7px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #79552c;
+}
+
+.stockNotice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.stockNotice a {
+  font-weight: 600;
+  color: #79552c;
+  text-decoration: underline;
+}
+
+/* Fotografia */
+
+.imageContent {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.imagePreview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f9f6f1;
+  border: 1px dashed #d8c7af;
+  border-radius: 8px;
+}
+
+.imagePreview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  object-fit: contain;
+}
+
+.imagePlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+  color: #795f45;
+}
+
+.imagePlaceholder span {
+  font-size: 0.9375rem;
+}
+
+.fileInput {
+  display: none;
+}
+
+.imageHint {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: center;
+  color: #51443a;
+}
+
+/* Botões */
+
+.uploadButton,
+.removeButton,
+.primaryButton,
+.cancelButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid #d8c7af;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.uploadButton {
+  background: #f4ebe1;
+  color: #79552c;
+}
+
+.uploadButton:hover {
+  background: #e8d5b9;
+}
+
+.removeButton {
+  background: #ffffff;
+  border-color: #edc7bf;
+  color: #943b2a;
+}
+
+.removeButton:hover {
+  background: #faeae6;
+}
+
+.cancelButton,
+.secondaryButton {
+  background: #ffffff;
+  color: #79552c;
+}
+
+.cancelButton:hover,
+.secondaryButton:hover {
+  background: #f4ebe1;
+}
+
+.secondaryButton {
+  font-size: 0.9375rem;
+}
+
+.primaryButton {
+  padding-inline: 22px;
+  background: linear-gradient(
+    180deg,
+    #ffe2b7,
+    #edbd7b,
+    #d99d49
+  );
+  border-color: #d5a05a;
+  color: #492819;
+}
+
+.primaryButton:hover {
+  background: #8c6635;
+  color: #ffffff;
+}
+
+/* Visibilidade */
+
+.visibilityContent {
+  padding: 20px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.checkboxLabel input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #9c7138;
+  cursor: pointer;
+}
+
+.checkboxLabel strong {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #492819;
+}
+
+.checkboxLabel p {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #51443a;
+}
+
+/* Mensagens */
+
+.error,
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.error {
+  background: #fff2ef;
+  border-color: #edc7bf;
+  color: #943b2a;
+}
+
+.message {
+  background: #f9f6f1;
+  border-color: #e8d5b9;
+  color: #79552c;
+}
+
+.message svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.imageError {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #943b2a;
+}
+
+/* Rodapé */
+
+.formFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #ffffff;
+  border: 1px solid #e5ded5;
+  border-radius: 10px;
+}
+
+.formFooter > span {
+  font-size: 0.9375rem;
+  color: #51443a;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Perfume não encontrado */
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 320px;
+  padding: 24px;
+  text-align: center;
+  color: #492819;
+}
+
+.notFound h2 {
+  font-size: 1.5rem;
+}
+
+.notFound p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #51443a;
+}
+
+/* Acessibilidade */
+
+.backLink:focus-visible,
+.uploadButton:focus-visible,
+.removeButton:focus-visible,
+.primaryButton:focus-visible,
+.cancelButton:focus-visible,
+.secondaryButton:focus-visible,
+.checkboxLabel input:focus-visible,
+.stockNotice a:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 3px;
+}
+
+/* Responsividade */
+
+@media (max-width: 1150px) {
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 18px;
+  }
+
+  .fields {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 950px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .imagePreview {
+    max-width: 340px;
+    align-self: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .page,
+  .form,
+  .sideColumn {
+    gap: 18px;
+  }
+
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .fields,
+  .panelHeader,
+  .imageContent,
+  .visibilityContent,
+  .formFooter {
+    padding: 18px;
+  }
+
+  .formFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footerActions > * {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .fieldsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .footerActions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uploadButton,
+  .removeButton,
+  .primaryButton,
+  .cancelButton,
+  .secondaryButton {
+    transition: none;
+  }
+}

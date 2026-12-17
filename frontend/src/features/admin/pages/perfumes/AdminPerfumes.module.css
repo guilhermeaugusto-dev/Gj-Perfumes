@@ -1,0 +1,579 @@
+/* =========================
+   ESTRUTURA E CABEÇALHO
+========================= */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 24px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.heading,
+.tableFooter,
+.deleteMessage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.title {
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #492819;
+}
+
+.description {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #51443a;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.primaryButton,
+.clearButton,
+.editButton,
+.deleteButton,
+.deleteMessage button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.primaryButton {
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid #d5a05a;
+  border-radius: 8px;
+  background: linear-gradient(
+    180deg,
+    #ffe2b7,
+    #edbd7b,
+    #d99d49
+  );
+  color: #492819;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.primaryButton:not(:disabled):hover {
+  background: #8c6635;
+  color: #ffffff;
+}
+
+.clearButton,
+.deleteMessage button {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #79552c;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.clearButton:hover,
+.deleteMessage button:hover {
+  background: #f4ebe1;
+  color: #492819;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editButton,
+.deleteButton {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid #e5ded5;
+  border-radius: 7px;
+  background: transparent;
+}
+
+.editButton {
+  color: #79552c;
+}
+
+.deleteButton {
+  color: #943b2a;
+}
+
+.editButton:not(:disabled):hover {
+  background: #f4ebe1;
+}
+
+.deleteButton:not(:disabled):hover {
+  background: #faeae6;
+}
+
+.primaryButton:disabled,
+.editButton:disabled,
+.deleteButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================
+   INDICADORES E PAINEL
+========================= */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.summaryItem,
+.panel {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e5ded5;
+  border-radius: 10px;
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+}
+
+.summaryItem span {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #51443a;
+}
+
+.summaryItem strong {
+  font-size: 2.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #492819;
+}
+
+.panel {
+  width: 100%;
+  box-shadow: 0 2px 6px rgba(73, 40, 25, 0.03);
+  overflow: hidden;
+}
+
+/* =========================
+   PESQUISA E FILTROS
+========================= */
+
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px;
+}
+
+.searchInput,
+.select {
+  box-sizing: border-box;
+  min-height: 46px;
+  border: 1px solid #d8c7af;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #492819;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.searchInput {
+  display: flex;
+  align-items: center;
+  flex: 1 1 250px;
+  min-width: 0;
+  gap: 10px;
+  padding-inline: 12px;
+  color: #79552c;
+}
+
+.searchInput svg {
+  flex-shrink: 0;
+}
+
+.searchInput input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #492819;
+  font: inherit;
+}
+
+.searchInput input::placeholder {
+  color: #756458;
+}
+
+.searchInput:focus-within {
+  border-color: #b58236;
+  box-shadow: 0 0 0 3px rgba(198, 161, 107, 0.12);
+}
+
+.select {
+  max-width: 100%;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* =========================
+   TABELA
+========================= */
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead {
+  background: #f9f6f1;
+  border-block: 1px solid #eee7de;
+}
+
+.table th,
+.table td {
+  padding: 14px 12px;
+  line-height: 1.5;
+  vertical-align: middle;
+  color: #492819;
+}
+
+.table th {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table td {
+  font-size: 1rem;
+  border-bottom: 1px solid #eee7de;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 18px;
+}
+
+.table td:nth-child(n + 3) {
+  white-space: nowrap;
+}
+
+.table tbody tr:hover {
+  background: #fefcf9;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================
+   INFORMAÇÕES DO PRODUTO
+========================= */
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 195px;
+}
+
+.productImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 62px;
+  flex-shrink: 0;
+  background: #f4ebe1;
+  border: 1px solid #e8d5b9;
+  border-radius: 6px;
+  overflow: hidden;
+  color: #795f45;
+}
+
+.productImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.productInfo strong {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: #492819;
+}
+
+.productInfo span {
+  font-size: 0.9375rem;
+  color: #51443a;
+}
+
+/* =========================
+   PREÇO E ESTOQUE
+========================= */
+
+.price,
+.stock,
+.zeroStock {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock,
+.zeroStock {
+  font-size: 1.125rem;
+}
+
+.stock {
+  color: #466324;
+}
+
+.zeroStock {
+  color: #943b2a;
+}
+
+/* =========================
+   DISPONIBILIDADE
+========================= */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.disponivel {
+  background: #edf3e6;
+  color: #466324;
+}
+
+.esgotado {
+  background: #faeae6;
+  color: #943b2a;
+}
+
+/* =========================
+   ESTADO VAZIO
+========================= */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 220px;
+  padding: 24px;
+  text-align: center;
+  color: #795f45;
+  white-space: normal;
+}
+
+.empty h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #492819;
+}
+
+.empty p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #51443a;
+}
+
+/* =========================
+   RODAPÉ DA TABELA
+========================= */
+
+.tableFooter {
+  padding: 16px 18px;
+  border-top: 1px solid #eee7de;
+  font-size: 0.9375rem;
+  color: #51443a;
+}
+
+.previewLabel {
+  font-size: 0.875rem;
+  color: #79552c;
+}
+
+/* =========================
+   MENSAGEM DE EXCLUSÃO
+========================= */
+
+.deleteMessage {
+  padding: 14px 18px;
+  background: #f9f6f1;
+  border: 1px solid #e8d5b9;
+  border-radius: 8px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #79552c;
+}
+
+.deleteMessage span {
+  flex: 1;
+  min-width: 0;
+}
+
+.deleteMessage button {
+  flex-shrink: 0;
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+.primaryButton:focus-visible,
+.clearButton:focus-visible,
+.editButton:focus-visible,
+.deleteButton:focus-visible,
+.deleteMessage button:focus-visible,
+.select:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 3px;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 1024px) {
+  .summary {
+    gap: 12px;
+  }
+
+  .summaryItem {
+    padding: 16px;
+  }
+
+  .filters {
+    padding: 16px;
+  }
+
+  .select {
+    flex: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    gap: 18px;
+  }
+
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .summary {
+    gap: 10px;
+  }
+
+  .summaryItem {
+    padding: 14px;
+  }
+
+  .summaryItem strong {
+    font-size: 1.9rem;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .searchInput {
+    grid-column: 1 / -1;
+  }
+
+  .select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tableFooter {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary,
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryItem {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .heading {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .clearButton,
+  .editButton,
+  .deleteButton,
+  .deleteMessage button {
+    transition: none;
+  }
+}

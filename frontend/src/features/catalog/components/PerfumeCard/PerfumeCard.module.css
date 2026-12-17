@@ -1,253 +1,292 @@
-.card {
-  position: relative;
+/* Card principal */
 
+.card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
   min-width: 0;
-
-  background-color: #fefaf4;
-
-  border: 1px solid #c6a16b;
-  border-radius: 12px;
-
+  background: #ffffff;
+  border: 1px solid #e5ded5;
+  border-radius: 8px;
   overflow: hidden;
-
+  color: #492819;
   transition:
-    border-color var(--transition-default),
-    box-shadow var(--transition-default),
-    transform var(--transition-default);
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #c6a16b;
+  box-shadow: 0 8px 24px rgba(73, 40, 25, 0.08);
 }
 
 .cardLink {
   display: flex;
   flex-direction: column;
-
-  height: 100%;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
 }
 
-.card:hover {
-  border-color: #9c7138;
-
-  box-shadow: 0 4px 15px rgba(73, 40, 25, 0.08);
-
-  transform: translateY(-2px);
-}
-
-/* =========================
-   IMAGEM DO PERFUME
-========================= */
+/* Fotografia */
 
 .imageContainer {
   position: relative;
-
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  aspect-ratio: 1.3/ 1;
-
-  background-color: #fefaf4;
-
-  background-image: linear-gradient(
-    135deg,
-    #fefcfb,
-    #f6ebe3
-  );
-
+  aspect-ratio: 1;
+  background: #f9f6f1;
   overflow: hidden;
 }
 
 .image {
+  display: block;
   width: 100%;
   height: 100%;
-
-  object-fit: cover;
-  object-position: center;
-
-  transition: transform var(--transition-default);
+  padding: 16px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
 }
 
 .card:hover .image {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
-
-/* =========================
-   IMAGEM INDISPONÍVEL
-========================= */
 
 .placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
-  width: 100%;
-  height: 100%;
-
-  gap: 8px;
-
-  font-size: 0.75rem;
-  color: var(--color-text-secondary);
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+  color: #795f45;
 }
 
-/* =========================
-   STATUS DO PERFUME
-========================= */
+.placeholder span {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+/* Disponibilidade */
 
 .status {
   position: absolute;
-
-  top: 10px;
-  left: 12px;
-
-  z-index: 1;
-
-  padding: 4px 12px;
-
-  border-radius: 20px;
-
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 5px;
   font-family: var(--font-body);
-  font-size: 0.7rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  line-height: 1.2;
+}
 
-  color: #ffffff;
+.status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .disponivel {
-  background-color: #56752e;
+  background: #edf3e6;
+  color: #466324;
 }
 
 .esgotado {
-  background-color: #943b2a;
+  background: #faeae6;
+  color: #943b2a;
 }
 
-.em_breve {
-  background-color: #966a19;
-}
-
-/* =========================
-   INFORMAÇÕES
-========================= */
+/* Informações do perfume */
 
 .content {
   display: flex;
   flex-direction: column;
-
   flex: 1;
-
-  gap: 4px;
-  padding: 14px 22px 20px;
-
-  background: linear-gradient(
-    180deg,
-    #fefaf4,
-    #fefcfb
-  );
+  gap: 8px;
+  padding: 20px;
 }
-/* Nome */
 
 .name {
+  margin: 0;
   font-family: var(--font-title);
-  font-size: 1.55rem;
+  font-size: 1.7rem;
   font-weight: 600;
-  line-height: 1.15;
-
-  color: #492819;
-
+  line-height: 1.2;
   overflow-wrap: anywhere;
-}
-
-/* Marca */
-
-.brand {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 500;
-
   color: #492819;
 }
 
-/* Preço */
+.details {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #756458;
+}
 
 .price {
   display: block;
-
-  margin-top: 4px;
-
-  font-family: var(--font-title);
-  font-size: 1.55rem;
-  font-weight: 700;
-  line-height: 1.2;
-
-  color: #9c7138;
+  margin-top: 6px;
+  margin-bottom: 10px;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #79552c;
 }
 
 /* Estoque */
 
-.stock {
+.footer {
   margin-top: auto;
-  padding-top: 4px;
-
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 400;
-
-  color: var(--color-text-secondary);
+  padding-top: 12px;
+  border-top: 1px solid #eee7de;
 }
 
-/* =========================
-   ACESSIBILIDADE
-========================= */
+.stock {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
 
-.cardLink:focus-visible {
+.availableStock {
+  color: #466324;
+}
+
+.emptyStock {
+  color: #943b2a;
+}
+
+/* Botão de encomenda */
+
+.orderContainer {
+  padding: 0 20px 20px;
+}
+
+.orderButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  background: #198754;
+  border: 1px solid #198754;
+  border-radius: 7px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.orderButton svg {
+  flex-shrink: 0;
+}
+
+.orderButton:not(:disabled):hover {
+  background: #146c43;
+  border-color: #146c43;
+}
+
+.orderButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Acessibilidade */
+
+.cardLink:focus-visible,
+.orderButton:focus-visible {
   outline: 2px solid #9c7138;
   outline-offset: -3px;
-  border-radius: 12px;
 }
 
-/* =========================
-   TABLETS
-========================= */
-
-@media (max-width: 1024px) {
-  .content {
-    padding: 10px 16px 12px;
-  }
-
-  .name {
-    font-size: 1.4rem;
-  }
-}
-
-/* =========================
-   CELULARES
-========================= */
+/* Responsividade */
 
 @media (max-width: 768px) {
-  .imageContainer {
-    aspect-ratio: 1.3 / 1;
-  }
-
   .content {
-    padding: 10px 12px;
+    padding: 16px;
+    gap: 7px;
   }
 
   .name {
-    font-size: 1.35rem;
+    font-size: 1.5rem;
   }
 
   .price {
+    font-size: 1.125rem;
+  }
+
+  .status {
+    top: 10px;
+    right: 10px;
+  }
+
+  .orderContainer {
+    padding: 0 16px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 12px;
+  }
+
+  .name {
     font-size: 1.4rem;
   }
 
-  .brand {
-    font-size: 0.72rem;
+  .placeholder svg {
+    width: 36px;
+    height: 36px;
   }
 
   .status {
     top: 8px;
-    left: 8px;
+    right: 8px;
+    padding: 5px 8px;
+  }
 
-    padding: 4px 8px;
+  .orderContainer {
+    padding: 0 12px 12px;
+  }
 
-    font-size: 0.65rem;
+  .orderButton {
+    font-size: 0.9375rem;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image,
+  .orderButton {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:hover .image {
+    transform: none;
   }
 }

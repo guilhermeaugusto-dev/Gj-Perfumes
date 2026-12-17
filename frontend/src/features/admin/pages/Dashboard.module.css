@@ -7,6 +7,7 @@
   flex-direction: column;
 
   width: 100%;
+  min-width: 0;
   gap: 24px;
 
   font-family: var(--font-body);
@@ -87,17 +88,6 @@
 
   box-shadow:
     0 2px 6px rgba(73, 40, 25, 0.03);
-
-  transition:
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.indicatorCard:hover {
-  border-color: #c6a16b;
-
-  box-shadow:
-    0 4px 12px rgba(73, 40, 25, 0.06);
 }
 
 .indicatorHeader {
@@ -105,30 +95,28 @@
   align-items: center;
   justify-content: space-between;
 
-  gap: 8px;
+  gap: 10px;
 }
 
 .indicatorTitle {
   font-size: 0.8rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.5;
 
   color: #756458;
 }
-
-/* Ícones */
 
 .iconContainer {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
 
   flex-shrink: 0;
 
-  border-radius: 9px;
+  border-radius: 8px;
 }
 
 .gold {
@@ -141,17 +129,10 @@
   color: #56752e;
 }
 
-.orange {
-  background-color: #fff3df;
-  color: #b58236;
-}
-
 .red {
   background-color: #faeae6;
   color: #943b2a;
 }
-
-/* Valores */
 
 .indicatorValue {
   display: block;
@@ -162,7 +143,7 @@
   font-weight: 600;
   line-height: 1.2;
 
-  font-variant-numeric: lining-nums tabular-nums;
+  font-variant-numeric: tabular-nums;
 
   color: #492819;
 }
@@ -231,7 +212,7 @@
   margin-top: 7px;
 
   font-size: 0.75rem;
-  line-height: 1.5;
+  line-height: 1.6;
 
   color: #756458;
 }
@@ -247,7 +228,7 @@
 
   gap: 32px;
 
-  min-height: 220px;
+  min-height: 250px;
   padding-block: 24px;
 }
 
@@ -282,6 +263,8 @@
   font-size: 2rem;
   font-weight: 600;
 
+  font-variant-numeric: tabular-nums;
+
   color: #492819;
 }
 
@@ -292,7 +275,7 @@
 }
 
 /* =========================
-   LEGENDA DO GRÁFICO
+   LEGENDA
 ========================= */
 
 .legend {
@@ -340,27 +323,133 @@
   background-color: #56752e;
 }
 
-.incomingDot {
-  background-color: #d6ad6e;
-}
-
 .soldOutDot {
   background-color: #943b2a;
+}
+
+/* =========================
+   AÇÕES RÁPIDAS
+========================= */
+
+.quickActions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.actionLink {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 14px;
+
+  background-color: #fefcf9;
+
+  border: 1px solid #e5ded5;
+  border-radius: 8px;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.actionLink:hover {
+  background-color: #f4ebe1;
+
+  border-color: #c6a16b;
+}
+
+.actionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background-color: #f4ebe1;
+
+  border-radius: 8px;
+
+  color: #9c7138;
+}
+
+.actionInfo {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 5px;
+}
+
+.actionInfo strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  color: #492819;
+}
+
+.actionInfo span {
+  font-size: 0.7rem;
+  line-height: 1.5;
+
+  color: #756458;
+}
+
+.actionArrow {
+  flex-shrink: 0;
+
+  color: #9c7138;
+}
+
+/* =========================
+   CABEÇALHO DO ESTOQUE
+========================= */
+
+.stockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.viewStock {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  color: #9c7138;
+}
+
+.viewStock:hover {
+  color: #492819;
 }
 
 /* =========================
    ALERTAS DE ESTOQUE
 ========================= */
 
-.alertIcon {
-  color: #b58236;
-}
-
 .stockList {
   display: flex;
   flex-direction: column;
 
-  max-height: 300px;
+  max-height: 350px;
 
   overflow-y: auto;
 }
@@ -369,7 +458,7 @@
   display: flex;
   align-items: center;
 
-  gap: 12px;
+  gap: 14px;
 
   padding-block: 18px;
 }
@@ -383,8 +472,8 @@
   align-items: center;
   justify-content: center;
 
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
 
   flex-shrink: 0;
 
@@ -420,22 +509,24 @@
   color: #756458;
 }
 
-/* Status */
+/* =========================
+   STATUS
+========================= */
 
 .status {
   flex-shrink: 0;
 
-  padding: 6px 10px;
+  padding: 7px 12px;
 
   border-radius: 6px;
 
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
 
   white-space: nowrap;
 }
 
-.incoming {
+.lowStock {
   background-color: #fff3df;
 
   color: #966a19;
@@ -448,7 +539,7 @@
 }
 
 /* =========================
-   ESTADOS VAZIOS
+   ESTADO VAZIO
 ========================= */
 
 .empty {
@@ -457,21 +548,21 @@
   align-items: center;
   justify-content: center;
 
-  min-height: 160px;
-  padding: 24px 12px;
+  gap: 12px;
 
-  gap: 10px;
+  min-height: 180px;
+  padding: 24px;
 
   text-align: center;
 
-  color: #a99479;
+  color: #56752e;
 }
 
 .empty p {
   font-size: 0.85rem;
   font-weight: 500;
 
-  color: #756458;
+  color: #492819;
 }
 
 .empty span {
@@ -479,6 +570,16 @@
   line-height: 1.5;
 
   color: #756458;
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+.actionLink:focus-visible,
+.viewStock:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 3px;
 }
 
 /* =========================
@@ -545,7 +646,6 @@
 
   .indicatorCard {
     min-height: 150px;
-
     padding: 14px;
   }
 
@@ -558,8 +658,8 @@
   }
 
   .iconContainer {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
 
   .iconContainer svg {
@@ -583,10 +683,6 @@
 @media (max-width: 480px) {
   .indicatorHeader {
     flex-direction: column-reverse;
-  }
-
-  .indicatorTitle {
-    font-size: 0.75rem;
   }
 
   .indicatorValue {
@@ -613,8 +709,8 @@
   }
 
   .stockIcon {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
 
   .stockInfo strong {
@@ -622,14 +718,251 @@
   }
 
   .status {
-    padding: 5px 7px;
+    padding: 6px 8px;
 
     font-size: 0.65rem;
+  }
+
+  .actionInfo span {
+    font-size: 0.65rem;
+  }
+
+  .actionLink {
+    padding: 10px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .indicatorCard {
+  .actionLink {
     transition: none;
+  }
+}
+/* =========================
+   MELHORIA DE LEGIBILIDADE
+========================= */
+
+/* Cabeçalho */
+
+.title {
+  font-size: 2.3rem;
+  font-weight: 600;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.previewLabel {
+  font-size: 0.85rem;
+}
+
+/* Cards de indicadores */
+
+.indicatorCard {
+  min-height: 180px;
+  padding: 22px;
+}
+
+.indicatorTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.indicatorValue {
+  font-size: 2.6rem;
+  font-weight: 600;
+}
+
+.indicatorDescription {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Ícones dos indicadores */
+
+.iconContainer {
+  width: 48px;
+  height: 48px;
+}
+
+/* Painéis */
+
+.panel {
+  padding: 26px;
+}
+
+.panelTitle {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.panelDescription {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Gráfico */
+
+.chartCenter strong {
+  font-size: 2.4rem;
+}
+
+.chartCenter span {
+  font-size: 0.95rem;
+}
+
+.legendItem {
+  font-size: 1rem;
+}
+
+.legendItem strong {
+  font-size: 1.15rem;
+}
+
+/* Ações rápidas */
+
+.actionLink {
+  padding: 16px;
+  gap: 16px;
+}
+
+.actionIcon {
+  width: 48px;
+  height: 48px;
+}
+
+.actionInfo strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.actionInfo span {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Alertas de estoque */
+
+.stockItem {
+  padding-block: 20px;
+}
+
+.stockInfo strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.stockInfo span {
+  font-size: 0.9rem;
+}
+
+.stockIcon {
+  width: 48px;
+  height: 48px;
+}
+
+.status {
+  font-size: 0.9rem;
+  padding: 9px 14px;
+}
+
+.viewStock {
+  font-size: 0.95rem;
+}
+
+/* Estado vazio */
+
+.empty p {
+  font-size: 1rem;
+}
+
+.empty span {
+  font-size: 0.9rem;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 1400px) {
+  .indicatorCard {
+    padding: 18px;
+  }
+
+  .indicatorTitle {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .indicatorCard {
+    min-height: 170px;
+    padding: 16px;
+  }
+
+  .indicatorValue {
+    font-size: 2.2rem;
+  }
+
+  .indicatorDescription {
+    font-size: 0.9rem;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .panelTitle {
+    font-size: 1.2rem;
+  }
+
+  .actionInfo strong {
+    font-size: 1rem;
+  }
+
+  .actionInfo span {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .indicators {
+    grid-template-columns: 1fr;
+  }
+
+  .indicatorHeader {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .indicatorCard {
+    min-height: 150px;
+  }
+
+  .stockInfo strong {
+    font-size: 1rem;
+  }
+
+  .stockInfo span {
+    font-size: 0.9rem;
+  }
+
+  .status {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+  }
+
+  .actionLink {
+    padding: 12px;
   }
 }

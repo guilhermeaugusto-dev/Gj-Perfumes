@@ -1,12 +1,13 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import {
+  Link,
+  NavLink,
+  Outlet,
+} from 'react-router-dom';
 
 import {
   LayoutDashboard,
   Package,
   Boxes,
-  Truck,
-  ShoppingBag,
-  History,
   ExternalLink,
   LogIn,
   UserRound,
@@ -19,37 +20,16 @@ const navigation = [
     label: 'Dashboard',
     path: '',
     icon: LayoutDashboard,
-    enabled: true,
   },
   {
     label: 'Perfumes',
     path: 'perfumes',
     icon: Package,
-    enabled: true,
   },
   {
     label: 'Estoque',
     path: 'estoque',
     icon: Boxes,
-    enabled: false,
-  },
-  {
-    label: 'A caminho',
-    path: 'reposicoes',
-    icon: Truck,
-    enabled: false,
-  },
-  {
-    label: 'Vendas',
-    path: 'vendas',
-    icon: ShoppingBag,
-    enabled: false,
-  },
-  {
-    label: 'Histórico',
-    path: 'historico',
-    icon: History,
-    enabled: false,
   },
 ];
 
@@ -61,9 +41,10 @@ export default function AdminLayout() {
 
       <aside className={styles.sidebar}>
 
-        {/* Logo provisória */}
+        {/* Identidade visual */}
 
         <div className={styles.brand}>
+
           <span className={styles.logoTitle}>
             GJ
           </span>
@@ -75,35 +56,24 @@ export default function AdminLayout() {
           <span className={styles.brandDescription}>
             ADMINISTRAÇÃO
           </span>
+
         </div>
 
         <div className={styles.divider} />
 
-        {/* Navegação */}
+        {/* Navegação administrativa */}
 
         <nav
           className={styles.navigation}
           aria-label="Menu administrativo"
         >
+
           <span className={styles.navTitle}>
             Gerenciamento
           </span>
 
           {navigation.map((item) => {
             const Icon = item.icon;
-
-            if (!item.enabled) {
-              return (
-                <span
-                  key={item.label}
-                  className={`${styles.navLink} ${styles.disabled}`}
-                  aria-disabled="true"
-                >
-                  <Icon size={20} />
-                  {item.label}
-                </span>
-              );
-            }
 
             return (
               <NavLink
@@ -113,19 +83,22 @@ export default function AdminLayout() {
                     ? `/admin/preview/${item.path}`
                     : '/admin/preview'
                 }
-                end
+                end={!item.path}
                 className={({ isActive }) =>
                   `${styles.navLink} ${
                     isActive ? styles.active : ''
                   }`
                 }
               >
+
                 <Icon size={20} />
 
                 <span>{item.label}</span>
+
               </NavLink>
             );
           })}
+
         </nav>
 
         {/* Links inferiores */}
@@ -140,18 +113,22 @@ export default function AdminLayout() {
             target="_blank"
             rel="noopener noreferrer"
           >
+
             <ExternalLink size={19} />
 
             <span>Ver catálogo</span>
+
           </Link>
 
           <Link
             to="/admin/login"
             className={styles.navLink}
           >
+
             <LogIn size={19} />
 
             <span>Voltar ao login</span>
+
           </Link>
 
         </div>
@@ -162,23 +139,28 @@ export default function AdminLayout() {
 
       <div className={styles.main}>
 
-        {/* Cabeçalho administrativo */}
+        {/* Cabeçalho */}
 
         <header className={styles.header}>
 
           <div className={styles.headerInfo}>
+
             <h1 className={styles.headerTitle}>
               Painel administrativo
             </h1>
 
             <p className={styles.headerDescription}>
-              Gerenciamento da GJ Parfums
+              Gerenciamento do catálogo GJ Parfums
             </p>
+
           </div>
+
+          {/* Perfil */}
 
           <div className={styles.profile}>
 
             <div className={styles.profileInfo}>
+
               <span className={styles.profileName}>
                 Desenvolvimento
               </span>
@@ -186,20 +168,25 @@ export default function AdminLayout() {
               <span className={styles.profileRole}>
                 Visualização da interface
               </span>
+
             </div>
 
             <div className={styles.avatar}>
+
               <UserRound size={22} />
+
             </div>
 
           </div>
 
         </header>
 
-        {/* Conteúdo das páginas administrativas */}
+        {/* Conteúdo das páginas */}
 
         <main className={styles.content}>
+
           <Outlet />
+
         </main>
 
       </div>

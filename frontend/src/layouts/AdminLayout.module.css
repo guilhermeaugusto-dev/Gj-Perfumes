@@ -184,17 +184,6 @@
   background-color: #e5bd80;
 }
 
-/* Páginas ainda não implementadas */
-
-.disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-
-/* =========================
-   RODAPÉ DO MENU
-========================= */
-
 .sidebarFooter {
   display: flex;
   flex-direction: column;

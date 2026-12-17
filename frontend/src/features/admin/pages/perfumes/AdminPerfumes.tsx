@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import {
   Plus,
@@ -10,19 +11,19 @@ import {
   X,
 } from 'lucide-react';
 
+import type { Perfume } from '../../../catalog/types/perfume';
+
+import DeletePerfumeModal from '../../components/DeletePerfumeModal/DeletePerfumeModal';
+
 import { perfumesMock } from '../../../../mocks/perfumes.mock';
 
 import { formatCurrency } from '../../../../utils/formatCurrency';
 
-import { getPerfumeStatus } from '../../../catalog/utils/getPerfumeStatus';
-
 import styles from './AdminPerfumes.module.css';
 
-const statusLabels = {
-  disponivel: 'Disponível',
-  em_breve: 'Em breve',
-  esgotado: 'Esgotado',
-};
+/* =========================
+   NORMALIZAR PESQUISA
+========================= */
 
 function normalizeText(value: string) {
   return value
@@ -33,14 +34,39 @@ function normalizeText(value: string) {
 }
 
 export default function AdminPerfumes() {
+  /* =========================
+     ESTADOS
+  ========================= */
+
+  const [perfumes, setPerfumes] =
+    useState<Perfume[]>(() => [...perfumesMock]);
+
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [brand, setBrand] = useState('');
   const [status, setStatus] = useState('');
 
-  const perfumes = perfumesMock;
+  const [selectedPerfume, setSelectedPerfume] =
+    useState<Perfume | null>(null);
 
-  /* Marcas disponíveis */
+  const [deleteMessage, setDeleteMessage] =
+    useState('');
+
+  /* =========================
+     INDICADORES
+  ========================= */
+
+  const totalMasculinos = perfumes.filter(
+    (perfume) => perfume.categoria === 'masculino'
+  ).length;
+
+  const totalFemininos = perfumes.filter(
+    (perfume) => perfume.categoria === 'feminino'
+  ).length;
+
+  /* =========================
+     MARCAS
+  ========================= */
 
   const brands = [
     ...new Set(
@@ -48,11 +74,13 @@ export default function AdminPerfumes() {
     ),
   ].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
-  /* Filtragem dos perfumes */
+  /* =========================
+     FILTROS
+  ========================= */
+
+  const normalizedSearch = normalizeText(search);
 
   const filteredPerfumes = perfumes.filter((perfume) => {
-    const normalizedSearch = normalizeText(search);
-
     const matchesSearch =
       normalizeText(perfume.nome).includes(normalizedSearch) ||
       normalizeText(perfume.marca).includes(normalizedSearch);
@@ -63,8 +91,13 @@ export default function AdminPerfumes() {
     const matchesBrand =
       !brand || perfume.marca === brand;
 
+    const perfumeStatus =
+      perfume.quantidade > 0
+        ? 'disponivel'
+        : 'esgotado';
+
     const matchesStatus =
-      !status || getPerfumeStatus(perfume) === status;
+      !status || perfumeStatus === status;
 
     return (
       matchesSearch &&
@@ -85,6 +118,49 @@ export default function AdminPerfumes() {
     setStatus('');
   }
 
+  /* =========================
+     EXCLUSÃO
+  ========================= */
+
+  function handleOpenDeleteModal(perfume: Perfume) {
+    setDeleteMessage('');
+    setSelectedPerfume(perfume);
+  }
+
+  function handleCloseDeleteModal() {
+    setSelectedPerfume(null);
+  }
+
+  function handleDeleteConfirm(perfume: Perfume) {
+    /*
+      Exclusão temporária.
+
+      Posteriormente, a exclusão será
+      realizada através do back-end.
+    */
+
+    const updatedPerfumes = perfumes.filter(
+      (item) => item.id !== perfume.id
+    );
+
+    setPerfumes(updatedPerfumes);
+
+    if (
+      brand &&
+      !updatedPerfumes.some(
+        (item) => item.marca === brand
+      )
+    ) {
+      setBrand('');
+    }
+
+    setDeleteMessage(
+      `${perfume.nome} foi removido temporariamente da listagem.`
+    );
+
+    setSelectedPerfume(null);
+  }
+
   return (
     <section className={styles.page}>
 
@@ -98,22 +174,39 @@ export default function AdminPerfumes() {
           </h2>
 
           <p className={styles.description}>
-            Gerencie os perfumes do seu catálogo.
+            Gerencie os produtos do seu catálogo.
           </p>
         </div>
 
-        <button
-          type="button"
+        <Link
+          to="novo"
           className={styles.primaryButton}
-          disabled
-          title="Cadastro ainda não implementado"
         >
-          <Plus size={19} />
+          <Plus size={22} />
 
           Novo perfume
-        </button>
+        </Link>
 
       </div>
+
+      {/* Mensagem de exclusão */}
+
+      {deleteMessage && (
+        <div
+          className={styles.deleteMessage}
+          role="status"
+        >
+          <span>{deleteMessage}</span>
+
+          <button
+            type="button"
+            onClick={() => setDeleteMessage('')}
+            aria-label="Fechar mensagem"
+          >
+            <X size={20} />
+          </button>
+        </div>
+      )}
 
       {/* Indicadores */}
 
@@ -128,27 +221,13 @@ export default function AdminPerfumes() {
         <div className={styles.summaryItem}>
           <span>Masculinos</span>
 
-          <strong>
-            {
-              perfumes.filter(
-                (item) =>
-                  item.categoria === 'masculino'
-              ).length
-            }
-          </strong>
+          <strong>{totalMasculinos}</strong>
         </div>
 
         <div className={styles.summaryItem}>
           <span>Femininos</span>
 
-          <strong>
-            {
-              perfumes.filter(
-                (item) =>
-                  item.categoria === 'feminino'
-              ).length
-            }
-          </strong>
+          <strong>{totalFemininos}</strong>
         </div>
 
       </div>
@@ -161,8 +240,14 @@ export default function AdminPerfumes() {
 
         <div className={styles.filters}>
 
+          {/* Pesquisa */}
+
           <div className={styles.searchInput}>
-            <Search size={19} aria-hidden="true" />
+
+            <Search
+              size={21}
+              aria-hidden="true"
+            />
 
             <input
               type="search"
@@ -173,7 +258,10 @@ export default function AdminPerfumes() {
                 setSearch(event.target.value)
               }
             />
+
           </div>
+
+          {/* Categoria */}
 
           <select
             className={styles.select}
@@ -194,7 +282,10 @@ export default function AdminPerfumes() {
             <option value="feminino">
               Femininos
             </option>
+
           </select>
+
+          {/* Marca */}
 
           <select
             className={styles.select}
@@ -209,11 +300,17 @@ export default function AdminPerfumes() {
             </option>
 
             {brands.map((item) => (
-              <option key={item} value={item}>
+              <option
+                key={item}
+                value={item}
+              >
                 {item}
               </option>
             ))}
+
           </select>
+
+          {/* Disponibilidade */}
 
           <select
             className={styles.select}
@@ -231,14 +328,13 @@ export default function AdminPerfumes() {
               Disponível
             </option>
 
-            <option value="em_breve">
-              Em breve
-            </option>
-
             <option value="esgotado">
               Esgotado
             </option>
+
           </select>
+
+          {/* Limpar filtros */}
 
           {hasFilters && (
             <button
@@ -246,7 +342,8 @@ export default function AdminPerfumes() {
               className={styles.clearButton}
               onClick={clearFilters}
             >
-              <X size={16} />
+              <X size={18} />
+
               Limpar
             </button>
           )}
@@ -269,7 +366,6 @@ export default function AdminPerfumes() {
                 <th scope="col">Volume</th>
                 <th scope="col">Preço</th>
                 <th scope="col">Estoque</th>
-                <th scope="col">A caminho</th>
                 <th scope="col">Status</th>
                 <th scope="col">Ações</th>
               </tr>
@@ -278,16 +374,19 @@ export default function AdminPerfumes() {
             <tbody>
 
               {filteredPerfumes.map((perfume) => {
-                const perfumeStatus =
-                  getPerfumeStatus(perfume);
+                const isAvailable =
+                  perfume.quantidade > 0;
 
                 return (
                   <tr key={perfume.id}>
 
-                    {/* Perfume */}
+                    {/* Produto */}
 
                     <td>
+
                       <div className={styles.product}>
+
+                        {/* Fotografia */}
 
                         <div className={styles.productImage}>
 
@@ -299,12 +398,14 @@ export default function AdminPerfumes() {
                             />
                           ) : (
                             <ImageOff
-                              size={20}
+                              size={24}
                               strokeWidth={1.4}
                             />
                           )}
 
                         </div>
+
+                        {/* Nome e marca */}
 
                         <div className={styles.productInfo}>
 
@@ -319,6 +420,7 @@ export default function AdminPerfumes() {
                         </div>
 
                       </div>
+
                     </td>
 
                     {/* Categoria */}
@@ -346,20 +448,12 @@ export default function AdminPerfumes() {
                     <td>
                       <span
                         className={
-                          perfume.quantidade === 0
-                            ? styles.zeroStock
-                            : styles.stock
+                          isAvailable
+                            ? styles.stock
+                            : styles.zeroStock
                         }
                       >
                         {perfume.quantidade}
-                      </span>
-                    </td>
-
-                    {/* Produtos a caminho */}
-
-                    <td>
-                      <span className={styles.incoming}>
-                        {perfume.quantidadePrevista}
                       </span>
                     </td>
 
@@ -368,39 +462,52 @@ export default function AdminPerfumes() {
                     <td>
                       <span
                         className={`${styles.status} ${
-                          styles[perfumeStatus]
+                          isAvailable
+                            ? styles.disponivel
+                            : styles.esgotado
                         }`}
                       >
-                        {statusLabels[perfumeStatus]}
+                        {isAvailable
+                          ? 'Disponível'
+                          : 'Esgotado'}
                       </span>
                     </td>
 
                     {/* Ações */}
 
                     <td>
+
                       <div className={styles.actions}>
 
-                        <button
-                          type="button"
+                        {/* Editar */}
+
+                        <Link
+                          to={`${encodeURIComponent(
+                            perfume.id
+                          )}/editar`}
                           className={styles.editButton}
                           aria-label={`Editar ${perfume.nome}`}
-                          title="Edição ainda não implementada"
-                          disabled
+                          title="Editar perfume"
                         >
-                          <Pencil size={17} />
-                        </button>
+                          <Pencil size={20} />
+                        </Link>
+
+                        {/* Excluir */}
 
                         <button
                           type="button"
                           className={styles.deleteButton}
                           aria-label={`Excluir ${perfume.nome}`}
-                          title="Exclusão ainda não implementada"
-                          disabled
+                          title="Excluir perfume"
+                          onClick={() =>
+                            handleOpenDeleteModal(perfume)
+                          }
                         >
-                          <Trash2 size={17} />
+                          <Trash2 size={20} />
                         </button>
 
                       </div>
+
                     </td>
 
                   </tr>
@@ -411,7 +518,8 @@ export default function AdminPerfumes() {
 
               {filteredPerfumes.length === 0 && (
                 <tr>
-                  <td colSpan={8}>
+
+                  <td colSpan={7}>
 
                     <div className={styles.empty}>
 
@@ -421,12 +529,15 @@ export default function AdminPerfumes() {
                       />
 
                       <h3>
-                        Nenhum perfume encontrado
+                        {perfumes.length === 0
+                          ? 'Nenhum perfume cadastrado'
+                          : 'Nenhum perfume encontrado'}
                       </h3>
 
                       <p>
-                        Tente alterar os filtros
-                        ou o termo pesquisado.
+                        {perfumes.length === 0
+                          ? 'Adicione um perfume ao catálogo.'
+                          : 'Tente alterar os filtros ou o termo pesquisado.'}
                       </p>
 
                       {hasFilters && (
@@ -439,9 +550,21 @@ export default function AdminPerfumes() {
                         </button>
                       )}
 
+                      {perfumes.length === 0 && (
+                        <Link
+                          to="novo"
+                          className={styles.primaryButton}
+                        >
+                          <Plus size={19} />
+
+                          Novo perfume
+                        </Link>
+                      )}
+
                     </div>
 
                   </td>
+
                 </tr>
               )}
 
@@ -454,6 +577,7 @@ export default function AdminPerfumes() {
         {/* Rodapé da tabela */}
 
         <div className={styles.tableFooter}>
+
           <span>
             Exibindo {filteredPerfumes.length} de{' '}
             {perfumes.length} perfumes
@@ -462,9 +586,20 @@ export default function AdminPerfumes() {
           <span className={styles.previewLabel}>
             Dados de demonstração
           </span>
+
         </div>
 
       </div>
+
+      {/* Modal de exclusão */}
+
+      {selectedPerfume && (
+        <DeletePerfumeModal
+          perfume={selectedPerfume}
+          onClose={handleCloseDeleteModal}
+          onConfirm={handleDeleteConfirm}
+        />
+      )}
 
     </section>
   );

@@ -1,23 +1,23 @@
+import { Link } from 'react-router-dom';
+
 import {
   Package,
   Boxes,
-  Truck,
   PackageX,
+  CheckCircle,
   AlertTriangle,
-  History,
-  ShoppingBag,
+  Plus,
+  ChevronRight,
 } from 'lucide-react';
 
 import { perfumesMock } from '../../../mocks/perfumes.mock';
 
-import { getPerfumeStatus } from '../../catalog/utils/getPerfumeStatus';
-
 import styles from './Dashboard.module.css';
+
+const LOW_STOCK_LIMIT = 3;
 
 export default function Dashboard() {
   const perfumes = perfumesMock;
-
-  /* Indicadores */
 
   const totalPerfumes = perfumes.length;
 
@@ -26,27 +26,13 @@ export default function Dashboard() {
     0
   );
 
-  const totalPrevisto = perfumes.reduce(
-    (total, perfume) => total + perfume.quantidadePrevista,
-    0
-  );
-
   const disponiveis = perfumes.filter(
-    (perfume) =>
-      getPerfumeStatus(perfume) === 'disponivel'
+    (perfume) => perfume.quantidade > 0
   ).length;
 
   const esgotados = perfumes.filter(
-    (perfume) =>
-      getPerfumeStatus(perfume) === 'esgotado'
+    (perfume) => perfume.quantidade === 0
   ).length;
-
-  const emBreve = perfumes.filter(
-    (perfume) =>
-      getPerfumeStatus(perfume) === 'em_breve'
-  ).length;
-
-  /* Cards de indicadores */
 
   const indicators = [
     {
@@ -59,50 +45,78 @@ export default function Dashboard() {
     {
       title: 'Unidades em estoque',
       value: totalEstoque,
-      description: 'Unidades disponíveis para venda',
+      description: 'Total de unidades disponíveis',
       icon: Boxes,
-      color: styles.green,
+      color: styles.gold,
     },
     {
-      title: 'Unidades a caminho',
-      value: totalPrevisto,
-      description: 'Aguardando reposição',
-      icon: Truck,
-      color: styles.orange,
+      title: 'Perfumes disponíveis',
+      value: disponiveis,
+      description: 'Produtos com estoque disponível',
+      icon: CheckCircle,
+      color: styles.green,
     },
     {
       title: 'Perfumes esgotados',
       value: esgotados,
-      description: 'Sem estoque ou reposição prevista',
+      description: 'Produtos sem estoque',
       icon: PackageX,
       color: styles.red,
     },
   ];
 
-  /* Gráfico de disponibilidade */
+  /* =========================
+     GRÁFICO
+  ========================= */
 
   const percentualDisponiveis = totalPerfumes
     ? (disponiveis / totalPerfumes) * 100
     : 0;
 
-  const percentualEmBreve = totalPerfumes
-    ? (emBreve / totalPerfumes) * 100
-    : 0;
-
   const chartBackground = totalPerfumes
     ? `conic-gradient(
         #56752e 0% ${percentualDisponiveis}%,
-        #d6ad6e ${percentualDisponiveis}%
-        ${percentualDisponiveis + percentualEmBreve}%,
-        #943b2a ${percentualDisponiveis + percentualEmBreve}% 100%
+        #943b2a ${percentualDisponiveis}% 100%
       )`
     : '#eee7de';
 
-  /* Perfumes que precisam de atenção */
+  /* =========================
+     ALERTAS DE ESTOQUE
+  ========================= */
 
-  const stockAlerts = perfumes.filter(
-    (perfume) => perfume.quantidade === 0
-  );
+  const stockAlerts = perfumes
+    .filter(
+      (perfume) =>
+        perfume.quantidade <= LOW_STOCK_LIMIT
+    )
+    .sort(
+      (a, b) => a.quantidade - b.quantidade
+    );
+
+  /* =========================
+     AÇÕES RÁPIDAS
+  ========================= */
+
+  const quickActions = [
+    {
+      title: 'Cadastrar perfume',
+      description: 'Adicionar um produto ao catálogo',
+      path: '/admin/preview/perfumes/novo',
+      icon: Plus,
+    },
+    {
+      title: 'Gerenciar perfumes',
+      description: 'Consultar e editar os produtos',
+      path: '/admin/preview/perfumes',
+      icon: Package,
+    },
+    {
+      title: 'Atualizar estoque',
+      description: 'Adicionar ou retirar unidades',
+      path: '/admin/preview/estoque',
+      icon: Boxes,
+    },
+  ];
 
   return (
     <section className={styles.dashboard}>
@@ -110,20 +124,21 @@ export default function Dashboard() {
       {/* Cabeçalho */}
 
       <div className={styles.heading}>
+
         <div>
           <h2 className={styles.title}>
             Dashboard
           </h2>
 
           <p className={styles.description}>
-            Acompanhe os principais indicadores
-            da sua perfumaria.
+            Acompanhe a situação do seu catálogo.
           </p>
         </div>
 
         <span className={styles.previewLabel}>
           Dados de demonstração
         </span>
+
       </div>
 
       {/* Indicadores */}
@@ -138,6 +153,7 @@ export default function Dashboard() {
               key={indicator.title}
               className={styles.indicatorCard}
             >
+
               <div className={styles.indicatorHeader}>
 
                 <span className={styles.indicatorTitle}>
@@ -166,15 +182,16 @@ export default function Dashboard() {
 
       </div>
 
-      {/* Situação do catálogo e estoque */}
+      {/* Disponibilidade e ações rápidas */}
 
       <div className={styles.panels}>
 
-        {/* Gráfico */}
+        {/* Gráfico de disponibilidade */}
 
         <article className={styles.panel}>
 
           <div className={styles.panelHeader}>
+
             <h3 className={styles.panelTitle}>
               Situação do catálogo
             </h3>
@@ -182,6 +199,7 @@ export default function Dashboard() {
             <p className={styles.panelDescription}>
               Distribuição dos perfumes por disponibilidade.
             </p>
+
           </div>
 
           <div className={styles.chartContent}>
@@ -191,15 +209,18 @@ export default function Dashboard() {
               style={{ background: chartBackground }}
               aria-hidden="true"
             >
+
               <div className={styles.chartCenter}>
                 <strong>{totalPerfumes}</strong>
                 <span>Perfumes</span>
               </div>
+
             </div>
 
             <div className={styles.legend}>
 
               <div className={styles.legendItem}>
+
                 <span
                   className={`${styles.dot} ${styles.availableDot}`}
                 />
@@ -207,19 +228,11 @@ export default function Dashboard() {
                 <span>Disponíveis</span>
 
                 <strong>{disponiveis}</strong>
+
               </div>
 
               <div className={styles.legendItem}>
-                <span
-                  className={`${styles.dot} ${styles.incomingDot}`}
-                />
 
-                <span>Em breve</span>
-
-                <strong>{emBreve}</strong>
-              </div>
-
-              <div className={styles.legendItem}>
                 <span
                   className={`${styles.dot} ${styles.soldOutDot}`}
                 />
@@ -227,135 +240,174 @@ export default function Dashboard() {
                 <span>Esgotados</span>
 
                 <strong>{esgotados}</strong>
+
               </div>
 
             </div>
+
           </div>
+
         </article>
 
-        {/* Alertas de estoque */}
+        {/* Ações rápidas */}
 
         <article className={styles.panel}>
 
           <div className={styles.panelHeader}>
 
             <h3 className={styles.panelTitle}>
-              <AlertTriangle
-                size={20}
-                className={styles.alertIcon}
-              />
-
-              Atenção ao estoque
+              Ações rápidas
             </h3>
 
             <p className={styles.panelDescription}>
-              Perfumes que estão sem unidades disponíveis.
+              Acesse as principais funcionalidades.
             </p>
 
           </div>
 
-          <div className={styles.stockList}>
+          <div className={styles.quickActions}>
 
-            {stockAlerts.length === 0 ? (
-              <div className={styles.empty}>
-                <Boxes size={32} strokeWidth={1.4} />
+            {quickActions.map((action) => {
+              const Icon = action.icon;
 
-                <p>Nenhum alerta de estoque.</p>
-              </div>
-            ) : (
-              stockAlerts.map((perfume) => (
-                <div
-                  key={perfume.id}
-                  className={styles.stockItem}
+              return (
+                <Link
+                  key={action.path}
+                  to={action.path}
+                  className={styles.actionLink}
                 >
 
-                  <div className={styles.stockIcon}>
-                    <Package size={22} strokeWidth={1.6} />
+                  <div className={styles.actionIcon}>
+                    <Icon size={21} strokeWidth={1.8} />
                   </div>
 
-                  <div className={styles.stockInfo}>
-                    <strong>{perfume.nome}</strong>
+                  <div className={styles.actionInfo}>
 
-                    <span>{perfume.marca}</span>
+                    <strong>{action.title}</strong>
+
+                    <span>{action.description}</span>
+
                   </div>
 
-                  <span
-                    className={`${styles.status} ${
-                      perfume.quantidadePrevista > 0
-                        ? styles.incoming
-                        : styles.soldOut
-                    }`}
-                  >
-                    {perfume.quantidadePrevista > 0
-                      ? `${perfume.quantidadePrevista} a caminho`
-                      : 'Esgotado'}
+                  <ChevronRight
+                    size={19}
+                    className={styles.actionArrow}
+                  />
+
+                </Link>
+              );
+            })}
+
+          </div>
+
+        </article>
+
+      </div>
+
+      {/* Alertas de estoque */}
+
+      <article className={styles.panel}>
+
+        <div className={styles.panelHeader}>
+
+          <div className={styles.stockHeader}>
+
+            <div>
+
+              <h3 className={styles.panelTitle}>
+                <AlertTriangle size={20} />
+
+                Atenção ao estoque
+              </h3>
+
+              <p className={styles.panelDescription}>
+                Perfumes esgotados ou com até{' '}
+                {LOW_STOCK_LIMIT} unidades disponíveis.
+              </p>
+
+            </div>
+
+            <Link
+              to="/admin/preview/estoque"
+              className={styles.viewStock}
+            >
+              Ver estoque
+
+              <ChevronRight size={17} />
+            </Link>
+
+          </div>
+
+        </div>
+
+        <div className={styles.stockList}>
+
+          {stockAlerts.length === 0 ? (
+
+            <div className={styles.empty}>
+
+              <CheckCircle size={36} strokeWidth={1.4} />
+
+              <p>Nenhum alerta de estoque.</p>
+
+              <span>
+                {perfumes.length === 0
+                  ? 'Nenhum perfume cadastrado.'
+                  : 'Todos os perfumes possuem estoque suficiente.'}
+              </span>
+
+            </div>
+
+          ) : (
+
+            stockAlerts.map((perfume) => (
+
+              <div
+                key={perfume.id}
+                className={styles.stockItem}
+              >
+
+                <div className={styles.stockIcon}>
+                  <Package size={22} strokeWidth={1.6} />
+                </div>
+
+                <div className={styles.stockInfo}>
+
+                  <strong>{perfume.nome}</strong>
+
+                  <span>
+                    {perfume.marca} · {perfume.volumeMl} ml
                   </span>
 
                 </div>
-              ))
-            )}
 
-          </div>
+                <span
+                  className={`${styles.status} ${
+                    perfume.quantidade === 0
+                      ? styles.soldOut
+                      : styles.lowStock
+                  }`}
+                >
 
-        </article>
+                  {perfume.quantidade === 0
+                    ? 'Esgotado'
+                    : `${perfume.quantidade} ${
+                        perfume.quantidade === 1
+                          ? 'unidade'
+                          : 'unidades'
+                      }`}
 
-      </div>
+                </span>
 
-      {/* Vendas e histórico */}
+              </div>
 
-      <div className={styles.panels}>
+            ))
 
-        <article className={styles.panel}>
+          )}
 
-          <div className={styles.panelHeader}>
-            <h3 className={styles.panelTitle}>
-              <ShoppingBag size={20} />
-              Vendas recentes
-            </h3>
+        </div>
 
-            <p className={styles.panelDescription}>
-              Acompanhe as últimas vendas registradas.
-            </p>
-          </div>
-
-          <div className={styles.empty}>
-            <ShoppingBag size={38} strokeWidth={1.2} />
-
-            <p>Controle de vendas ainda não integrado.</p>
-
-            <span>
-              Os registros aparecerão aqui após a integração.
-            </span>
-          </div>
-
-        </article>
-
-        <article className={styles.panel}>
-
-          <div className={styles.panelHeader}>
-            <h3 className={styles.panelTitle}>
-              <History size={20} />
-              Movimentações recentes
-            </h3>
-
-            <p className={styles.panelDescription}>
-              Histórico de entradas, saídas e alterações.
-            </p>
-          </div>
-
-          <div className={styles.empty}>
-            <History size={38} strokeWidth={1.2} />
-
-            <p>Histórico ainda não integrado.</p>
-
-            <span>
-              As movimentações serão exibidas aqui.
-            </span>
-          </div>
-
-        </article>
-
-      </div>
+      </article>
 
     </section>
   );

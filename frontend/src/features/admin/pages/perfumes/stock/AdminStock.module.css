@@ -1,0 +1,567 @@
+/* Estrutura e cabeçalho */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 24px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: #492819;
+}
+
+.heading,
+.indicatorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.heading {
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.description,
+.panelHeader p {
+  margin-top: 8px;
+  line-height: 1.6;
+  color: #51443a;
+}
+
+.previewLabel {
+  padding: 8px 12px;
+  background: #f4ebe1;
+  border: 1px solid #e8d5b9;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #79552c;
+}
+
+/* Indicadores e painel */
+
+.indicators {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.indicatorCard,
+.panel {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e5ded5;
+  border-radius: 10px;
+}
+
+.indicatorCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.indicatorHeader span {
+  font-weight: 500;
+  line-height: 1.5;
+  color: #51443a;
+}
+
+.indicatorCard strong {
+  font-size: 2.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.iconContainer,
+.productImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.iconContainer {
+  width: 46px;
+  height: 46px;
+}
+
+.gold {
+  background: #f4ebe1;
+  color: #9c7138;
+}
+
+.green,
+.available {
+  background: #edf3e6;
+  color: #466324;
+}
+
+.red,
+.outOfStock {
+  background: #faeae6;
+  color: #943b2a;
+}
+
+.panel {
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(73, 40, 25, 0.03);
+}
+
+.panelHeader,
+.filters,
+.footer {
+  padding: 18px 22px;
+}
+
+.panelHeader {
+  border-bottom: 1px solid #eee7de;
+}
+
+.panelHeader h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.panelHeader p,
+.footer {
+  font-size: 0.9375rem;
+  color: #51443a;
+}
+
+/* Pesquisa e filtros */
+
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.searchInput,
+.select,
+.quantityInput {
+  box-sizing: border-box;
+  min-height: 46px;
+  border: 1px solid #d8c7af;
+  border-radius: 7px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  color: #492819;
+}
+
+.searchInput {
+  display: flex;
+  align-items: center;
+  flex: 1 1 250px;
+  min-width: 0;
+  gap: 10px;
+  padding-inline: 12px;
+  color: #79552c;
+}
+
+.searchInput svg,
+.successMessage svg {
+  flex-shrink: 0;
+}
+
+.searchInput input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: #492819;
+}
+
+.searchInput input::placeholder {
+  color: #756458;
+}
+
+.searchInput:focus-within {
+  border-color: #b58236;
+  box-shadow: 0 0 0 3px rgba(198, 161, 107, 0.12);
+}
+
+.select {
+  max-width: 100%;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+/* Listagem de perfumes */
+
+.stockList {
+  display: flex;
+  flex-direction: column;
+}
+
+.stockRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 22px;
+  border-top: 1px solid #eee7de;
+}
+
+.stockRow:hover {
+  background: #fefcf9;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 14px;
+}
+
+.productImage {
+  width: 58px;
+  height: 68px;
+  background: #f4ebe1;
+  border: 1px solid #e8d5b9;
+  overflow: hidden;
+  color: #795f45;
+}
+
+.productImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 6px;
+}
+
+.productInfo strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.productDescription {
+  font-size: 0.9375rem;
+  color: #51443a;
+}
+
+/* Disponibilidade */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lowStock,
+.pendingChange {
+  background: #fff3df;
+  color: #805b20;
+}
+
+/* Controle de quantidade */
+
+.stockForm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.controls,
+.quantityControl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantityControl {
+  gap: 6px;
+}
+
+.minusButton,
+.plusButton,
+.saveButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0;
+  border: 1px solid;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.minusButton,
+.plusButton {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+.minusButton {
+  background: #faeae6;
+  border-color: #edc7bf;
+  color: #943b2a;
+}
+
+.plusButton {
+  background: #edf3e6;
+  border-color: #ceddba;
+  color: #466324;
+}
+
+.minusButton:not(:disabled):hover {
+  background: #943b2a;
+  color: #fff;
+}
+
+.plusButton:not(:disabled):hover {
+  background: #466324;
+  color: #fff;
+}
+
+.quantityInput {
+  width: 78px;
+  height: 46px;
+  min-width: 0;
+  padding: 8px 4px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+}
+
+.quantityInput::-webkit-inner-spin-button,
+.quantityInput::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.saveButton {
+  padding: 10px 16px;
+  background: linear-gradient(180deg, #ffe2b7, #edbd7b, #d99d49);
+  border-color: #d5a05a;
+  color: #492819;
+}
+
+.saveButton:not(:disabled):hover {
+  background: #8c6635;
+  color: #fff;
+}
+
+.minusButton:disabled,
+.plusButton:disabled,
+.saveButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cancelButton {
+  padding: 6px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: #79552c;
+  cursor: pointer;
+}
+
+.cancelButton:hover {
+  text-decoration: underline;
+}
+
+/* Mensagens */
+
+.pendingChange,
+.successMessage,
+.error {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.pendingChange {
+  padding: 6px 10px;
+  border: 1px solid #e8d5b9;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.successMessage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #466324;
+}
+
+.error {
+  max-width: 280px;
+  color: #943b2a;
+}
+
+/* Estado vazio e rodapé */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 220px;
+  padding: 24px;
+  text-align: center;
+  color: #795f45;
+}
+
+.empty h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #492819;
+}
+
+.empty p {
+  color: #51443a;
+}
+
+.footer {
+  border-top: 1px solid #eee7de;
+}
+
+/* Acessibilidade */
+
+.quantityInput:focus-visible,
+.minusButton:focus-visible,
+.plusButton:focus-visible,
+.saveButton:focus-visible,
+.cancelButton:focus-visible,
+.select:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 2px;
+}
+
+.quantityInput[aria-invalid='true'] {
+  border-color: #943b2a;
+}
+
+/* Responsividade */
+
+@media (max-width: 1024px) {
+  .indicators {
+    gap: 12px;
+  }
+
+  .indicatorCard {
+    padding: 16px;
+  }
+
+  .stockRow {
+    gap: 16px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    gap: 18px;
+  }
+
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .indicators,
+  .stockRow {
+    grid-template-columns: 1fr;
+  }
+
+  .indicatorCard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .indicatorHeader {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  .indicatorCard strong {
+    font-size: 2rem;
+  }
+
+  .stockForm {
+    align-items: flex-start;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .select {
+    width: 100%;
+  }
+
+  .panelHeader,
+  .filters,
+  .footer {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .controls,
+  .saveButton {
+    width: 100%;
+  }
+
+  .quantityControl,
+  .quantityInput {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .minusButton,
+  .plusButton,
+  .saveButton {
+    transition: none;
+  }
+}

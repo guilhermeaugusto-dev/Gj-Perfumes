@@ -1,11 +1,6 @@
-export type PerfumeCategory =
-  | 'masculino'
-  | 'feminino';
+export type PerfumeCategory = 'masculino' | 'feminino';
 
-export type PerfumeStatus =
-  | 'disponivel'
-  | 'esgotado'
-  | 'em_breve';
+export type PerfumeStatus = 'disponivel' | 'esgotado';
 
 export interface Perfume {
   id: string;
@@ -16,7 +11,6 @@ export interface Perfume {
   volumeMl: number;
   preco: number;
   quantidade: number;
-  quantidadePrevista: number;
   imagemUrl?: string;
   destaque: boolean;
 }

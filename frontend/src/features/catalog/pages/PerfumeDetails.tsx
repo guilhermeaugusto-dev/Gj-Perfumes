@@ -5,18 +5,15 @@ import {
   ArrowLeft,
   ImageOff,
   CheckCircle,
-  Clock,
-  XCircle,
-  Package,
+  PackageX,
+  Info,
 } from 'lucide-react';
 
 import { FaWhatsapp } from 'react-icons/fa';
 
 import { perfumesMock } from '../../../mocks/perfumes.mock';
-import { siteConfig } from '../../../config/site.config';
 import { formatCurrency } from '../../../utils/formatCurrency';
-
-import { getPerfumeStatus } from '../utils/getPerfumeStatus';
+import { siteConfig } from '../../../config/site.config';
 
 import styles from './PerfumeDetails.module.css';
 
@@ -31,208 +28,233 @@ export default function PerfumeDetails() {
     window.scrollTo(0, 0);
   }, [id]);
 
+  /* Perfume não encontrado */
+
   if (!perfume) {
     return (
       <section className={styles.notFound}>
-        <Package size={48} strokeWidth={1} />
+        <PackageX size={64} strokeWidth={1.3} />
 
         <h1>Perfume não encontrado</h1>
 
         <p>
-          O perfume solicitado não está disponível
-          em nosso catálogo.
+          Este perfume não está disponível no catálogo.
         </p>
 
         <Link
           to="/catalogo"
-          className={styles.primaryButton}
+          className={styles.backLink}
         >
-          <ArrowLeft size={18} />
+          <ArrowLeft size={20} />
           Voltar ao catálogo
         </Link>
       </section>
     );
   }
 
-  const status = getPerfumeStatus(perfume);
+  /* Disponibilidade */
 
-  const whatsapp = (
-    siteConfig.contact.whatsapp || ''
-  ).replace(/\D/g, '');
+  const isAvailable = perfume.quantidade > 0;
 
-  const statusConfig = {
-    disponivel: {
-      label: 'Disponível em estoque',
-      description: `${perfume.quantidade} ${
-        perfume.quantidade === 1
-          ? 'unidade disponível'
-          : 'unidades disponíveis'
-      }`,
-      icon: CheckCircle,
-      buttonLabel: 'Tenho interesse',
-      message:
-        `Olá! Tenho interesse no perfume ` +
-        `${perfume.nome} da ${perfume.marca}, ` +
-        `${perfume.volumeMl} ml.`,
-    },
+  const categoryLabel =
+    perfume.categoria === 'masculino'
+      ? 'Masculino'
+      : 'Feminino';
 
-    em_breve: {
-      label: 'Em breve',
-      description: 'Estamos aguardando a reposição.',
-      icon: Clock,
-      buttonLabel: 'Consultar previsão de chegada',
-      message:
-        `Olá! Gostaria de saber quando o perfume ` +
-        `${perfume.nome} da ${perfume.marca} ` +
-        `estará disponível.`,
-    },
+  const stockLabel =
+    perfume.quantidade === 1
+      ? '1 unidade disponível'
+      : `${perfume.quantidade} unidades disponíveis`;
 
-    esgotado: {
-      label: 'Esgotado',
-      description: 'Produto temporariamente indisponível.',
-      icon: XCircle,
-      buttonLabel: 'Consultar reposição',
-      message:
-        `Olá! Gostaria de saber se haverá reposição ` +
-        `do perfume ${perfume.nome} da ${perfume.marca}.`,
-    },
-  };
+  /* Configuração do WhatsApp */
 
-  const currentStatus = statusConfig[status];
+  const whatsappNumber =
+    siteConfig.contact.whatsapp.replace(/\D/g, '');
 
-  const StatusIcon = currentStatus.icon;
+  const whatsappMessage = isAvailable
+    ? `Olá! Gostaria de reservar o perfume ${perfume.nome}, da marca ${perfume.marca}, de ${perfume.volumeMl} ml, no valor de ${formatCurrency(perfume.preco)}. Podemos confirmar a reserva?`
+    : `Olá! Gostaria de encomendar o perfume ${perfume.nome}, da marca ${perfume.marca}, de ${perfume.volumeMl} ml. Poderia verificar a disponibilidade para encomenda?`;
 
-  const whatsappUrl = whatsapp
-    ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(
-        currentStatus.message
+  const whatsappUrl = whatsappNumber
+    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+        whatsappMessage
       )}`
     : '';
 
+  const buttonLabel = isAvailable
+    ? 'Reservar agora'
+    : 'Encomendar pelo WhatsApp';
+
   return (
-    <section className={styles.section}>
-      <div className="container">
-        <div className={styles.wrapper}>
+    <section className={styles.page}>
 
-          {/* Voltar ao catálogo */}
+      <div className={styles.container}>
 
-          <div className={styles.header}>
-            <Link
-              to="/catalogo"
-              className={styles.backLink}
-            >
-              <ArrowLeft size={16} />
+        {/* Voltar */}
 
-              Voltar ao catálogo
-            </Link>
+        <Link
+          to="/catalogo"
+          className={styles.backLink}
+        >
+          <ArrowLeft size={20} />
+
+          Voltar ao catálogo
+        </Link>
+
+        {/* Informações principais */}
+
+        <div className={styles.productGrid}>
+
+          {/* Fotografia */}
+
+          <div className={styles.imageContainer}>
+
+            {perfume.imagemUrl ? (
+              <img
+                src={perfume.imagemUrl}
+                alt={perfume.nome}
+                className={styles.image}
+              />
+            ) : (
+              <div className={styles.placeholder}>
+
+                <ImageOff
+                  size={70}
+                  strokeWidth={1.2}
+                />
+
+                <span>Sem fotografia</span>
+
+              </div>
+            )}
+
           </div>
 
-          <div className={styles.layout}>
+          {/* Informações do perfume */}
 
-            {/* Fotografia */}
+          <div className={styles.productInfo}>
 
-            <div className={styles.imageContainer}>
-              {perfume.imagemUrl ? (
-                <img
-                  src={perfume.imagemUrl}
-                  alt={`${perfume.nome} - ${perfume.marca}`}
-                  className={styles.image}
-                />
-              ) : (
-                <div className={styles.placeholder}>
-                  <ImageOff size={28} strokeWidth={1.8} />
+            <span className={styles.brand}>
+              {perfume.marca}
+            </span>
 
-                  <span>Imagem indisponível</span>
-                </div>
-              )}
+            <h1 className={styles.name}>
+              {perfume.nome}
+            </h1>
+
+            <div className={styles.metadata}>
+
+              <span>{categoryLabel}</span>
+
+              <span className={styles.separator} />
+
+              <span>{perfume.volumeMl} ml</span>
+
             </div>
 
-            {/* Informações */}
+            {/* Preço */}
 
-            <div className={styles.details}>
+            <strong className={styles.price}>
+              {formatCurrency(perfume.preco)}
+            </strong>
 
-              <span className={styles.brand}>
-                {perfume.marca}
-              </span>
+            <div className={styles.divider} />
 
-              <h1 className={styles.name}>
-                {perfume.nome}
-              </h1>
+            {/* Disponibilidade */}
 
-              <p className={styles.metadata}>
-                {perfume.categoria === 'masculino'
-                  ? 'Masculino'
-                  : 'Feminino'}
+            <div
+              className={`${styles.availability} ${
+                isAvailable
+                  ? styles.available
+                  : styles.soldOut
+              }`}
+            >
 
-                <span>·</span>
+              <div className={styles.availabilityTitle}>
 
-                {perfume.volumeMl} ml
+                {isAvailable ? (
+                  <CheckCircle size={24} />
+                ) : (
+                  <PackageX size={24} />
+                )}
+
+                <strong>
+                  {isAvailable
+                    ? 'Disponível'
+                    : 'Esgotado'}
+                </strong>
+
+              </div>
+
+              <p>
+                {isAvailable
+                  ? stockLabel
+                  : 'Este perfume está sem estoque. Consulte a possibilidade de encomenda pelo WhatsApp.'}
               </p>
 
-              <div
-                className={styles.divider}
-                aria-hidden="true"
-              />
+            </div>
 
-              {/* Preço */}
+            {/* Reserva ou encomenda */}
 
-              <strong className={styles.price}>
-                {formatCurrency(perfume.preco)}
-              </strong>
+            <div className={styles.contact}>
 
-              {/* Disponibilidade */}
-
-              <div className={styles.stockContainer}>
-                <div
-                  className={`${styles.status} ${styles[status]}`}
+              {whatsappUrl ? (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.whatsappButton}
                 >
-                  <StatusIcon size={15} />
+                  <FaWhatsapp size={25} />
 
-                  {currentStatus.label}
-                </div>
+                  {buttonLabel}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className={styles.whatsappButton}
+                  disabled
+                  title="WhatsApp ainda não configurado"
+                >
+                  <FaWhatsapp size={25} />
 
-                <p className={styles.stockDescription}>
-                  {currentStatus.description}
-                </p>
-              </div>
-
-              {/* Descrição */}
-
-              <div className={styles.descriptionContainer}>
-                <h2 className={styles.subtitle}>
-                  Sobre a fragrância
-                </h2>
-
-                <p className={styles.description}>
-                  {perfume.descricao ||
-                    'Descrição ainda não cadastrada.'}
-                </p>
-              </div>
-
-              {/* WhatsApp */}
-
-              {whatsappUrl && (
-                <div className={styles.actions}>
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.primaryButton}
-                  >
-                    <FaWhatsapp size={18} />
-
-                    {currentStatus.buttonLabel}
-                  </a>
-
-                  <p className={styles.contactText}>
-                    Entre em contato pelo WhatsApp.
-                  </p>
-                </div>
+                  {buttonLabel}
+                </button>
               )}
 
+              <div className={styles.contactNotice}>
+
+                <Info size={19} />
+
+                <span>
+                  {isAvailable
+                    ? 'A reserva será confirmada diretamente pela loja no WhatsApp.'
+                    : 'A disponibilidade e o prazo da encomenda serão informados pela loja.'}
+                </span>
+
+              </div>
+
             </div>
+
           </div>
+
         </div>
+
+        {/* Descrição */}
+
+        <article className={styles.descriptionSection}>
+
+          <h2>Sobre a fragrância</h2>
+
+          <p>
+            {perfume.descricao.trim() ||
+              'Nenhuma descrição disponível para este perfume.'}
+          </p>
+
+        </article>
+
       </div>
+
     </section>
   );
 }

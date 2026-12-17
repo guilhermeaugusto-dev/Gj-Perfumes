@@ -10,7 +10,6 @@ export const perfumesMock: Perfume[] = [
     volumeMl: 100,
     preco: 629,
     quantidade: 5,
-    quantidadePrevista: 0,
     destaque: true,
   },
   {
@@ -22,7 +21,6 @@ export const perfumesMock: Perfume[] = [
     volumeMl: 100,
     preco: 589,
     quantidade: 3,
-    quantidadePrevista: 0,
     destaque: true,
   },
   {
@@ -34,7 +32,6 @@ export const perfumesMock: Perfume[] = [
     volumeMl: 100,
     preco: 799,
     quantidade: 0,
-    quantidadePrevista: 0,
     destaque: true,
   },
   {
@@ -46,7 +43,6 @@ export const perfumesMock: Perfume[] = [
     volumeMl: 75,
     preco: 679,
     quantidade: 0,
-    quantidadePrevista: 8,
     destaque: true,
   },
 ];
