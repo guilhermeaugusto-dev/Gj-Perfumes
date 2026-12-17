@@ -1,0 +1,733 @@
+/* =========================
+   PÁGINA PRINCIPAL
+========================= */
+
+.page {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  gap: 24px;
+
+  font-family: var(--font-body);
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.title {
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+
+  color: #492819;
+}
+
+.description {
+  margin-top: 8px;
+
+  font-size: 0.85rem;
+  line-height: 1.5;
+
+  color: #756458;
+}
+
+/* =========================
+   BOTÃO NOVO PERFUME
+========================= */
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 10px 20px;
+
+  background: linear-gradient(
+    180deg,
+    #ffe2b7,
+    #edbd7b,
+    #d99d49
+  );
+
+  border: 1px solid #d5a05a;
+  border-radius: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  color: #492819;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.primaryButton:not(:disabled):hover {
+  background: #8c6635;
+  color: #ffffff;
+}
+
+.primaryButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================
+   INDICADORES
+========================= */
+
+.summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+  padding: 18px 22px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #e5ded5;
+  border-radius: 10px;
+}
+
+.summaryItem span {
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  color: #756458;
+}
+
+.summaryItem strong {
+  font-size: 1.8rem;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #492819;
+}
+
+/* =========================
+   PAINEL
+========================= */
+
+.panel {
+  width: 100%;
+  min-width: 0;
+
+  background-color: #ffffff;
+
+  border: 1px solid #e5ded5;
+  border-radius: 10px;
+
+  box-shadow:
+    0 2px 6px rgba(73, 40, 25, 0.03);
+
+  overflow: hidden;
+}
+
+/* =========================
+   FILTROS
+========================= */
+
+.filters {
+  display: flex;
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+  padding: 20px;
+}
+
+/* Campo de pesquisa */
+
+.searchInput {
+  display: flex;
+  align-items: center;
+
+  flex: 1 1 230px;
+
+  min-width: 0;
+  min-height: 42px;
+
+  gap: 10px;
+  padding-inline: 12px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #d8c7af;
+  border-radius: 7px;
+
+  color: #9c7138;
+}
+
+.searchInput svg {
+  flex-shrink: 0;
+}
+
+.searchInput input {
+  width: 100%;
+  min-width: 0;
+
+  height: 40px;
+
+  border: none;
+  outline: none;
+
+  background-color: transparent;
+
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+
+  color: #492819;
+}
+
+.searchInput input::placeholder {
+  color: #958b81;
+}
+
+.searchInput:focus-within {
+  border-color: #b58236;
+
+  box-shadow:
+    0 0 0 3px rgba(198, 161, 107, 0.12);
+}
+
+/* Select */
+
+.select {
+  min-height: 42px;
+  max-width: 100%;
+
+  padding: 8px 12px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #d8c7af;
+  border-radius: 7px;
+
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+
+  color: #492819;
+
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: 2px solid #c6a16b;
+  outline-offset: 1px;
+}
+
+/* Limpar filtros */
+
+.clearButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+  padding: 10px 12px;
+
+  background: transparent;
+  border: none;
+
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+
+  color: #9c7138;
+
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  color: #492819;
+}
+
+/* =========================
+   TABELA
+========================= */
+
+.tableWrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 880px;
+
+  border-collapse: collapse;
+
+  text-align: left;
+}
+
+/* Cabeçalho */
+
+.table thead {
+  background-color: #f9f6f1;
+
+  border-top: 1px solid #eee7de;
+  border-bottom: 1px solid #eee7de;
+}
+
+.table th {
+  padding: 15px 16px;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  color: #756458;
+}
+
+/* Linhas */
+
+.table td {
+  padding: 16px;
+
+  font-size: 0.8rem;
+  vertical-align: middle;
+
+  color: #51443a;
+
+  border-bottom: 1px solid #eee7de;
+}
+
+.table tbody tr:hover {
+  background-color: #fefcf9;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 20px;
+}
+
+.table th:nth-child(n + 3),
+.table td:nth-child(n + 3) {
+  white-space: nowrap;
+}
+
+/* =========================
+   INFORMAÇÕES DO PRODUTO
+========================= */
+
+.product {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 185px;
+}
+
+.productImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 56px;
+
+  flex-shrink: 0;
+
+  background-color: #f4ebe1;
+
+  border: 1px solid #e8d5b9;
+  border-radius: 6px;
+
+  overflow: hidden;
+
+  color: #a99479;
+}
+
+.productImage img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  gap: 5px;
+}
+
+.productInfo strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+
+  color: #492819;
+}
+
+.productInfo span {
+  font-size: 0.7rem;
+
+  color: #756458;
+}
+
+/* =========================
+   PREÇO E ESTOQUE
+========================= */
+
+.price {
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.stock {
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #56752e;
+}
+
+.zeroStock {
+  font-weight: 600;
+
+  color: #943b2a;
+}
+
+.incoming {
+  font-weight: 500;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #966a19;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+  padding: 6px 10px;
+
+  border-radius: 6px;
+
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.status::before {
+  content: '';
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background-color: currentColor;
+}
+
+.disponivel {
+  background-color: #edf3e6;
+
+  color: #56752e;
+}
+
+.em_breve {
+  background-color: #fff3df;
+
+  color: #966a19;
+}
+
+.esgotado {
+  background-color: #faeae6;
+
+  color: #943b2a;
+}
+
+/* =========================
+   BOTÕES DE AÇÕES
+========================= */
+
+.actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.editButton,
+.deleteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  background-color: transparent;
+
+  border: 1px solid #e5ded5;
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.editButton {
+  color: #9c7138;
+}
+
+.deleteButton {
+  color: #943b2a;
+}
+
+.editButton:not(:disabled):hover {
+  background-color: #f4ebe1;
+}
+
+.deleteButton:not(:disabled):hover {
+  background-color: #faeae6;
+}
+
+.editButton:disabled,
+.deleteButton:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+/* =========================
+   ESTADO VAZIO
+========================= */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 240px;
+  padding: 24px;
+
+  gap: 12px;
+
+  text-align: center;
+
+  color: #a99479;
+}
+
+.empty h3 {
+  font-size: 1rem;
+  font-weight: 600;
+
+  color: #492819;
+}
+
+.empty p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+
+  color: #756458;
+}
+
+/* =========================
+   RODAPÉ DA TABELA
+========================= */
+
+.tableFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+  padding: 18px 20px;
+
+  border-top: 1px solid #eee7de;
+
+  font-size: 0.75rem;
+
+  color: #756458;
+}
+
+.previewLabel {
+  font-size: 0.7rem;
+
+  color: #9c7138;
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+.primaryButton:focus-visible,
+.clearButton:focus-visible,
+.editButton:focus-visible,
+.deleteButton:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 3px;
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 1024px) {
+  .summary {
+    gap: 12px;
+  }
+
+  .summaryItem {
+    padding: 16px;
+  }
+
+  .filters {
+    padding: 16px;
+  }
+
+  .select {
+    flex: 1;
+  }
+
+  .table th,
+  .table td {
+    padding: 14px 12px;
+  }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 768px) {
+  .page {
+    gap: 18px;
+  }
+
+  .title {
+    font-size: 1.7rem;
+  }
+
+  .summary {
+    gap: 10px;
+  }
+
+  .summaryItem {
+    padding: 14px 12px;
+  }
+
+  .summaryItem span {
+    font-size: 0.7rem;
+  }
+
+  .summaryItem strong {
+    font-size: 1.5rem;
+  }
+
+  .filters {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .searchInput {
+    grid-column: 1 / -1;
+  }
+
+  .select {
+    width: 100%;
+    min-width: 0;
+
+    font-size: 0.75rem;
+  }
+
+  .primaryButton {
+    font-size: 0.8rem;
+    padding-inline: 14px;
+  }
+
+  .tableFooter {
+    padding: 14px;
+  }
+}
+
+/* =========================
+   CELULARES MENORES
+========================= */
+
+@media (max-width: 480px) {
+  .summaryItem {
+    padding: 12px 10px;
+  }
+
+  .summaryItem span {
+    font-size: 0.65rem;
+  }
+
+  .summaryItem strong {
+    font-size: 1.4rem;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .heading {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .editButton,
+  .deleteButton {
+    transition: none;
+  }
+}

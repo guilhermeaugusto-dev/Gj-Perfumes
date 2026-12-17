@@ -1,0 +1,76 @@
+:root {
+  /* Cores principais */
+ 
+--color-primary: #be9454;
+--color-primary-dark: #9c7138;
+--color-primary-light: #e8d5b9;
+  --color-brown: #492819;
+
+  /* Fundos */
+ --color-background: #ffffff;
+--color-background-secondary: #fefcfb;
+--color-background-card: #fefaf4;
+--color-champagne: #f6ebe3;
+--color-ivory: #fefaf4;
+
+
+  /* Textos */
+  --color-text: #262626;
+  --color-text-secondary: #757575;
+  --color-text-light: #ffffff;
+
+  /* Bordas */
+
+--color-border: #d8c7af;
+
+  /* Status */
+  --color-success: #2e7d32;
+  --color-error: #c62828;
+  --color-warning: #966a19;
+
+  --color-success-bg: #edf7ed;
+  --color-error-bg: #fcebec;
+  --color-warning-bg: #fff5df;
+
+  /* Fontes */
+  --font-title: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Montserrat', Arial, sans-serif;
+
+  /* Tamanhos das fontes */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 3rem;
+
+  /* Espaçamentos */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  /* Bordas arredondadas */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Transições */
+  --transition-fast: 0.15s ease;
+  --transition-default: 0.3s ease;
+
+  /* Layout */
+--container-width: 1240px;
+--container-padding: 24px;
+--header-height: 65px;
+}

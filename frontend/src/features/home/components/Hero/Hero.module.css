@@ -1,0 +1,335 @@
+.hero {
+  width: 100%;
+  background-color: #fefcfb;
+}
+
+/* =========================
+   ESTRUTURA
+========================= */
+
+.container {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 285px;
+  padding-block: 26px;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* =========================
+   IMAGEM DE FUNDO
+========================= */
+
+.container::after {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 78%;
+
+  background-image: url('../../../../assets/images/hero/hero-background.webp');
+
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+
+  /* Preserva as cores originais da imagem */
+  filter: none;
+  opacity: 1;
+
+  /* Transição suave para o fundo */
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 35%,
+    #000 100%
+  );
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =========================
+   CONTEÚDO
+========================= */
+
+.content {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 650px;
+
+  padding-left: 0;
+}
+
+/* =========================
+   TÍTULO PRINCIPAL
+========================= */
+
+.title {
+  font-family: var(--font-title);
+  font-size: clamp(3.3rem, 4.8vw, 4.35rem);
+  font-weight: 600;
+
+  line-height: 0.95;
+  letter-spacing: -0.5px;
+
+  color: #492819;
+}
+
+.title span {
+  display: block;
+
+  margin-top: 2px;
+
+  font-weight: 500;
+  font-style: italic;
+
+  color: #b58236;
+}
+
+/* =========================
+   LINHA DECORATIVA
+========================= */
+
+.divider {
+  width: 54px;
+  height: 2px;
+
+  margin-top: 16px;
+  margin-bottom: 12px;
+
+  background-color: #c7a063;
+}
+
+/* =========================
+   DESCRIÇÃO
+========================= */
+
+.description {
+  max-width: 470px;
+
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  color: #262626;
+}
+
+/* =========================
+   ÁREA DOS BOTÕES
+========================= */
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 24px;
+
+  margin-top: 20px;
+}
+
+/* =========================
+   ESTILO DOS BOTÕES
+========================= */
+
+.primaryButton,
+.whatsappButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 44px;
+  padding: 10px 24px;
+
+  border-radius: 10px;
+
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+
+  color: #38200f;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* =========================
+   EXPLORAR CATÁLOGO
+========================= */
+
+.primaryButton {
+  background: linear-gradient(
+    180deg,
+    #ffe2b7 0%,
+    #edbd7b 50%,
+    #d99d49 100%
+  );
+
+  border: 1px solid #d5a05a;
+}
+
+.primaryButton:hover {
+  background: #8c6635;
+  border-color: #8c6635;
+
+  color: #ffffff;
+}
+
+/* =========================
+   FALAR NO WHATSAPP
+========================= */
+
+.whatsappButton {
+  background-color: #fffdf9;
+
+  border: 1px solid #96734a;
+}
+
+.whatsappButton:hover {
+  background-color: #f6ebe3;
+  border-color: #8c6635;
+}
+
+/* Ícones */
+
+.primaryButton svg,
+.whatsappButton svg {
+  flex-shrink: 0;
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 1024px) {
+  .container {
+    min-height: 270px;
+  }
+
+  .container::after {
+    width: 72%;
+  }
+
+  .content {
+    max-width: 560px;
+    padding-left: 0;
+  }
+
+  .title {
+    font-size: clamp(2.8rem, 5vw, 3.8rem);
+  }
+
+  .actions {
+    gap: 16px;
+  }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 768px) {
+  .container {
+    min-height: 280px;
+
+    padding-block: 32px;
+  }
+
+  .container::after {
+    width: 100%;
+
+    background-position: right bottom;
+    background-size: cover;
+
+    opacity: 0.4;
+
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 85%
+    );
+  }
+
+  .content {
+    max-width: 100%;
+    padding-left: 0;
+  }
+
+  .title {
+    font-size: clamp(2.6rem, 8vw, 3.5rem);
+    line-height: 0.95;
+  }
+
+  .description {
+    font-size: 0.95rem;
+  }
+
+  .actions {
+    gap: 12px;
+  }
+
+  .primaryButton,
+  .whatsappButton {
+    font-size: 1rem;
+    font-weight: 700;
+
+    padding: 10px 20px;
+  }
+}
+
+/* =========================
+   CELULARES MENORES
+========================= */
+
+@media (max-width: 480px) {
+  .container {
+    padding-block: 28px;
+  }
+
+  .content {
+    text-align: left;
+  }
+
+  .title {
+    font-size: clamp(2.4rem, 9vw, 2.8rem);
+  }
+
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 12px;
+  }
+
+  .primaryButton,
+  .whatsappButton {
+    width: 100%;
+
+    min-height: 44px;
+    padding: 10px 16px;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+}

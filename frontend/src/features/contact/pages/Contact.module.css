@@ -1,0 +1,380 @@
+/* =========================
+   SEÇÃO PRINCIPAL
+========================= */
+
+.section {
+  width: 100%;
+  padding-block: 20px 40px;
+
+  background-color: #fefcfb;
+}
+
+/* =========================
+   APRESENTAÇÃO
+========================= */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 240px;
+  padding: 28px 24px;
+
+  background-color: #fcfaf7;
+
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(254, 252, 251, 0.75),
+      rgba(254, 252, 251, 0.35)
+    ),
+    url('../../../assets/images/hero/hero-background.webp');
+
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+
+  border-bottom: 1px solid #d8c7af;
+
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  letter-spacing: 5px;
+
+  color: #9c7138;
+}
+
+.title {
+  margin-top: 14px;
+
+  font-family: var(--font-title);
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
+
+  color: #492819;
+}
+
+.divider {
+  width: 55px;
+  height: 2px;
+
+  margin-block: 18px;
+
+  background-color: #c6a16b;
+}
+
+.introduction {
+  max-width: 650px;
+
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+
+  color: #51443a;
+}
+
+/* =========================
+   CANAIS DE ATENDIMENTO
+========================= */
+
+.grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 24px;
+
+  max-width: 1000px;
+  margin: 32px auto;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-height: 260px;
+
+  padding: 30px 32px;
+
+  background: linear-gradient(
+    135deg,
+    #fefcfb,
+    #f6ebe3
+  );
+
+  border: 1px solid #d8c7af;
+  border-radius: 12px;
+
+  text-align: center;
+}
+
+.icon {
+  margin-bottom: 14px;
+
+  font-size: 2.5rem;
+
+  color: #9c7138;
+}
+
+.cardTitle {
+  margin-bottom: 10px;
+
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.1;
+
+  color: #492819;
+}
+
+.cardDescription {
+  max-width: 340px;
+
+  margin-bottom: 24px;
+
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.7;
+
+  color: #756458;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 240px;
+  max-width: 100%;
+  min-height: 44px;
+
+  margin-top: auto;
+  padding: 10px 18px;
+
+  border-radius: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+
+  color: #492819;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.primaryButton svg,
+.secondaryButton svg {
+  flex-shrink: 0;
+}
+
+/* WhatsApp */
+
+.primaryButton {
+  background: linear-gradient(
+    180deg,
+    #ffe2b7 0%,
+    #edbd7b 50%,
+    #d99d49 100%
+  );
+
+  border: 1px solid #d5a05a;
+}
+
+.primaryButton:hover {
+  background: #8c6635;
+  border-color: #8c6635;
+
+  color: #ffffff;
+}
+
+/* Instagram */
+
+.secondaryButton {
+  background-color: #fffdf9;
+
+  border: 1px solid #96734a;
+}
+
+.secondaryButton:hover {
+  background-color: #f6ebe3;
+  border-color: #8c6635;
+}
+
+.unavailable {
+  margin-top: auto;
+
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+
+  color: #756458;
+}
+
+/* =========================
+   CATÁLOGO
+========================= */
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+
+  max-width: 1000px;
+  margin-inline: auto;
+  padding-block: 28px;
+
+  border-top: 1px solid #d8c7af;
+
+  text-align: center;
+}
+
+.ctaTitle {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 600;
+
+  color: #492819;
+}
+
+.ctaDescription {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  color: #756458;
+}
+
+.catalogLink {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 6px;
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  color: #9c7138;
+
+  transition: color 0.3s ease;
+}
+
+.catalogLink:hover {
+  color: #492819;
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.catalogLink:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 4px;
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 1024px) {
+  .grid {
+    gap: 18px;
+  }
+
+  .card {
+    padding: 26px 24px;
+  }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 12px 24px;
+  }
+
+  .hero {
+    min-height: 220px;
+    padding: 24px 18px;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .introduction {
+    font-size: 0.9rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+
+    max-width: 500px;
+    gap: 16px;
+
+    margin-block: 24px;
+  }
+
+  .card {
+    min-height: 240px;
+  }
+
+  .ctaTitle {
+    font-size: 1.8rem;
+  }
+}
+
+/* =========================
+   CELULARES MENORES
+========================= */
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2.6rem;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+  }
+
+  .cardTitle {
+    font-size: 1.9rem;
+  }
+
+  .cardDescription {
+    font-size: 0.85rem;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    font-size: 0.85rem;
+  }
+}

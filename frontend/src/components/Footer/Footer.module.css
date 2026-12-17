@@ -1,0 +1,275 @@
+.footer {
+  width: 100%;
+
+  margin-top: 28px;
+
+  background-color: #fefcfb;
+
+  border-top: 1px solid #e5ded5;
+}
+
+/* =========================
+   ESTRUTURA PRINCIPAL
+========================= */
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 28px;
+
+  min-height: 100px;
+  padding-block: 12px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  min-width: 125px;
+
+  color: #a67938;
+}
+
+.logoTitle {
+  font-family: var(--font-title);
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 0.9;
+
+  color: #a67938;
+}
+
+.logoSubtitle {
+  margin-top: 8px;
+
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  letter-spacing: 5px;
+
+  color: #492819;
+}
+
+/* =========================
+   LINHAS DIVISÓRIAS
+========================= */
+
+.divider {
+  width: 1px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #c6a16b 25%,
+    #9c7138 50%,
+    #c6a16b 75%,
+    transparent 100%
+  );
+}
+
+/* =========================
+   MENU DE NAVEGAÇÃO
+========================= */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+
+  gap: 38px;
+}
+
+.navLink {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  color: #262626;
+
+  transition: color var(--transition-fast);
+}
+
+.navLink:hover {
+  color: #a67938;
+}
+
+/* =========================
+   CONTATO
+========================= */
+
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+.whatsapp {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  color: #262626;
+
+  transition: color var(--transition-fast);
+}
+
+.whatsapp svg {
+  color: #8c6635;
+}
+
+.whatsapp:hover {
+  color: #a67938;
+}
+
+/* =========================
+   REDES SOCIAIS
+========================= */
+
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 24px;
+
+  flex-shrink: 0;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 23px;
+
+  color: #8c6635;
+
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.socialLink:hover {
+  color: #492819;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 1200px) {
+  .content {
+    gap: 18px;
+  }
+
+  .navigation {
+    gap: 22px;
+  }
+
+  .social {
+    gap: 18px;
+  }
+
+  .logo {
+    min-width: 100px;
+  }
+}
+
+/* =========================
+   TABLETS MENORES
+========================= */
+
+@media (max-width: 1024px) {
+  .content {
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 24px;
+    padding-block: 20px;
+  }
+
+  .navigation {
+    flex: initial;
+  }
+
+  .divider {
+    display: none;
+  }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+
+    gap: 24px;
+    padding-block: 28px;
+  }
+
+  .navigation {
+    flex-wrap: wrap;
+
+    gap: 20px;
+  }
+
+  .navLink {
+    font-size: 0.85rem;
+  }
+
+  .logoTitle {
+    font-size: 3rem;
+  }
+
+  .social {
+    gap: 28px;
+  }
+}
+
+/* =========================
+   CELULARES MENORES
+========================= */
+
+@media (max-width: 480px) {
+  .navigation {
+    gap: 16px;
+  }
+
+  .whatsapp {
+    font-size: 0.9rem;
+  }
+
+  .socialLink {
+    font-size: 22px;
+  }
+}

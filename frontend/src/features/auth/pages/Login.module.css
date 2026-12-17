@@ -1,0 +1,423 @@
+/* =========================
+   PÁGINA PRINCIPAL
+========================= */
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100dvh;
+
+  padding: 32px 24px;
+
+  background-color: #f7f1e9;
+
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(254, 252, 251, 0.45),
+      rgba(246, 235, 227, 0.15)
+    ),
+    url('../../../assets/images/hero/hero-background.webp');
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* =========================
+   CARD DE LOGIN
+========================= */
+
+.card {
+  width: 100%;
+
+  padding: 36px;
+
+  background-color: #fffdfb;
+
+  border: 1px solid #d8c7af;
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 32px rgba(73, 40, 25, 0.08);
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+
+  margin-bottom: 28px;
+}
+
+/* =========================
+   LOGO PROVISÓRIA
+========================= */
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logoTitle {
+  font-family: var(--font-title);
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 0.9;
+
+  letter-spacing: -4px;
+
+  color: #9c7138;
+}
+
+.logoSubtitle {
+  margin-top: 10px;
+
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  letter-spacing: 7px;
+
+  color: #492819;
+}
+
+.divider {
+  width: 45px;
+  height: 2px;
+
+  margin-block: 22px;
+
+  background-color: #c6a16b;
+}
+
+/* =========================
+   TÍTULO E DESCRIÇÃO
+========================= */
+
+.title {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+
+  color: #492819;
+}
+
+.description {
+  margin-top: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.6;
+
+  color: #756458;
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+.form {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.field label {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  color: #492819;
+}
+
+/* =========================
+   CAMPOS DE ENTRADA
+========================= */
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 48px;
+
+  padding-inline: 14px;
+
+  background-color: #ffffff;
+
+  border: 1px solid #d8c7af;
+  border-radius: 8px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.inputWrapper:focus-within {
+  border-color: #b58236;
+
+  box-shadow:
+    0 0 0 3px rgba(198, 161, 107, 0.15);
+}
+
+.inputIcon {
+  flex-shrink: 0;
+
+  color: #9c7138;
+}
+
+.inputWrapper input {
+  width: 100%;
+  min-width: 0;
+
+  height: 46px;
+
+  background: transparent;
+
+  border: none;
+  outline: none;
+
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+
+  color: #492819;
+}
+
+.inputWrapper input::placeholder {
+  color: #958b81;
+}
+
+/* =========================
+   MOSTRAR E OCULTAR SENHA
+========================= */
+
+.passwordToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  padding: 5px;
+
+  background: transparent;
+  border: none;
+
+  color: #9c7138;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease;
+}
+
+.passwordToggle:hover {
+  color: #492819;
+}
+
+/* =========================
+   BOTÃO ENTRAR
+========================= */
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 46px;
+
+  margin-top: 4px;
+  padding: 12px 20px;
+
+  background: linear-gradient(
+    180deg,
+    #ffe2b7 0%,
+    #edbd7b 50%,
+    #d99d49 100%
+  );
+
+  border: 1px solid #d5a05a;
+  border-radius: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  color: #492819;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.submitButton:hover {
+  background: #8c6635;
+
+  border-color: #8c6635;
+
+  color: #ffffff;
+}
+
+/* =========================
+   MENSAGEM DE ERRO
+========================= */
+
+.error {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 12px;
+
+  background-color: #fff2ef;
+
+  border: 1px solid #edc7bf;
+  border-radius: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.5;
+
+  color: #943b2a;
+}
+
+.error svg {
+  flex-shrink: 0;
+}
+
+/* =========================
+   RODAPÉ DO CARD
+========================= */
+
+.footer {
+  display: flex;
+  justify-content: center;
+
+  margin-top: 24px;
+  padding-top: 20px;
+
+  border-top: 1px solid #e8d5b9;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  color: #9c7138;
+
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: #492819;
+}
+
+/* =========================
+   INFORMAÇÃO DE ACESSO
+========================= */
+
+.security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 20px;
+
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+
+  color: #756458;
+}
+
+.security svg {
+  color: #9c7138;
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+.submitButton:focus-visible,
+.passwordToggle:focus-visible,
+.backLink:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 3px;
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 480px) {
+  .page {
+    padding: 24px 16px;
+  }
+
+  .card {
+    padding: 28px 22px;
+
+    border-radius: 12px;
+  }
+
+  .logoTitle {
+    font-size: 4rem;
+  }
+
+  .title {
+    font-size: 1.85rem;
+  }
+
+  .description {
+    font-size: 0.8rem;
+  }
+
+  .form {
+    gap: 18px;
+  }
+
+  .inputWrapper input {
+    font-size: 1rem;
+  }
+
+  .security {
+    font-size: 0.7rem;
+  }
+}

@@ -1,0 +1,529 @@
+/* =========================
+   SEÇÃO PRINCIPAL
+========================= */
+
+.section {
+  width: 100%;
+  padding-block: 24px 40px;
+
+  background-color: #fefcfb;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 1000px;
+
+  margin-inline: auto;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.header {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+
+  border-bottom: 1px solid #d8c7af;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  color: #9c7138;
+
+  transition: color 0.3s ease;
+}
+
+.backLink:hover {
+  color: #492819;
+}
+
+/* =========================
+   LAYOUT PRINCIPAL
+========================= */
+
+.layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 460px)
+    minmax(0, 1fr);
+
+  align-items: start;
+
+  gap: 40px;
+}
+
+/* =========================
+   IMAGEM DO PERFUME
+========================= */
+
+.imageContainer {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+
+  background-color: #f4ebe1;
+
+  border: 1px solid #d8c7af;
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+.image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+/* =========================
+   IMAGEM INDISPONÍVEL
+========================= */
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+
+  color: #a99479;
+}
+
+.placeholder svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* =========================
+   INFORMAÇÕES DO PERFUME
+========================= */
+
+.details {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+
+  padding-top: 4px;
+}
+
+/* =========================
+   MARCA
+========================= */
+
+.brand {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  color: #9c7138;
+}
+
+/* =========================
+   NOME DO PERFUME
+========================= */
+
+.name {
+  margin-top: 10px;
+
+  font-family: var(--font-body);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+
+  font-variant-numeric: lining-nums;
+
+  overflow-wrap: anywhere;
+
+  color: #492819;
+}
+
+/* =========================
+   CATEGORIA E VOLUME
+========================= */
+
+.metadata {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  margin-top: 12px;
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+
+  color: #756458;
+}
+
+/* =========================
+   LINHA DECORATIVA
+========================= */
+
+.divider {
+  width: 50px;
+  height: 2px;
+
+  margin-top: 14px;
+  margin-bottom: 16px;
+
+  background-color: #c6a16b;
+}
+
+/* =========================
+   PREÇO
+========================= */
+
+.price {
+  font-family: var(--font-body);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+
+  font-variant-numeric: lining-nums tabular-nums;
+
+  color: #9c7138;
+}
+
+/* =========================
+   DISPONIBILIDADE
+========================= */
+
+.stockContainer {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.status svg {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+}
+
+.disponivel {
+  color: #56752e;
+}
+
+.em_breve {
+  color: #966a19;
+}
+
+.esgotado {
+  color: #943b2a;
+}
+
+.stockDescription {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 400;
+
+  color: #756458;
+}
+
+/* =========================
+   SOBRE A FRAGRÂNCIA
+========================= */
+
+.descriptionContainer {
+  margin-top: 22px;
+  padding-top: 22px;
+
+  border-top: 1px solid #d8c7af;
+}
+
+.subtitle {
+  margin-bottom: 12px;
+
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+
+  color: #492819;
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.7;
+
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+
+  color: #51443a;
+}
+
+/* =========================
+   ÁREA DE CONTATO
+========================= */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* =========================
+   BOTÃO WHATSAPP
+========================= */
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 52px;
+  padding: 12px 24px;
+
+  background-color: #e8bc7e;
+
+  border: 1px solid #c6a16b;
+  border-radius: 9px;
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+
+  text-align: center;
+
+  color: #492819;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.primaryButton svg {
+  width: 21px;
+  height: 21px;
+
+  flex-shrink: 0;
+}
+
+.primaryButton:hover {
+  background-color: #b58236;
+  border-color: #b58236;
+
+  color: #ffffff;
+}
+
+.primaryButton:focus-visible,
+.backLink:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 4px;
+}
+
+.contactText {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+
+  text-align: center;
+
+  color: #756458;
+}
+
+/* =========================
+   PERFUME NÃO ENCONTRADO
+========================= */
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 400px;
+  padding: 24px;
+
+  gap: 16px;
+
+  text-align: center;
+
+  color: #9c7138;
+}
+
+.notFound h1 {
+  font-family: var(--font-body);
+  font-size: 1.8rem;
+  font-weight: 600;
+
+  color: #492819;
+}
+
+.notFound p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+
+  color: #756458;
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 1024px) {
+  .wrapper {
+    max-width: 900px;
+  }
+
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 28px;
+  }
+
+  .name {
+    font-size: 2rem;
+  }
+
+  .price {
+    font-size: 1.8rem;
+  }
+}
+
+/* =========================
+   TABLETS MENORES
+========================= */
+
+@media (max-width: 768px) {
+  .layout {
+    gap: 24px;
+  }
+
+  .name {
+    font-size: 1.8rem;
+  }
+
+  .price {
+    font-size: 1.7rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .subtitle {
+    font-size: 1.15rem;
+  }
+
+  .primaryButton {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+  }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 600px) {
+  .section {
+    padding-block: 16px 28px;
+  }
+
+  .header {
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+  }
+
+  .imageContainer {
+    max-width: 360px;
+    aspect-ratio: 4 / 4.5;
+
+    margin-inline: auto;
+  }
+
+  .details {
+    max-width: 420px;
+
+    margin-inline: auto;
+    padding-top: 0;
+  }
+
+  .name {
+    font-size: 1.9rem;
+  }
+
+  .price {
+    font-size: 1.7rem;
+  }
+
+  .brand {
+    font-size: 0.8rem;
+  }
+
+  .metadata {
+    font-size: 0.85rem;
+  }
+
+  .descriptionContainer {
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+
+  .primaryButton {
+    width: 100%;
+    min-height: 48px;
+
+    font-size: 0.9rem;
+  }
+
+  .contactText {
+    font-size: 0.8rem;
+  }
+}

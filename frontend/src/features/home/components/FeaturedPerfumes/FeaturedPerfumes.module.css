@@ -1,0 +1,179 @@
+/* =========================
+   SEÇÃO PRINCIPAL
+========================= */
+
+.section {
+  width: 100%;
+  padding-block: 8px 16px;
+
+  background-color: var(--color-background);
+}
+
+/* =========================
+   CABEÇALHO DA SEÇÃO
+========================= */
+
+.header {
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+  margin-bottom: 18px;
+}
+
+/* Título */
+
+.title {
+  font-family: var(--font-title);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+
+  color: #492819;
+}
+
+/* Linha decorativa dourada */
+
+.divider {
+  flex: 1;
+
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    #c6a16b,
+    #e8d5b9
+  );
+}
+
+/* =========================
+   BOTÃO VER TODOS
+========================= */
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  color: #9c7138;
+
+  transition: color var(--transition-fast);
+}
+
+.viewAll svg {
+  transition: transform var(--transition-default);
+}
+
+.viewAll:hover {
+  color: #492819;
+}
+
+.viewAll:hover svg {
+  transform: translateX(4px);
+}
+
+/* =========================
+   GRID DOS PERFUMES
+========================= */
+
+.grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .header {
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 2.1rem;
+  }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 12px 20px;
+  }
+
+  .header {
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .viewAll {
+    font-size: 0.8rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+}
+
+/* =========================
+   CELULARES MENORES
+========================= */
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.65rem;
+  }
+
+  .viewAll {
+    font-size: 0.75rem;
+    gap: 4px;
+  }
+
+  .viewAll svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .grid {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

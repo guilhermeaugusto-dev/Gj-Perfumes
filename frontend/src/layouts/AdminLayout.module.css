@@ -1,0 +1,488 @@
+/* =========================
+   ESTRUTURA PRINCIPAL
+========================= */
+
+.layout {
+  display: grid;
+
+  grid-template-columns: 250px minmax(0, 1fr);
+
+  width: 100%;
+  min-height: 100dvh;
+
+  background-color: #f8f6f2;
+
+  font-family: var(--font-body);
+}
+
+/* =========================
+   MENU LATERAL
+========================= */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  height: 100dvh;
+  padding: 24px 16px;
+
+  background: linear-gradient(
+    180deg,
+    #492d20 0%,
+    #382319 100%
+  );
+
+  overflow-y: auto;
+
+  color: #ffffff;
+}
+
+/* =========================
+   IDENTIDADE VISUAL
+========================= */
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-block: 12px 24px;
+}
+
+.logoTitle {
+  font-family: var(--font-title);
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 0.9;
+
+  letter-spacing: -3px;
+
+  color: #e5bd80;
+}
+
+.logoSubtitle {
+  margin-top: 10px;
+
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  letter-spacing: 6px;
+
+  color: #e5bd80;
+}
+
+.brandDescription {
+  margin-top: 18px;
+
+  font-size: 0.6rem;
+  font-weight: 500;
+
+  letter-spacing: 2px;
+
+  color: #c9b7a6;
+}
+
+/* =========================
+   DIVISÓRIA
+========================= */
+
+.divider {
+  width: 100%;
+  height: 1px;
+
+  background-color: rgba(229, 189, 128, 0.2);
+}
+
+/* =========================
+   NAVEGAÇÃO
+========================= */
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+  margin-top: 26px;
+}
+
+.navTitle {
+  padding-inline: 12px;
+  margin-bottom: 8px;
+
+  font-size: 0.65rem;
+  font-weight: 600;
+
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+
+  color: #c9b7a6;
+}
+
+/* Links */
+
+.navLink {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 46px;
+  padding: 12px 14px;
+
+  border-radius: 7px;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  color: #e0d3c6;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.navLink svg {
+  flex-shrink: 0;
+}
+
+.navLink:not(.disabled):hover {
+  background-color: rgba(229, 189, 128, 0.1);
+
+  color: #e5bd80;
+}
+
+/* Página selecionada */
+
+.active {
+  background-color: #6b4931;
+
+  font-weight: 600;
+
+  color: #e5bd80;
+}
+
+.active::before {
+  content: '';
+
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+
+  width: 3px;
+
+  border-radius: 0 3px 3px 0;
+
+  background-color: #e5bd80;
+}
+
+/* Páginas ainda não implementadas */
+
+.disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* =========================
+   RODAPÉ DO MENU
+========================= */
+
+.sidebarFooter {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.sidebarFooter .divider {
+  margin-bottom: 14px;
+}
+
+/* =========================
+   ÁREA PRINCIPAL
+========================= */
+
+.main {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+}
+
+/* =========================
+   CABEÇALHO ADMINISTRATIVO
+========================= */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  min-height: 80px;
+  padding: 16px 32px;
+
+  background-color: #ffffff;
+
+  border-bottom: 1px solid #e5ded5;
+}
+
+.headerInfo {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.headerTitle {
+  font-size: 1.15rem;
+  font-weight: 600;
+
+  color: #492819;
+}
+
+.headerDescription {
+  font-size: 0.75rem;
+
+  color: #756458;
+}
+
+/* =========================
+   PERFIL
+========================= */
+
+.profile {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  text-align: right;
+}
+
+.profileName {
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  color: #492819;
+}
+
+.profileRole {
+  font-size: 0.7rem;
+
+  color: #756458;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  background-color: #f4ebe1;
+
+  border: 1px solid #d8c7af;
+  border-radius: 50%;
+
+  color: #9c7138;
+}
+
+/* =========================
+   CONTEÚDO DAS PÁGINAS
+========================= */
+
+.content {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 32px;
+}
+
+/* =========================
+   ACESSIBILIDADE
+========================= */
+
+.navLink:focus-visible {
+  outline: 2px solid #e5bd80;
+  outline-offset: 2px;
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding-inline: 12px;
+  }
+
+  .header {
+    padding-inline: 24px;
+  }
+
+  .content {
+    padding: 24px;
+  }
+
+  .navLink {
+    font-size: 0.8rem;
+  }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: relative;
+
+    width: 100%;
+    height: auto;
+
+    padding: 16px;
+
+    overflow: visible;
+  }
+
+  .brand {
+    padding-block: 8px 16px;
+  }
+
+  .logoTitle {
+    font-size: 3rem;
+  }
+
+  .logoSubtitle {
+    font-size: 0.7rem;
+  }
+
+  .brandDescription {
+    margin-top: 10px;
+  }
+
+  .navigation {
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+
+    margin-top: 16px;
+  }
+
+  .navTitle {
+    grid-column: 1 / -1;
+  }
+
+  .navLink {
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 10px;
+
+    font-size: 0.75rem;
+  }
+
+  .sidebarFooter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    padding-top: 16px;
+  }
+
+  .sidebarFooter .divider {
+    grid-column: 1 / -1;
+
+    margin-bottom: 8px;
+  }
+
+  .header {
+    min-height: 70px;
+
+    padding: 14px 18px;
+  }
+
+  .headerTitle {
+    font-size: 1rem;
+  }
+
+  .headerDescription {
+    font-size: 0.7rem;
+  }
+
+  .profileInfo {
+    display: none;
+  }
+
+  .content {
+    padding: 20px 16px;
+  }
+}
+
+/* =========================
+   CELULARES MENORES
+========================= */
+
+@media (max-width: 480px) {
+  .navigation {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .navLink {
+    justify-content: flex-start;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink {
+    transition: none;
+  }
+}

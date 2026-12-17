@@ -1,0 +1,408 @@
+/* =========================
+   SEÇÃO PRINCIPAL
+========================= */
+
+.section {
+  width: 100%;
+  padding-block: 20px 32px;
+
+  background-color: #fefcfb;
+}
+
+/* =========================
+   APRESENTAÇÃO
+========================= */
+
+.hero {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 280px;
+  padding: 32px 24px;
+
+  background-color: #fcfaf7;
+
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(254, 252, 251, 0.75),
+      rgba(254, 252, 251, 0.35)
+    ),
+    url('../../../assets/images/hero/hero-background.webp');
+
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: cover;
+
+  text-align: center;
+
+  border-bottom: 1px solid #d8c7af;
+}
+
+/* GJ PARFUMS */
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  letter-spacing: 5px;
+
+  color: #9c7138;
+}
+
+/* Título */
+
+.title {
+  margin-top: 18px;
+
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+
+  color: #492819;
+}
+
+.title span {
+  display: block;
+
+  margin-top: 6px;
+
+  font-size: 0.85em;
+  font-weight: 400;
+  font-style: italic;
+
+  color: #b58236;
+}
+
+/* Linha dourada */
+
+.divider {
+  width: 55px;
+  height: 2px;
+
+  margin-block: 20px;
+
+  background-color: #c6a16b;
+}
+
+/* Texto introdutório */
+
+.introduction {
+  max-width: 680px;
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.7;
+
+  color: #51443a;
+}
+
+/* =========================
+   SOBRE A EMPRESA
+========================= */
+
+.about {
+  max-width: 900px;
+
+  margin-inline: auto;
+  padding-block: 30px;
+
+  text-align: center;
+}
+
+.sectionTitle {
+  margin-bottom: 14px;
+
+  font-family: var(--font-title);
+  font-size: 2.3rem;
+  font-weight: 600;
+
+  color: #492819;
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.8;
+
+  color: #51443a;
+}
+
+.description + .description {
+  margin-top: 12px;
+}
+
+/* =========================
+   VALORES
+========================= */
+
+.values {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+/* Cards */
+
+.valueCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  min-height: 180px;
+
+  padding: 24px 28px;
+
+  background: linear-gradient(
+    135deg,
+    #fefcfb,
+    #f6ebe3
+  );
+
+  border: 1px solid #d8c7af;
+  border-radius: 12px;
+
+  text-align: center;
+
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.valueCard:hover {
+  transform: translateY(-3px);
+
+  border-color: #c6a16b;
+
+  box-shadow: 0 4px 16px rgba(73, 40, 25, 0.06);
+}
+
+/* Ícones */
+
+.valueIcon {
+  margin-bottom: 14px;
+
+  color: #9c7138;
+}
+
+/* Títulos dos cards */
+
+.valueTitle {
+  margin-bottom: 8px;
+
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  font-weight: 600;
+
+  color: #492819;
+}
+
+/* Descrição dos cards */
+
+.valueDescription {
+  max-width: 290px;
+
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.7;
+
+  color: #756458;
+}
+
+/* =========================
+   EXPLORAR CATÁLOGO
+========================= */
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 18px;
+
+  margin-top: 30px;
+  padding-block: 24px;
+
+  text-align: center;
+}
+
+.ctaTitle {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 600;
+
+  color: #492819;
+}
+
+/* Botão */
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 44px;
+  padding: 10px 24px;
+
+  background: linear-gradient(
+    180deg,
+    #ffe2b7 0%,
+    #edbd7b 50%,
+    #d99d49 100%
+  );
+
+  border: 1px solid #d5a05a;
+  border-radius: 8px;
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  color: #492819;
+
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.primaryButton:hover {
+  background: #8c6635;
+  border-color: #8c6635;
+
+  color: #ffffff;
+}
+
+.primaryButton:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 4px;
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 1024px) {
+  .hero {
+    min-height: 260px;
+  }
+
+  .values {
+    gap: 16px;
+  }
+
+  .valueCard {
+    padding: 20px 18px;
+  }
+
+  .valueTitle {
+    font-size: 1.6rem;
+  }
+}
+
+/* =========================
+   CELULARES
+========================= */
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 12px 24px;
+  }
+
+  .hero {
+    min-height: 260px;
+
+    padding: 28px 18px;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+  }
+
+  .title {
+    font-size: 2.6rem;
+  }
+
+  .introduction {
+    font-size: 0.9rem;
+  }
+
+  .about {
+    padding-block: 24px;
+  }
+
+  .sectionTitle {
+    font-size: 2rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .values {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .valueCard {
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .cta {
+    margin-top: 20px;
+  }
+
+  .ctaTitle {
+    font-size: 1.8rem;
+  }
+}
+
+/* =========================
+   CELULARES MENORES
+========================= */
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.9rem;
+  }
+
+  .introduction {
+    font-size: 0.85rem;
+  }
+
+  .primaryButton {
+    font-size: 0.9rem;
+    padding-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valueCard,
+  .primaryButton {
+    transition: none;
+  }
+
+  .valueCard:hover {
+    transform: none;
+  }
+}

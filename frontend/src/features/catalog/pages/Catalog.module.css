@@ -1,0 +1,276 @@
+.catalog {
+  width: 100%;
+  padding-block: var(--spacing-2xl);
+  background-color: var(--color-background);
+}
+
+/* Apresentação */
+
+.heading {
+  margin-bottom: var(--spacing-xl);
+}
+
+.subtitle {
+  display: inline-block;
+  margin-bottom: var(--spacing-sm);
+
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 4px;
+
+  color: var(--color-primary-dark);
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 500;
+
+  color: var(--color-brown);
+}
+
+.description {
+  margin-top: var(--spacing-sm);
+
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+}
+
+/* Área de filtros */
+
+.filters {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+
+  background-color: var(--color-background-secondary);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Pesquisa */
+
+.searchWrapper {
+  display: flex;
+  align-items: center;
+
+  gap: var(--spacing-md);
+  padding-inline: var(--spacing-md);
+
+  background-color: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  color: var(--color-primary-dark);
+}
+
+.searchWrapper:focus-within {
+  border-color: var(--color-primary-dark);
+}
+
+.searchWrapper input {
+  width: 100%;
+  min-width: 0;
+
+  padding-block: 14px;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.searchWrapper input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* Título dos filtros */
+
+.filterHeading {
+  display: flex;
+  align-items: center;
+
+  gap: var(--spacing-sm);
+
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+
+  color: var(--color-brown);
+}
+
+.clearButton {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+  margin-left: auto;
+
+  background: transparent;
+  border: none;
+
+  font-size: var(--font-size-xs);
+
+  color: var(--color-primary-dark);
+}
+
+.clearButton:hover {
+  text-decoration: underline;
+}
+
+/* Organização dos filtros */
+
+.filterGrid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: var(--spacing-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--spacing-sm);
+  min-width: 0;
+}
+
+.field label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+
+  color: var(--color-brown);
+}
+
+.field select {
+  width: 100%;
+  padding: 12px;
+
+  background-color: var(--color-background);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  font-size: var(--font-size-sm);
+
+  color: var(--color-text);
+
+  cursor: pointer;
+}
+
+/* Quantidade de resultados */
+
+.results {
+  padding-block: var(--spacing-lg);
+
+  font-size: var(--font-size-sm);
+
+  color: var(--color-text-secondary);
+}
+
+/* Lista de perfumes */
+
+.grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: var(--spacing-lg);
+}
+
+/* Nenhum resultado */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--spacing-md);
+
+  min-height: 300px;
+
+  text-align: center;
+  color: var(--color-primary-dark);
+}
+
+.empty h2 {
+  font-size: 2rem;
+}
+
+.empty p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.emptyButton {
+  padding: 12px 24px;
+
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-md);
+
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+
+  color: var(--color-brown);
+
+  transition: var(--transition-default);
+}
+
+.emptyButton:hover {
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-light);
+}
+
+/* Tablets */
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .filterGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 768px) {
+  .catalog {
+    padding-block: var(--spacing-xl);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: var(--spacing-md);
+  }
+
+  .filters {
+    padding: var(--spacing-md);
+  }
+
+  .description {
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .filterGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
