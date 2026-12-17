@@ -12,8 +12,8 @@ import {
   Save,
 } from 'lucide-react';
 
-import type { Perfume } from '../../../../catalog/types/perfume';
-import { perfumesMock } from '../../../../../mocks/perfumes.mock';
+import type { Perfume } from '../../../catalog/types/perfume';
+import { perfumesMock } from '../../../../mocks/perfumes.mock';
 
 import styles from './AdminStock.module.css';
 

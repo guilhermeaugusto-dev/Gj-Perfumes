@@ -22,9 +22,7 @@ import AdminPerfumes from '../features/admin/pages/perfumes/AdminPerfumes';
 import CreatePerfume from '../features/admin/pages/perfumes/CreatePerfume';
 
 import EditPerfume from '../features/admin/pages/perfumes/EditPerfume';
-
-import AdminStock from '../features/admin/pages/perfumes/stock/AdminStock';
-
+import AdminStock from '../features/admin/pages/stock/AdminStock';
 export default function AppRoutes() {
   return (
     <Routes>
