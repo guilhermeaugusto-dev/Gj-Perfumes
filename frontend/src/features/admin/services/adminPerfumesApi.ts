@@ -369,3 +369,47 @@ export async function enviarImagemPerfume(
 
   return resultado.imagemUrl;
 }
+export async function atualizarDestaquePerfume(
+  id: string,
+  destaque: boolean,
+): Promise<void> {
+
+  const response = await fetch(
+    `/api/admin/perfumes/${encodeURIComponent(id)}/destaque`,
+    {
+      method: 'PATCH',
+
+      credentials: 'same-origin',
+
+      headers: {
+        'Content-Type': 'application/json',
+      },
+
+      body: JSON.stringify({
+        destaque,
+      }),
+
+    },
+  );
+
+  if (response.status === 401) {
+
+    throw new Error(
+      'Sua sessão expirou. Entre novamente.',
+    );
+
+  }
+
+  if (!response.ok) {
+
+    const erro = await response.json().catch(
+      () => null,
+    );
+
+    throw new Error(
+      erro?.message ||
+      'Não foi possível atualizar o destaque.',
+    );
+
+  }
+}

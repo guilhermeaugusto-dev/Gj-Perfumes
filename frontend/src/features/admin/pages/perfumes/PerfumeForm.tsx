@@ -33,6 +33,8 @@ import {
   criarPerfume,
   atualizarPerfume,
   enviarImagemPerfume,
+  atualizarDestaquePerfume,
+
 } from '../../services/adminPerfumesApi';
 
 import styles from './PerfumeForm.module.css';
@@ -67,6 +69,9 @@ export default function PerfumeForm({
     useRef<HTMLInputElement>(null);
 
   const salvandoRef = useRef(false);
+  const [destaque, setDestaque] = useState(
+  perfume?.destaque ?? false,
+)
 
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
@@ -343,6 +348,49 @@ export default function PerfumeForm({
         }
 
       }
+      /* Atualizar destaque */
+
+if (destaque !== (perfume?.destaque ?? false)) {
+
+  try {
+
+    await atualizarDestaquePerfume(
+      perfumeId,
+      destaque,
+    );
+
+  } catch (error) {
+
+    const mensagem =
+      error instanceof Error
+        ? error.message
+        : 'Não foi possível salvar o destaque.';
+
+    if (!perfume) {
+
+      navigate(
+        `/admin/perfumes/${encodeURIComponent(perfumeId)}/editar`,
+        {
+          replace: true,
+
+          state: {
+            erroParcial:
+              `Perfume cadastrado, mas o destaque não foi salvo. ${mensagem}`,
+          },
+        },
+      );
+
+      return;
+    }
+
+    setError(
+      `Dados salvos, mas o destaque não foi atualizado. ${mensagem}`,
+    );
+
+    return;
+  }
+
+}
 
       /* Finalizar */
 
@@ -773,24 +821,28 @@ export default function PerfumeForm({
 
                 <label className={styles.checkboxLabel}>
 
-                  <input
-                    type="checkbox"
-                    checked={perfume?.destaque ?? false}
-                    disabled
-                  />
+  <input
+    type="checkbox"
+    checked={destaque}
+    onChange={(event) =>
+      setDestaque(event.target.checked)
+    }
+    disabled={isSaving}
+  />
 
-                  <div>
+  <div>
 
-                    <strong>Exibir em destaque</strong>
+    <strong>Exibir em destaque</strong>
 
-                    <p>
-                      O destaque será configurado após
-                      a integração dessa funcionalidade.
-                    </p>
+    <p>
+      Exibir este perfume na página inicial.
+      Caso existam quatro destaques, o último
+      será substituído.
+    </p>
 
-                  </div>
+  </div>
 
-                </label>
+</label>
 
               </div>
 
