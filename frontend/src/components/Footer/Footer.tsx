@@ -1,11 +1,10 @@
-import { Link } from 'react-router-dom';
-
 import {
   FaWhatsapp,
   FaInstagram,
-  FaFacebookF,
-  FaTiktok,
 } from 'react-icons/fa';
+
+import { Link } from 'react-router-dom';
+import { LockKeyhole } from 'lucide-react';
 
 import { siteConfig } from '../../config/site.config';
 
@@ -30,6 +29,7 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
+
       <div className={`container ${styles.content}`}>
 
         {/* Logo */}
@@ -106,33 +106,30 @@ export default function Footer() {
             </a>
           )}
 
-          {contact.facebook && (
-            <a
-              href={`https://www.facebook.com/${contact.facebook}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              className={styles.socialLink}
-            >
-              <FaFacebookF />
-            </a>
-          )}
-
-          {contact.tiktok && (
-            <a
-              href={`https://www.tiktok.com/@${contact.tiktok}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="TikTok"
-              className={styles.socialLink}
-            >
-              <FaTiktok />
-            </a>
-          )}
-
         </div>
 
       </div>
+
+      {/* Parte inferior do rodapé */}
+
+      <div className={`container ${styles.bottom}`}>
+
+        <span className={styles.copyright}>
+          © {new Date().getFullYear()} GJ Parfums.
+          Todos os direitos reservados.
+        </span>
+
+        <Link
+          to="/admin/login"
+          className={styles.adminLink}
+        >
+          <LockKeyhole size={14} />
+
+          Área administrativa
+        </Link>
+
+      </div>
+
     </footer>
   );
 }

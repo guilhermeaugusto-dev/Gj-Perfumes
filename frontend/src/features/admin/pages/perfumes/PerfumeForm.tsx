@@ -1,17 +1,39 @@
-import { useEffect, useRef, useState } from 'react';
-import type { FormEvent, ChangeEvent } from 'react';
-import { Link } from 'react-router-dom';
+import {
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+
+import type {
+  FormEvent,
+  ChangeEvent,
+} from 'react';
+
+import {
+  Link,
+  useNavigate,
+  useLocation,
+} from 'react-router-dom';
 
 import {
   ArrowLeft,
   Save,
   ImagePlus,
   ImageOff,
-  Trash2,
   Info,
+  LoaderCircle,
+  X,
 } from 'lucide-react';
 
-import type { Perfume } from '../../../catalog/types/perfume';
+import type {
+  Perfume,
+} from '../../../catalog/types/perfume';
+
+import {
+  criarPerfume,
+  atualizarPerfume,
+  enviarImagemPerfume,
+} from '../../services/adminPerfumesApi';
 
 import styles from './PerfumeForm.module.css';
 
@@ -19,14 +41,14 @@ interface PerfumeFormProps {
   perfume?: Perfume;
 }
 
-interface SelectedImage {
-  file: File;
-  url: string;
+interface ImagemSelecionada {
+  arquivo: File;
+  previewUrl: string;
 }
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
-const ALLOWED_IMAGE_TYPES = [
+const FORMATOS_PERMITIDOS = [
   'image/jpeg',
   'image/png',
   'image/webp',
@@ -35,117 +57,159 @@ const ALLOWED_IMAGE_TYPES = [
 export default function PerfumeForm({
   perfume,
 }: PerfumeFormProps) {
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const isEditing = Boolean(perfume);
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const inputImagemRef =
+    useRef<HTMLInputElement>(null);
 
-  const [selectedImage, setSelectedImage] =
-    useState<SelectedImage | null>(null);
+  const salvandoRef = useRef(false);
 
-  const [removeOriginalImage, setRemoveOriginalImage] =
-    useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
 
-  const [imageError, setImageError] = useState('');
-  const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
+  const [error, setError] = useState(() => {
 
-  const previewUrl =
-    selectedImage?.url ??
-    (removeOriginalImage ? undefined : perfume?.imagemUrl);
+    const estado = location.state as {
+      erroUpload?: unknown;
+    } | null;
 
-  /* Liberar a URL temporária da fotografia */
+    return typeof estado?.erroUpload === 'string'
+      ? estado.erroUpload
+      : '';
+  });
+
+  const [imagemSelecionada, setImagemSelecionada] =
+    useState<ImagemSelecionada | null>(null);
+
+  const imagemPreview =
+    imagemSelecionada?.previewUrl ??
+    perfume?.imagemUrl;
+
+  /* Liberar memória da pré-visualização */
 
   useEffect(() => {
+
+    if (!imagemSelecionada) return;
+
+    const url = imagemSelecionada.previewUrl;
+
     return () => {
-      if (selectedImage) {
-        URL.revokeObjectURL(selectedImage.url);
-      }
+      URL.revokeObjectURL(url);
     };
-  }, [selectedImage]);
+
+  }, [imagemSelecionada]);
 
   /* Selecionar fotografia */
 
-  function handleImageChange(
-    event: ChangeEvent<HTMLInputElement>
+  function handleSelecionarImagem(
+    event: ChangeEvent<HTMLInputElement>,
   ) {
-    const file = event.target.files?.[0];
 
-    setImageError('');
-    setMessage('');
+    const arquivo = event.target.files?.[0];
 
-    if (!file) return;
+    event.target.value = '';
 
-    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
-      setImageError('Selecione uma imagem JPG, PNG ou WebP.');
-      event.target.value = '';
-      setSelectedImage(null);
-      return;
-    }
-
-    if (file.size > MAX_IMAGE_SIZE) {
-      setImageError('A imagem deve possuir até 5 MB.');
-      event.target.value = '';
-      setSelectedImage(null);
-      return;
-    }
-
-    setSelectedImage({
-      file,
-      url: URL.createObjectURL(file),
-    });
-
-    setRemoveOriginalImage(false);
-  }
-
-  /* Remover fotografia */
-
-  function handleRemoveImage() {
-    setSelectedImage(null);
-    setRemoveOriginalImage(true);
-    setImageError('');
-    setMessage('');
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  }
-
-  /* Restaurar fotografia original */
-
-  function handleRestoreImage() {
-    setSelectedImage(null);
-    setRemoveOriginalImage(false);
-    setImageError('');
-    setMessage('');
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  }
-
-  /* Enviar formulário */
-
-  function handleSubmit(
-    event: FormEvent<HTMLFormElement>
-  ) {
-    event.preventDefault();
+    if (!arquivo) return;
 
     setError('');
-    setMessage('');
 
-    const formData = new FormData(event.currentTarget);
+    if (!FORMATOS_PERMITIDOS.includes(arquivo.type)) {
 
-    const nome = String(formData.get('nome') ?? '').trim();
+      setImagemSelecionada(null);
 
-    const marca = String(formData.get('marca') ?? '').trim();
+      setError(
+        'Selecione uma fotografia JPEG, PNG ou WebP.'
+      );
 
-    const categoria = String(formData.get('categoria') ?? '');
+      return;
+    }
 
-    const volumeMl = Number(formData.get('volumeMl'));
+    if (arquivo.size === 0) {
 
-    const preco = Number(formData.get('preco'));
+      setImagemSelecionada(null);
+      setError('A fotografia está vazia.');
 
-    const quantidade = Number(formData.get('quantidade'));
+      return;
+    }
+
+    if (arquivo.size > MAX_IMAGE_SIZE) {
+
+      setImagemSelecionada(null);
+
+      setError(
+        'A fotografia deve ter no máximo 5 MB.'
+      );
+
+      return;
+    }
+
+    setImagemSelecionada({
+      arquivo,
+      previewUrl: URL.createObjectURL(arquivo),
+    });
+  }
+
+  /* Cancelar seleção */
+
+  function cancelarImagem() {
+
+    setImagemSelecionada(null);
+    setError('');
+
+  }
+
+  /* Salvar perfume */
+
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>,
+  ) {
+
+    event.preventDefault();
+
+    if (salvandoRef.current) return;
+
+    setError('');
+
+    const formData = new FormData(
+      event.currentTarget,
+    );
+
+    const nome = String(
+      formData.get('nome') ?? '',
+    ).trim();
+
+    const marca = String(
+      formData.get('marca') ?? '',
+    ).trim();
+
+    const descricao = String(
+      formData.get('descricao') ?? '',
+    ).trim();
+
+    const categoria = String(
+      formData.get('categoria') ?? '',
+    );
+
+    const volumeMl = Number(
+      formData.get('volumeMl'),
+    );
+
+    const precoInformado = String(
+      formData.get('preco') ?? '',
+    ).trim();
+
+    const quantidadeInformada = String(
+      formData.get('quantidade') ?? '',
+    ).trim();
+
+    const preco = Number(precoInformado);
+    const quantidade = Number(quantidadeInformada);
+
+    /* Validações */
 
     if (!nome || !marca) {
       setError('Preencha o nome e a marca do perfume.');
@@ -160,58 +224,157 @@ export default function PerfumeForm({
       return;
     }
 
-    if (!Number.isSafeInteger(volumeMl) || volumeMl <= 0) {
-      setError('Informe um volume inteiro maior que zero.');
+    if (
+      !Number.isSafeInteger(volumeMl) ||
+      volumeMl <= 0 ||
+      volumeMl > 10000
+    ) {
+      setError('Informe um volume válido.');
       return;
     }
 
-    if (!Number.isFinite(preco) || preco <= 0) {
+    if (
+      !precoInformado ||
+      !Number.isFinite(preco) ||
+      preco < 0 ||
+      preco > 99999999.99
+    ) {
       setError('Informe um preço válido.');
       return;
     }
 
     if (
       !isEditing &&
-      (!Number.isSafeInteger(quantidade) || quantidade < 0)
+      (
+        !quantidadeInformada ||
+        !Number.isSafeInteger(quantidade) ||
+        quantidade < 0 ||
+        quantidade > 1000000
+      )
     ) {
-      setError('Informe uma quantidade inteira e não negativa.');
+      setError('Informe uma quantidade válida.');
       return;
     }
 
-    if (imageError) {
-      setError('Corrija ou descarte a fotografia inválida.');
-      return;
+    salvandoRef.current = true;
+    setIsSaving(true);
+
+    try {
+
+      let perfumeId: string;
+
+      /* Editar perfume existente */
+
+      if (perfume) {
+
+        perfumeId = perfume.id;
+
+        await atualizarPerfume(perfumeId, {
+          nome,
+          marca,
+          descricao,
+          categoria,
+          volumeMl,
+          preco,
+        });
+
+      } else {
+
+        /* Cadastrar novo perfume */
+
+        const novoPerfume = await criarPerfume({
+          nome,
+          marca,
+          descricao,
+          categoria,
+          volumeMl,
+          preco,
+          quantidade,
+        });
+
+        perfumeId = novoPerfume.id;
+
+      }
+
+      /* Enviar fotografia */
+
+      if (imagemSelecionada) {
+
+        setIsUploading(true);
+
+        try {
+
+          await enviarImagemPerfume(
+            perfumeId,
+            imagemSelecionada.arquivo,
+          );
+
+        } catch (uploadError) {
+
+          const mensagem =
+            uploadError instanceof Error
+              ? uploadError.message
+              : 'Não foi possível enviar a fotografia.';
+
+          if (!perfume) {
+
+            navigate(
+              `/admin/perfumes/${encodeURIComponent(
+                perfumeId,
+              )}/editar`,
+              {
+                replace: true,
+                state: {
+                  erroUpload:
+                    `Perfume cadastrado, mas a fotografia não foi salva. ${mensagem} Selecione a fotografia novamente.`,
+                },
+              },
+            );
+
+            return;
+          }
+
+          setError(
+            `Dados atualizados, mas a fotografia não foi salva. ${mensagem}`,
+          );
+
+          return;
+
+        }
+
+      }
+
+      /* Finalizar */
+
+      navigate('/admin/perfumes', {
+
+        replace: true,
+
+        state: {
+          message: isEditing
+            ? 'Perfume atualizado com sucesso.'
+            : 'Perfume cadastrado com sucesso.',
+        },
+
+      });
+
+    } catch (error) {
+
+      setError(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível salvar o perfume.',
+      );
+
+    } finally {
+
+      salvandoRef.current = false;
+
+      setIsSaving(false);
+      setIsUploading(false);
+
     }
 
-    if (selectedImage) {
-      formData.set('imagem', selectedImage.file);
-    }
-
-    formData.set(
-      'removerImagem',
-      String(removeOriginalImage)
-    );
-
-    formData.set(
-      'destaque',
-      String(formData.has('destaque'))
-    );
-
-    /*
-      Futuramente, o FormData será enviado
-      para a API através do Axios.
-
-      Cadastro: POST /perfumes
-      Edição: PATCH /perfumes/:id
-
-      A quantidade não será enviada na edição.
-    */
-
-    setMessage(
-      isEditing
-        ? 'Alterações validadas. O salvamento será habilitado após a integração com o servidor.'
-        : 'Cadastro validado. O salvamento será habilitado após a integração com o servidor.'
-    );
   }
 
   return (
@@ -219,21 +382,24 @@ export default function PerfumeForm({
 
       {/* Voltar */}
 
-      <Link
-        to="/admin/preview/perfumes"
-        className={styles.backLink}
-      >
-        <ArrowLeft size={20} />
-
-        Voltar para perfumes
-      </Link>
+      {!isSaving && (
+        <Link
+          to="/admin/perfumes"
+          className={styles.backLink}
+        >
+          <ArrowLeft size={20} />
+          Voltar para perfumes
+        </Link>
+      )}
 
       {/* Cabeçalho */}
 
       <div className={styles.heading}>
 
         <h2 className={styles.title}>
-          {isEditing ? 'Editar perfume' : 'Novo perfume'}
+          {isEditing
+            ? 'Editar perfume'
+            : 'Novo perfume'}
         </h2>
 
         <p className={styles.description}>
@@ -247,25 +413,23 @@ export default function PerfumeForm({
       <form
         className={styles.form}
         onSubmit={handleSubmit}
+        aria-busy={isSaving}
       >
 
+        {/* Erros */}
+
         {error && (
-          <div className={styles.error} role="alert">
+          <div
+            className={styles.error}
+            role="alert"
+          >
             {error}
-          </div>
-        )}
-
-        {message && (
-          <div className={styles.message} role="status">
-            <Info size={21} />
-
-            <span>{message}</span>
           </div>
         )}
 
         <div className={styles.formGrid}>
 
-          {/* Informações do perfume */}
+          {/* Informações */}
 
           <article className={styles.panel}>
 
@@ -282,7 +446,10 @@ export default function PerfumeForm({
               {/* Nome */}
 
               <div className={styles.field}>
-                <label htmlFor="nome">Nome do perfume *</label>
+
+                <label htmlFor="nome">
+                  Nome do perfume *
+                </label>
 
                 <input
                   id="nome"
@@ -290,15 +457,20 @@ export default function PerfumeForm({
                   type="text"
                   placeholder="Ex.: Sauvage"
                   defaultValue={perfume?.nome ?? ''}
-                  maxLength={120}
+                  maxLength={150}
+                  disabled={isSaving}
                   required
                 />
+
               </div>
 
               {/* Marca */}
 
               <div className={styles.field}>
-                <label htmlFor="marca">Marca *</label>
+
+                <label htmlFor="marca">
+                  Marca *
+                </label>
 
                 <input
                   id="marca"
@@ -307,8 +479,10 @@ export default function PerfumeForm({
                   placeholder="Ex.: Dior"
                   defaultValue={perfume?.marca ?? ''}
                   maxLength={100}
+                  disabled={isSaving}
                   required
                 />
+
               </div>
 
               <div className={styles.fieldsRow}>
@@ -316,12 +490,16 @@ export default function PerfumeForm({
                 {/* Categoria */}
 
                 <div className={styles.field}>
-                  <label htmlFor="categoria">Categoria *</label>
+
+                  <label htmlFor="categoria">
+                    Categoria *
+                  </label>
 
                   <select
                     id="categoria"
                     name="categoria"
                     defaultValue={perfume?.categoria ?? ''}
+                    disabled={isSaving}
                     required
                   >
                     <option value="">
@@ -336,23 +514,30 @@ export default function PerfumeForm({
                       Feminino
                     </option>
                   </select>
+
                 </div>
 
                 {/* Volume */}
 
                 <div className={styles.field}>
-                  <label htmlFor="volumeMl">Volume (ml) *</label>
+
+                  <label htmlFor="volumeMl">
+                    Volume (ml) *
+                  </label>
 
                   <input
                     id="volumeMl"
                     name="volumeMl"
                     type="number"
                     min={1}
+                    max={10000}
                     step={1}
                     placeholder="100"
                     defaultValue={perfume?.volumeMl ?? ''}
+                    disabled={isSaving}
                     required
                   />
+
                 </div>
 
               </div>
@@ -362,30 +547,40 @@ export default function PerfumeForm({
                 {/* Preço */}
 
                 <div className={styles.field}>
-                  <label htmlFor="preco">Preço (R$) *</label>
+
+                  <label htmlFor="preco">
+                    Preço (R$) *
+                  </label>
 
                   <input
                     id="preco"
                     name="preco"
                     type="number"
-                    min={0.01}
+                    min={0}
+                    max={99999999.99}
                     step={0.01}
                     placeholder="0,00"
                     defaultValue={perfume?.preco ?? ''}
+                    disabled={isSaving}
                     required
                   />
+
                 </div>
 
                 {/* Estoque */}
 
                 <div className={styles.field}>
+
                   <label htmlFor="quantidade">
+
                     {isEditing
                       ? 'Estoque atual'
                       : 'Quantidade inicial *'}
+
                   </label>
 
                   {isEditing ? (
+
                     <input
                       id="quantidade"
                       type="number"
@@ -393,47 +588,64 @@ export default function PerfumeForm({
                       className={styles.readOnly}
                       readOnly
                     />
+
                   ) : (
+
                     <input
                       id="quantidade"
                       name="quantidade"
                       type="number"
                       min={0}
+                      max={1000000}
                       step={1}
                       defaultValue={0}
+                      disabled={isSaving}
                       required
                     />
+
                   )}
+
                 </div>
 
               </div>
 
               {isEditing && (
+
                 <div className={styles.stockNotice}>
+
                   <Info size={20} />
 
                   <span>
                     Para alterar a quantidade, acesse a página de{' '}
-                    <Link to="/admin/preview/estoque">
+
+                    <Link to="/admin/estoque">
                       Controle de estoque
                     </Link>.
+
                   </span>
+
                 </div>
+
               )}
 
               {/* Descrição */}
 
               <div className={styles.field}>
-                <label htmlFor="descricao">Descrição</label>
+
+                <label htmlFor="descricao">
+                  Descrição
+                </label>
 
                 <textarea
                   id="descricao"
                   name="descricao"
                   rows={5}
-                  maxLength={3000}
+                  maxLength={5000}
                   placeholder="Descreva a fragrância, suas características e notas..."
                   defaultValue={perfume?.descricao ?? ''}
+                  disabled={isSaving}
                 />
+
               </div>
 
             </div>
@@ -449,95 +661,101 @@ export default function PerfumeForm({
             <article className={styles.panel}>
 
               <div className={styles.panelHeader}>
+
                 <h3>Fotografia</h3>
 
-                <p>
-                  Imagem apresentada no catálogo.
-                </p>
+                <p>Imagem apresentada no catálogo.</p>
+
               </div>
 
               <div className={styles.imageContent}>
 
+                {/* Pré-visualização */}
+
                 <div className={styles.imagePreview}>
 
-                  {previewUrl ? (
+                  {imagemPreview ? (
+
                     <img
-                      src={previewUrl}
-                      alt="Prévia do perfume"
+                      src={imagemPreview}
+                      alt={perfume?.nome ?? 'Fotografia do perfume'}
                     />
+
                   ) : (
+
                     <div className={styles.imagePlaceholder}>
 
-                      <ImageOff size={48} strokeWidth={1.3} />
+                      <ImageOff
+                        size={48}
+                        strokeWidth={1.3}
+                      />
 
                       <span>Nenhuma fotografia</span>
 
                     </div>
+
                   )}
 
                 </div>
 
+                {/* Seletor de arquivo */}
+
                 <input
-                  ref={fileInputRef}
+                  ref={inputImagemRef}
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
-                  className={styles.fileInput}
-                  onChange={handleImageChange}
+                  onChange={handleSelecionarImagem}
+                  disabled={isSaving}
                   hidden
                 />
 
                 <button
                   type="button"
                   className={styles.uploadButton}
-                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isSaving}
+                  onClick={() =>
+                    inputImagemRef.current?.click()
+                  }
                 >
+
                   <ImagePlus size={21} />
 
-                  {previewUrl
-                    ? 'Alterar fotografia'
+                  {imagemPreview
+                    ? 'Trocar fotografia'
                     : 'Selecionar fotografia'}
+
                 </button>
 
-                {previewUrl && (
-                  <button
-                    type="button"
-                    className={styles.removeButton}
-                    onClick={handleRemoveImage}
-                  >
-                    <Trash2 size={19} />
+                {/* Fotografia selecionada */}
 
-                    Remover fotografia
-                  </button>
-                )}
+                {imagemSelecionada && (
 
-                {perfume?.imagemUrl &&
-                  (selectedImage || removeOriginalImage) && (
+                  <>
+                    <p className={styles.selectedImageName}>
+
+                      {imagemSelecionada.arquivo.name}
+
+                    </p>
+
                     <button
                       type="button"
-                      className={styles.secondaryButton}
-                      onClick={handleRestoreImage}
+                      className={styles.removeImageButton}
+                      onClick={cancelarImagem}
+                      disabled={isSaving}
                     >
-                      Restaurar fotografia original
+
+                      <X size={17} />
+
+                      Cancelar seleção
+
                     </button>
-                  )}
+                  </>
+
+                )}
 
                 <p className={styles.imageHint}>
-                  Formatos JPG, PNG ou WebP. Até 5 MB.
+                  JPEG, PNG ou WebP. Até 5 MB.
                 </p>
-
-                {imageError && (
-                  <div className={styles.imageError} role="alert">
-                    <span>{imageError}</span>
-
-                    <button
-                      type="button"
-                      className={styles.secondaryButton}
-                      onClick={() => setImageError('')}
-                    >
-                      Descartar arquivo inválido
-                    </button>
-                  </div>
-                )}
 
               </div>
 
@@ -557,16 +775,19 @@ export default function PerfumeForm({
 
                   <input
                     type="checkbox"
-                    name="destaque"
-                    defaultChecked={perfume?.destaque ?? false}
+                    checked={perfume?.destaque ?? false}
+                    disabled
                   />
 
                   <div>
+
                     <strong>Exibir em destaque</strong>
 
                     <p>
-                      Apresentar este perfume na página inicial.
+                      O destaque será configurado após
+                      a integração dessa funcionalidade.
                     </p>
+
                   </div>
 
                 </label>
@@ -587,22 +808,44 @@ export default function PerfumeForm({
 
           <div className={styles.footerActions}>
 
-            <Link
-              to="/admin/preview/perfumes"
-              className={styles.cancelButton}
-            >
-              Cancelar
-            </Link>
+            {!isSaving && (
+
+              <Link
+                to="/admin/perfumes"
+                className={styles.cancelButton}
+              >
+                Cancelar
+              </Link>
+
+            )}
 
             <button
               type="submit"
               className={styles.primaryButton}
+              disabled={isSaving}
             >
-              <Save size={20} />
 
-              {isEditing
-                ? 'Salvar alterações'
-                : 'Cadastrar perfume'}
+              {isSaving ? (
+
+                <LoaderCircle
+                  size={20}
+                  className={styles.spinner}
+                />
+
+              ) : (
+
+                <Save size={20} />
+
+              )}
+
+              {isUploading
+                ? 'Enviando fotografia...'
+                : isSaving
+                  ? 'Salvando...'
+                  : isEditing
+                    ? 'Salvar alterações'
+                    : 'Cadastrar perfume'}
+
             </button>
 
           </div>

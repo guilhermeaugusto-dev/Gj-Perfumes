@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import {
@@ -8,31 +9,102 @@ import {
   AlertTriangle,
   Plus,
   ChevronRight,
+  RefreshCw,
+  LoaderCircle,
+  AlertCircle,
 } from 'lucide-react';
 
-import { perfumesMock } from '../../../mocks/perfumes.mock';
+import {
+  buscarResumoDashboard,
+} from '../services/adminPerfumesApi';
+
+import type {
+  ResumoDashboard,
+} from '../services/adminPerfumesApi';
 
 import styles from './Dashboard.module.css';
 
-const LOW_STOCK_LIMIT = 3;
-
 export default function Dashboard() {
-  const perfumes = perfumesMock;
 
-  const totalPerfumes = perfumes.length;
+  const [resumo, setResumo] =
+    useState<ResumoDashboard | null>(null);
 
-  const totalEstoque = perfumes.reduce(
-    (total, perfume) => total + perfume.quantidade,
-    0
-  );
+  const [carregando, setCarregando] =
+    useState(true);
 
-  const disponiveis = perfumes.filter(
-    (perfume) => perfume.quantidade > 0
-  ).length;
+  const [erro, setErro] =
+    useState('');
 
-  const esgotados = perfumes.filter(
-    (perfume) => perfume.quantidade === 0
-  ).length;
+  const [versao, setVersao] =
+    useState(0);
+
+  /* Carregar informações */
+
+  useEffect(() => {
+
+    const controller = new AbortController();
+
+    setCarregando(true);
+    setErro('');
+
+    async function carregarDashboard() {
+
+      try {
+
+        const dados = await buscarResumoDashboard(
+          controller.signal
+        );
+
+        if (!controller.signal.aborted) {
+          setResumo(dados);
+        }
+
+      } catch (error) {
+
+        if (!controller.signal.aborted) {
+
+          setErro(
+            error instanceof Error
+              ? error.message
+              : 'Não foi possível carregar o dashboard.'
+          );
+
+        }
+
+      } finally {
+
+        if (!controller.signal.aborted) {
+          setCarregando(false);
+        }
+
+      }
+
+    }
+
+    void carregarDashboard();
+
+    return () => controller.abort();
+
+  }, [versao]);
+
+  /* Atualizar informações */
+
+  function atualizarDashboard() {
+
+    setVersao(
+      (anterior) => anterior + 1
+    );
+
+  }
+
+  /* Indicadores */
+
+  const totalPerfumes = resumo?.totalPerfumes;
+  const totalEstoque = resumo?.totalEstoque;
+  const disponiveis = resumo?.disponiveis;
+  const esgotados = resumo?.esgotados;
+
+  const stockAlerts = resumo?.alertas ?? [];
 
   const indicators = [
     {
@@ -65,67 +137,61 @@ export default function Dashboard() {
     },
   ];
 
-  /* =========================
-     GRÁFICO
-  ========================= */
+  /* Gráfico */
 
-  const percentualDisponiveis = totalPerfumes
-    ? (disponiveis / totalPerfumes) * 100
+  const percentualDisponiveis = resumo?.totalPerfumes
+
+    ? (
+        resumo.disponiveis /
+        resumo.totalPerfumes
+      ) * 100
+
     : 0;
 
-  const chartBackground = totalPerfumes
+  const chartBackground = resumo?.totalPerfumes
+
     ? `conic-gradient(
         #56752e 0% ${percentualDisponiveis}%,
         #943b2a ${percentualDisponiveis}% 100%
       )`
+
     : '#eee7de';
 
-  /* =========================
-     ALERTAS DE ESTOQUE
-  ========================= */
-
-  const stockAlerts = perfumes
-    .filter(
-      (perfume) =>
-        perfume.quantidade <= LOW_STOCK_LIMIT
-    )
-    .sort(
-      (a, b) => a.quantidade - b.quantidade
-    );
-
-  /* =========================
-     AÇÕES RÁPIDAS
-  ========================= */
+  /* Ações rápidas */
 
   const quickActions = [
     {
       title: 'Cadastrar perfume',
       description: 'Adicionar um produto ao catálogo',
-      path: '/admin/preview/perfumes/novo',
+      path: '/admin/perfumes/novo',
       icon: Plus,
     },
     {
       title: 'Gerenciar perfumes',
       description: 'Consultar e editar os produtos',
-      path: '/admin/preview/perfumes',
+      path: '/admin/perfumes',
       icon: Package,
     },
     {
       title: 'Atualizar estoque',
       description: 'Adicionar ou retirar unidades',
-      path: '/admin/preview/estoque',
+      path: '/admin/estoque',
       icon: Boxes,
     },
   ];
 
   return (
-    <section className={styles.dashboard}>
+    <section
+      className={styles.dashboard}
+      aria-busy={carregando}
+    >
 
       {/* Cabeçalho */}
 
       <div className={styles.heading}>
 
         <div>
+
           <h2 className={styles.title}>
             Dashboard
           </h2>
@@ -133,22 +199,70 @@ export default function Dashboard() {
           <p className={styles.description}>
             Acompanhe a situação do seu catálogo.
           </p>
+
         </div>
 
-        <span className={styles.previewLabel}>
-          Dados de demonstração
-        </span>
+        <button
+          type="button"
+          className={styles.refreshButton}
+          onClick={atualizarDashboard}
+          disabled={carregando}
+        >
+
+          <RefreshCw
+            size={17}
+            className={
+              carregando ? styles.spinner : undefined
+            }
+          />
+
+          {carregando
+            ? 'Atualizando...'
+            : 'Atualizar'}
+
+        </button>
 
       </div>
+
+      {/* Erro */}
+
+      {erro && (
+
+        <div
+          className={styles.errorMessage}
+          role="alert"
+        >
+
+          <AlertCircle size={20} />
+
+          <span>
+            {erro}
+
+            {resumo && ' Exibindo os últimos dados carregados.'}
+          </span>
+
+          <button
+            type="button"
+            onClick={atualizarDashboard}
+            disabled={carregando}
+          >
+            Tentar novamente
+          </button>
+
+        </div>
+
+      )}
 
       {/* Indicadores */}
 
       <div className={styles.indicators}>
 
         {indicators.map((indicator) => {
+
           const Icon = indicator.icon;
 
           return (
+
             <article
               key={indicator.title}
               className={styles.indicatorCard}
@@ -163,13 +277,21 @@ export default function Dashboard() {
                 <div
                   className={`${styles.iconContainer} ${indicator.color}`}
                 >
-                  <Icon size={22} strokeWidth={1.8} />
+
+                  <Icon
+                    size={21}
+                    strokeWidth={1.8}
+                  />
+
                 </div>
 
               </div>
 
               <strong className={styles.indicatorValue}>
-                {indicator.value}
+
+                {indicator.value?.toLocaleString('pt-BR')
+                  ?? '—'}
+
               </strong>
 
               <p className={styles.indicatorDescription}>
@@ -186,7 +308,7 @@ export default function Dashboard() {
 
       <div className={styles.panels}>
 
-        {/* Gráfico de disponibilidade */}
+        {/* Gráfico */}
 
         <article className={styles.panel}>
 
@@ -206,13 +328,20 @@ export default function Dashboard() {
 
             <div
               className={styles.chart}
-              style={{ background: chartBackground }}
+              style={{
+                background: chartBackground,
+              }}
               aria-hidden="true"
             >
 
               <div className={styles.chartCenter}>
-                <strong>{totalPerfumes}</strong>
+
+                <strong>
+                  {totalPerfumes ?? '—'}
+                </strong>
+
                 <span>Perfumes</span>
+
               </div>
 
             </div>
@@ -227,7 +356,9 @@ export default function Dashboard() {
 
                 <span>Disponíveis</span>
 
-                <strong>{disponiveis}</strong>
+                <strong>
+                  {disponiveis ?? '—'}
+                </strong>
 
               </div>
 
@@ -239,7 +370,9 @@ export default function Dashboard() {
 
                 <span>Esgotados</span>
 
-                <strong>{esgotados}</strong>
+                <strong>
+                  {esgotados ?? '—'}
+                </strong>
 
               </div>
 
@@ -268,9 +401,11 @@ export default function Dashboard() {
           <div className={styles.quickActions}>
 
             {quickActions.map((action) => {
+
               const Icon = action.icon;
 
               return (
+
                 <Link
                   key={action.path}
                   to={action.path}
@@ -278,14 +413,23 @@ export default function Dashboard() {
                 >
 
                   <div className={styles.actionIcon}>
-                    <Icon size={21} strokeWidth={1.8} />
+
+                    <Icon
+                      size={21}
+                      strokeWidth={1.8}
+                    />
+
                   </div>
 
                   <div className={styles.actionInfo}>
 
-                    <strong>{action.title}</strong>
+                    <strong>
+                      {action.title}
+                    </strong>
 
-                    <span>{action.description}</span>
+                    <span>
+                      {action.description}
+                    </span>
 
                   </div>
 
@@ -295,6 +439,7 @@ export default function Dashboard() {
                   />
 
                 </Link>
+
               );
             })}
 
@@ -315,25 +460,34 @@ export default function Dashboard() {
             <div>
 
               <h3 className={styles.panelTitle}>
+
                 <AlertTriangle size={20} />
 
                 Atenção ao estoque
+
               </h3>
 
               <p className={styles.panelDescription}>
+
                 Perfumes esgotados ou com até{' '}
-                {LOW_STOCK_LIMIT} unidades disponíveis.
+
+                {resumo?.limiteEstoqueBaixo ?? 3}
+
+                {' '}unidades disponíveis.
+
               </p>
 
             </div>
 
             <Link
-              to="/admin/preview/estoque"
+              to="/admin/estoque"
               className={styles.viewStock}
             >
+
               Ver estoque
 
               <ChevronRight size={17} />
+
             </Link>
 
           </div>
@@ -342,17 +496,48 @@ export default function Dashboard() {
 
         <div className={styles.stockList}>
 
-          {stockAlerts.length === 0 ? (
+          {carregando && !resumo ? (
+
+            <div
+              className={styles.empty}
+              role="status"
+            >
+
+              <LoaderCircle
+                size={32}
+                className={styles.spinner}
+              />
+
+              <p>Carregando alertas...</p>
+
+            </div>
+
+          ) : !resumo ? (
 
             <div className={styles.empty}>
 
-              <CheckCircle size={36} strokeWidth={1.4} />
+              <AlertCircle size={32} />
+
+              <p>Informações indisponíveis.</p>
+
+            </div>
+
+          ) : stockAlerts.length === 0 ? (
+
+            <div className={styles.empty}>
+
+              <CheckCircle
+                size={36}
+                strokeWidth={1.4}
+              />
 
               <p>Nenhum alerta de estoque.</p>
 
               <span>
-                {perfumes.length === 0
+                {totalPerfumes === 0
+
                   ? 'Nenhum perfume cadastrado.'
+
                   : 'Todos os perfumes possuem estoque suficiente.'}
               </span>
 
@@ -368,12 +553,19 @@ export default function Dashboard() {
               >
 
                 <div className={styles.stockIcon}>
-                  <Package size={22} strokeWidth={1.6} />
+
+                  <Package
+                    size={22}
+                    strokeWidth={1.6}
+                  />
+
                 </div>
 
                 <div className={styles.stockInfo}>
 
-                  <strong>{perfume.nome}</strong>
+                  <strong>
+                    {perfume.nome}
+                  </strong>
 
                   <span>
                     {perfume.marca} · {perfume.volumeMl} ml
@@ -390,7 +582,9 @@ export default function Dashboard() {
                 >
 
                   {perfume.quantidade === 0
+
                     ? 'Esgotado'
+
                     : `${perfume.quantidade} ${
                         perfume.quantidade === 1
                           ? 'unidade'
@@ -406,6 +600,33 @@ export default function Dashboard() {
           )}
 
         </div>
+
+        {/* Total de alertas */}
+
+        {resumo &&
+          resumo.totalAlertas > stockAlerts.length && (
+
+          <div className={styles.stockFooter}>
+
+            <span>
+              Exibindo {stockAlerts.length} de{' '}
+              {resumo.totalAlertas} alertas.
+            </span>
+
+            <Link
+              to="/admin/estoque"
+              className={styles.viewStock}
+            >
+
+              Ver todos
+
+              <ChevronRight size={16} />
+
+            </Link>
+
+          </div>
+
+        )}
 
       </article>
 

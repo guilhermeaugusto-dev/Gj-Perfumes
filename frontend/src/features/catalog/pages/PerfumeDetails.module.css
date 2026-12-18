@@ -362,3 +362,58 @@
     transition: none;
   }
 }
+/* Carregamento */
+
+.loadingIcon {
+  color: #b58236;
+  animation: detailsSpin 0.8s linear infinite;
+}
+
+@keyframes detailsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Botão de tentar novamente */
+
+.retryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 42px;
+  padding: 10px 20px;
+
+  border: 1px solid #c7a063;
+  border-radius: 8px;
+
+  background: #f5e5cd;
+  color: #492819;
+
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retryButton:hover {
+  background: #e8c993;
+}
+
+.retryButton:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loadingIcon {
+    animation: none;
+  }
+
+  .retryButton {
+    transition: none;
+  }
+}

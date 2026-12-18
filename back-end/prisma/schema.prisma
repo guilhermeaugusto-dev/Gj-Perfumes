@@ -1,0 +1,55 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Categorias de perfumes
+
+enum Categoria {
+  masculino
+  feminino
+}
+
+// Cadastro de perfumes
+
+model Perfume {
+  id            String    @id @default(uuid()) @db.Uuid
+  nome          String    @db.VarChar(150)
+  marca         String    @db.VarChar(100)
+  descricao     String    @db.Text
+  categoria     Categoria
+  volumeMl      Int
+  preco         Decimal   @db.Decimal(10, 2)
+  quantidade    Int       @default(0)
+  imagemUrl     String?
+  destaque      Boolean   @default(false)
+  ordemDestaque Int?      @unique
+  criadoEm      DateTime  @default(now())
+  atualizadoEm  DateTime  @updatedAt
+
+  @@index([nome, id])
+  @@index([categoria, nome, id])
+  @@index([preco, id])
+  @@index([destaque, nome, id])
+  @@index([marca, nome, id])
+  @@map("perfumes")
+}
+
+// Administradores do catálogo
+
+model Administrador {
+  id           String   @id @default(uuid()) @db.Uuid
+  nome         String   @db.VarChar(100)
+  email        String   @unique @db.VarChar(254)
+  senhaHash    String
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@map("administradores")
+}

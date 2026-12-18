@@ -1,4 +1,9 @@
-import { useState } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+
 import type { FormEvent } from 'react';
 
 import {
@@ -10,64 +15,119 @@ import {
   Minus,
   Plus,
   Save,
+  LoaderCircle,
+  AlertCircle,
+  RefreshCw,
+  ChevronLeft,
+  ChevronRight,
+  X,
 } from 'lucide-react';
 
-import type { Perfume } from '../../../catalog/types/perfume';
-import { perfumesMock } from '../../../../mocks/perfumes.mock';
+import type {
+  Perfume,
+  PerfumeStatus,
+} from '../../../catalog/types/perfume';
+
+import {
+  useCatalogPerfumes,
+} from '../../../catalog/hooks/useCatalogPerfumes';
+
+import {
+  atualizarEstoque,
+  buscarResumoDashboard,
+  ConflitoEstoqueError,
+} from '../../services/adminPerfumesApi';
+
+import type {
+  ResumoDashboard,
+} from '../../services/adminPerfumesApi';
 
 import styles from './AdminStock.module.css';
 
 const LOW_STOCK_LIMIT = 3;
+const MAX_STOCK = 1000000;
+const LIMITE = 12;
 
-function normalizeText(value: string) {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
+type StockFilter = PerfumeStatus | 'baixo' | '';
+
+interface Notice {
+  tipo: 'sucesso' | 'erro';
+  texto: string;
 }
 
-/* Controle individual de estoque */
+interface Draft {
+  valor: string;
+  anterior: number;
+}
+
+/* =========================
+   CONTROLE INDIVIDUAL
+========================= */
 
 interface StockItemProps {
   perfume: Perfume;
-  onUpdate: (id: string, quantity: number) => void;
+  blocked: boolean;
+  onRefresh: () => void;
+  onNotice: (notice: Notice | null) => void;
 }
 
 function StockItem({
   perfume,
-  onUpdate,
+  blocked,
+  onRefresh,
+  onNotice,
 }: StockItemProps) {
-  const [draft, setDraft] = useState<string | null>(null);
-  const [savedMessage, setSavedMessage] = useState('');
+
+  const [draft, setDraft] =
+    useState<Draft | null>(null);
+
+  const [isSaving, setIsSaving] =
+    useState(false);
+
+  const [error, setError] = useState('');
+
+  const savingRef = useRef(false);
 
   const currentQuantity = perfume.quantidade;
-  const inputValue = draft ?? String(currentQuantity);
-  const newQuantity = Number(inputValue);
 
-  const isEditing = draft !== null;
+  const inputValue =
+    draft?.valor ?? String(currentQuantity);
+
+  const previousQuantity =
+    draft?.anterior ?? currentQuantity;
+
+  const newQuantity = Number(inputValue);
 
   const isValid =
     inputValue.trim() !== '' &&
     Number.isSafeInteger(newQuantity) &&
-    newQuantity >= 0;
+    newQuantity >= 0 &&
+    newQuantity <= MAX_STOCK;
 
   const hasChanges =
-    isValid && newQuantity !== currentQuantity;
+    isValid &&
+    draft !== null &&
+    newQuantity !== previousQuantity;
+
+  const disabled = blocked || isSaving;
 
   /* Situação do estoque */
 
   const status =
     currentQuantity === 0
+
       ? {
           label: 'Esgotado',
           className: styles.outOfStock,
         }
+
       : currentQuantity <= LOW_STOCK_LIMIT
+
         ? {
             label: 'Estoque baixo',
             className: styles.lowStock,
           }
+
         : {
             label: 'Disponível',
             className: styles.available,
@@ -76,80 +136,182 @@ function StockItem({
   /* Alterar quantidade */
 
   function handleQuantityChange(value: string) {
-    setSavedMessage('');
 
-    setDraft(
-      value === String(currentQuantity)
-        ? null
-        : value
-    );
+    setError('');
+
+    setDraft((anterior) => {
+
+      const quantidadeOriginal =
+        anterior?.anterior ?? currentQuantity;
+
+      if (value === String(quantidadeOriginal)) {
+        return null;
+      }
+
+      return {
+        valor: value,
+        anterior: quantidadeOriginal,
+      };
+
+    });
+
   }
 
-  /* Aumentar quantidade */
+  /* Acrescentar unidade */
 
   function handleIncrease() {
+
     if (
+      disabled ||
       !isValid ||
-      newQuantity >= Number.MAX_SAFE_INTEGER
+      newQuantity >= MAX_STOCK
     ) {
       return;
     }
 
-    handleQuantityChange(String(newQuantity + 1));
+    handleQuantityChange(
+      String(newQuantity + 1)
+    );
+
   }
 
-  /* Diminuir quantidade */
+  /* Retirar unidade */
 
   function handleDecrease() {
-    if (!isValid || newQuantity <= 0) {
+
+    if (
+      disabled ||
+      !isValid ||
+      newQuantity <= 0
+    ) {
       return;
     }
 
-    handleQuantityChange(String(newQuantity - 1));
+    handleQuantityChange(
+      String(newQuantity - 1)
+    );
+
   }
 
   /* Salvar alteração */
 
-  function handleSave(event: FormEvent<HTMLFormElement>) {
+  async function handleSave(
+    event: FormEvent<HTMLFormElement>
+  ) {
+
     event.preventDefault();
 
-    if (!hasChanges) {
+    if (
+      !hasChanges ||
+      disabled ||
+      savingRef.current
+    ) {
       return;
     }
 
-    onUpdate(perfume.id, newQuantity);
+    savingRef.current = true;
 
-    setDraft(null);
+    setIsSaving(true);
+    setError('');
+    onNotice(null);
 
-    setSavedMessage(
-      'Estoque atualizado nesta sessão.'
-    );
+    try {
+
+      const resultado = await atualizarEstoque(
+        perfume.id,
+        previousQuantity,
+        newQuantity
+      );
+
+      setDraft(null);
+
+      onNotice({
+
+        tipo: 'sucesso',
+
+        texto:
+          `Estoque de ${perfume.nome} atualizado para ${resultado.quantidade} unidades.`,
+
+      });
+
+      onRefresh();
+
+    } catch (error) {
+
+      if (error instanceof ConflitoEstoqueError) {
+
+        setDraft(null);
+
+        onNotice({
+
+          tipo: 'erro',
+
+          texto:
+            `O estoque de ${perfume.nome} foi alterado para ${error.quantidadeAtual} unidades. Confira a quantidade e refaça a alteração.`,
+
+        });
+
+        onRefresh();
+
+      } else {
+
+        setError(
+
+          error instanceof Error
+            ? error.message
+            : 'Não foi possível atualizar o estoque.'
+
+        );
+
+      }
+
+    } finally {
+
+      savingRef.current = false;
+
+      setIsSaving(false);
+
+    }
+
   }
 
   /* Cancelar alteração */
 
   function handleCancel() {
+
     setDraft(null);
-    setSavedMessage('');
+
+    setError('');
+
   }
 
   return (
+
     <article className={styles.stockRow}>
 
-      {/* Informações do perfume */}
+      {/* Produto */}
 
       <div className={styles.product}>
 
         <div className={styles.productImage}>
+
           {perfume.imagemUrl ? (
+
             <img
               src={perfume.imagemUrl}
               alt={perfume.nome}
               loading="lazy"
             />
+
           ) : (
-            <ImageOff size={26} strokeWidth={1.5} />
+
+            <ImageOff
+              size={26}
+              strokeWidth={1.5}
+            />
+
           )}
+
         </div>
 
         <div className={styles.productInfo}>
@@ -157,13 +319,17 @@ function StockItem({
           <strong>{perfume.nome}</strong>
 
           <span className={styles.productDescription}>
+
             {perfume.marca} · {perfume.volumeMl} ml
+
           </span>
 
           <span
             className={`${styles.status} ${status.className}`}
           >
+
             {status.label}
+
           </span>
 
         </div>
@@ -175,6 +341,7 @@ function StockItem({
       <form
         className={styles.stockForm}
         onSubmit={handleSave}
+        aria-busy={isSaving}
         noValidate
       >
 
@@ -187,12 +354,18 @@ function StockItem({
             <button
               type="button"
               className={styles.minusButton}
-              disabled={!isValid || newQuantity <= 0}
+              disabled={
+                disabled ||
+                !isValid ||
+                newQuantity <= 0
+              }
               onClick={handleDecrease}
               aria-label={`Retirar uma unidade de ${perfume.nome}`}
               title="Retirar uma unidade"
             >
-              <Minus size={22} />
+
+              <Minus size={20} />
+
             </button>
 
             {/* Campo de quantidade */}
@@ -200,12 +373,16 @@ function StockItem({
             <input
               type="number"
               min={0}
+              max={MAX_STOCK}
               step={1}
               inputMode="numeric"
               className={styles.quantityInput}
               value={inputValue}
+              disabled={disabled}
               onChange={(event) =>
-                handleQuantityChange(event.target.value)
+                handleQuantityChange(
+                  event.target.value
+                )
               }
               aria-label={`Quantidade de ${perfume.nome}`}
               aria-invalid={!isValid}
@@ -217,14 +394,17 @@ function StockItem({
               type="button"
               className={styles.plusButton}
               disabled={
+                disabled ||
                 !isValid ||
-                newQuantity >= Number.MAX_SAFE_INTEGER
+                newQuantity >= MAX_STOCK
               }
               onClick={handleIncrease}
               aria-label={`Adicionar uma unidade de ${perfume.nome}`}
               title="Adicionar uma unidade"
             >
-              <Plus size={22} />
+
+              <Plus size={20} />
+
             </button>
 
           </div>
@@ -234,11 +414,26 @@ function StockItem({
           <button
             type="submit"
             className={styles.saveButton}
-            disabled={!hasChanges}
+            disabled={!hasChanges || disabled}
           >
-            <Save size={18} />
 
-            Salvar
+            {isSaving ? (
+
+              <LoaderCircle
+                size={18}
+                className={styles.spinner}
+              />
+
+            ) : (
+
+              <Save size={18} />
+
+            )}
+
+            {isSaving
+              ? 'Salvando...'
+              : 'Salvar'}
+
           </button>
 
         </div>
@@ -246,153 +441,246 @@ function StockItem({
         {/* Alteração pendente */}
 
         {hasChanges && (
+
           <span
             className={styles.pendingChange}
             role="status"
           >
-            Estoque: {currentQuantity} → {newQuantity}
+
+            Estoque: {previousQuantity} → {newQuantity}
+
           </span>
+
         )}
 
         {/* Cancelar alteração */}
 
-        {isEditing && (
+        {draft !== null && (
+
           <button
             type="button"
             className={styles.cancelButton}
             onClick={handleCancel}
+            disabled={isSaving}
           >
+
             Cancelar alteração
+
           </button>
+
         )}
 
-        {/* Mensagem de erro */}
+        {/* Dados inválidos */}
 
         {!isValid && (
+
           <span
             className={styles.error}
             role="alert"
           >
-            Informe uma quantidade inteira e não negativa.
+
+            Informe uma quantidade inteira entre 0 e 1.000.000.
+
           </span>
+
         )}
 
-        {/* Mensagem de sucesso */}
+        {/* Erro na requisição */}
 
-        {savedMessage && (
-          <div
-            className={styles.successMessage}
-            role="status"
+        {error && (
+
+          <span
+            className={styles.error}
+            role="alert"
           >
-            <CheckCircle size={17} />
 
-            <span>{savedMessage}</span>
-          </div>
+            {error}
+
+          </span>
+
         )}
 
       </form>
 
     </article>
+
   );
 }
 
-/* Página principal */
+/* =========================
+   PÁGINA PRINCIPAL
+========================= */
 
 export default function AdminStock() {
-  const [perfumes, setPerfumes] = useState<Perfume[]>(
-    () => [...perfumesMock]
-  );
 
   const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState('');
+
+  const [filter, setFilter] =
+    useState<StockFilter>('');
+
+  const [pagina, setPagina] = useState(1);
+
+  const [notice, setNotice] =
+    useState<Notice | null>(null);
+
+  /* Resumo dos indicadores */
+
+  const [resumo, setResumo] =
+    useState<ResumoDashboard | null>(null);
+
+  const [resumoErro, setResumoErro] =
+    useState('');
+
+  const [versaoResumo, setVersaoResumo] =
+    useState(0);
+
+  /* Consultar perfumes */
+
+  const {
+    perfumes,
+    paginacao,
+    carregando,
+    erro,
+    recarregar,
+  } = useCatalogPerfumes({
+
+    busca: search.trim() || undefined,
+
+    status: filter || undefined,
+
+    ordenacao: 'nome',
+
+    pagina,
+
+    limite: LIMITE,
+
+  });
+
+  /* Consultar indicadores gerais */
+
+  useEffect(() => {
+
+    const controller = new AbortController();
+
+    setResumoErro('');
+
+    async function carregarResumo() {
+
+      try {
+
+        const dados = await buscarResumoDashboard(
+          controller.signal
+        );
+
+        if (!controller.signal.aborted) {
+
+          setResumo(dados);
+
+        }
+
+      } catch {
+
+        if (!controller.signal.aborted) {
+
+          setResumoErro(
+            'Não foi possível atualizar os indicadores.'
+          );
+
+        }
+
+      }
+
+    }
+
+    void carregarResumo();
+
+    return () => controller.abort();
+
+  }, [versaoResumo]);
 
   /* Indicadores */
-
-  const totalStock = perfumes.reduce(
-    (total, perfume) => total + perfume.quantidade,
-    0
-  );
-
-  const available = perfumes.filter(
-    (perfume) => perfume.quantidade > 0
-  ).length;
-
-  const outOfStock = perfumes.filter(
-    (perfume) => perfume.quantidade === 0
-  ).length;
 
   const indicators = [
     {
       title: 'Unidades em estoque',
-      value: totalStock,
+      value: resumo?.totalEstoque,
       icon: Boxes,
       color: styles.gold,
     },
     {
       title: 'Perfumes disponíveis',
-      value: available,
+      value: resumo?.disponiveis,
       icon: CheckCircle,
       color: styles.green,
     },
     {
       title: 'Perfumes esgotados',
-      value: outOfStock,
+      value: resumo?.esgotados,
       icon: PackageX,
       color: styles.red,
     },
   ];
 
-  /* Pesquisa e filtros */
+  /* Paginação */
 
-  const normalizedSearch = normalizeText(search);
+  const totalPaginas = Math.max(
+    1,
+    paginacao?.totalPaginas ?? 1
+  );
 
-  const filteredPerfumes = perfumes.filter((perfume) => {
-    const matchesSearch =
-      normalizeText(perfume.nome).includes(normalizedSearch) ||
-      normalizeText(perfume.marca).includes(normalizedSearch);
+  const totalResultados =
+    paginacao?.total ?? 0;
 
-    let matchesFilter = true;
+  const inicio =
+    perfumes.length > 0
+      ? (pagina - 1) * LIMITE + 1
+      : 0;
 
-    if (filter === 'disponivel') {
-      matchesFilter = perfume.quantidade > 0;
-    }
+  const fim =
+    perfumes.length > 0
+      ? Math.min(
+          pagina * LIMITE,
+          totalResultados
+        )
+      : 0;
 
-    if (filter === 'baixo') {
-      matchesFilter =
-        perfume.quantidade > 0 &&
-        perfume.quantidade <= LOW_STOCK_LIMIT;
-    }
+  /* Ajustar página */
 
-    if (filter === 'esgotado') {
-      matchesFilter = perfume.quantidade === 0;
-    }
+  useEffect(() => {
 
-    return matchesSearch && matchesFilter;
-  });
-
-  /* Atualização do estoque */
-
-  function updateQuantity(id: string, quantity: number) {
     if (
-      !Number.isSafeInteger(quantity) ||
-      quantity < 0
+      !carregando &&
+      !erro &&
+      paginacao?.pagina === pagina &&
+      pagina > totalPaginas
     ) {
-      return;
+
+      setPagina(totalPaginas);
+
     }
 
-    setPerfumes((previousPerfumes) =>
-      previousPerfumes.map((perfume) =>
-        perfume.id === id
-          ? {
-              ...perfume,
-              quantidade: quantity,
-            }
-          : perfume
-      )
+  }, [
+    carregando,
+    erro,
+    paginacao,
+    pagina,
+    totalPaginas,
+  ]);
+
+  /* Atualizar listagem e indicadores */
+
+  function atualizarTudo() {
+
+    recarregar();
+
+    setVersaoResumo(
+      (anterior) => anterior + 1
     );
+
   }
 
   return (
+
     <section className={styles.page}>
 
       {/* Cabeçalho */}
@@ -400,29 +688,96 @@ export default function AdminStock() {
       <div className={styles.heading}>
 
         <div>
+
           <h2 className={styles.title}>
+
             Controle de estoque
+
           </h2>
 
           <p className={styles.description}>
+
             Atualize as quantidades disponíveis no catálogo.
+
           </p>
+
         </div>
 
-        <span className={styles.previewLabel}>
-          Dados de demonstração
-        </span>
+        <button
+          type="button"
+          className={styles.refreshButton}
+          onClick={atualizarTudo}
+          disabled={carregando}
+        >
+
+          <RefreshCw
+            size={18}
+            className={
+              carregando
+                ? styles.spinner
+                : undefined
+            }
+          />
+
+          Atualizar
+
+        </button>
 
       </div>
+
+      {/* Mensagem de atualização */}
+
+      {notice && (
+
+        <div
+          className={`${styles.pageMessage} ${
+            notice.tipo === 'sucesso'
+              ? styles.messageSuccess
+              : styles.messageError
+          }`}
+          role={
+            notice.tipo === 'sucesso'
+              ? 'status'
+              : 'alert'
+          }
+        >
+
+          {notice.tipo === 'sucesso' ? (
+
+            <CheckCircle size={20} />
+
+          ) : (
+
+            <AlertCircle size={20} />
+
+          )}
+
+          <span>{notice.texto}</span>
+
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            aria-label="Fechar mensagem"
+          >
+
+            <X size={18} />
+
+          </button>
+
+        </div>
+
+      )}
 
       {/* Indicadores */}
 
       <div className={styles.indicators}>
 
         {indicators.map((indicator) => {
+
           const Icon = indicator.icon;
 
           return (
+
             <article
               key={indicator.title}
               className={styles.indicatorCard}
@@ -435,31 +790,57 @@ export default function AdminStock() {
                 <div
                   className={`${styles.iconContainer} ${indicator.color}`}
                 >
-                  <Icon size={24} />
+
+                  <Icon size={22} />
+
                 </div>
 
               </div>
 
-              <strong>{indicator.value}</strong>
+              <strong>
+
+                {indicator.value?.toLocaleString('pt-BR')
+                  ?? '—'}
+
+              </strong>
 
             </article>
+
           );
+
         })}
 
       </div>
 
+      {resumoErro && (
+
+        <p
+          className={styles.error}
+          role="alert"
+        >
+
+          {resumoErro}
+
+        </p>
+
+      )}
+
       {/* Painel de estoque */}
 
-      <article className={styles.panel}>
+      <article
+        className={styles.panel}
+        aria-busy={carregando}
+      >
 
         <div className={styles.panelHeader}>
 
           <h3>Estoque de perfumes</h3>
 
           <p>
-            Utilize os botões de mais e menos ou informe
-            a quantidade diretamente. Clique em Salvar
-            para confirmar a alteração.
+
+            Ajuste a quantidade e clique em Salvar
+            para confirmar.
+
           </p>
 
         </div>
@@ -477,9 +858,14 @@ export default function AdminStock() {
               placeholder="Buscar perfume ou marca..."
               aria-label="Buscar perfume ou marca"
               value={search}
-              onChange={(event) =>
-                setSearch(event.target.value)
-              }
+              maxLength={100}
+              onChange={(event) => {
+
+                setSearch(event.target.value);
+
+                setPagina(1);
+
+              }}
             />
 
           </div>
@@ -488,9 +874,15 @@ export default function AdminStock() {
             className={styles.select}
             aria-label="Filtrar estoque"
             value={filter}
-            onChange={(event) =>
-              setFilter(event.target.value)
-            }
+            onChange={(event) => {
+
+              setFilter(
+                event.target.value as StockFilter
+              );
+
+              setPagina(1);
+
+            }}
           >
 
             <option value="">
@@ -513,43 +905,162 @@ export default function AdminStock() {
 
         </div>
 
-        {/* Listagem de perfumes */}
+        {/* Listagem */}
 
         <div className={styles.stockList}>
 
-          {filteredPerfumes.map((perfume) => (
+          {carregando &&
+            perfumes.length === 0 && (
+
+            <div
+              className={styles.empty}
+              role="status"
+            >
+
+              <LoaderCircle
+                size={38}
+                className={styles.spinner}
+              />
+
+              <h3>Carregando perfumes...</h3>
+
+            </div>
+
+          )}
+
+          {erro && (
+
+            <div
+              className={styles.empty}
+              role="alert"
+            >
+
+              <AlertCircle size={38} />
+
+              <h3>Erro ao carregar estoque</h3>
+
+              <p>{erro}</p>
+
+              <button
+                type="button"
+                className={styles.refreshButton}
+                onClick={atualizarTudo}
+              >
+
+                Tentar novamente
+
+              </button>
+
+            </div>
+
+          )}
+
+          {perfumes.map((perfume) => (
+
             <StockItem
               key={perfume.id}
               perfume={perfume}
-              onUpdate={updateQuantity}
+              blocked={carregando || Boolean(erro)}
+              onRefresh={atualizarTudo}
+              onNotice={setNotice}
             />
+
           ))}
 
-          {filteredPerfumes.length === 0 && (
+          {!carregando &&
+            !erro &&
+            perfumes.length === 0 && (
+
             <div className={styles.empty}>
 
-              <PackageX size={42} strokeWidth={1.4} />
+              <PackageX
+                size={42}
+                strokeWidth={1.4}
+              />
 
               <h3>Nenhum perfume encontrado</h3>
 
               <p>
+
                 Tente alterar a pesquisa ou os filtros.
+
               </p>
 
             </div>
+
           )}
 
         </div>
 
-        {/* Rodapé */}
+        {/* Rodapé e paginação */}
 
         <div className={styles.footer}>
-          Exibindo {filteredPerfumes.length} de{' '}
-          {perfumes.length} perfumes
+
+          <span aria-live="polite">
+
+            {carregando
+
+              ? 'Atualizando estoque...'
+
+              : erro
+
+                ? 'Resultados indisponíveis'
+
+                : `Exibindo ${inicio}–${fim} de ${totalResultados} perfumes`}
+
+          </span>
+
+          <div className={styles.pagination}>
+
+            <button
+              type="button"
+              className={styles.paginationButton}
+              disabled={
+                pagina <= 1 ||
+                carregando ||
+                Boolean(erro)
+              }
+              onClick={() =>
+                setPagina((anterior) => anterior - 1)
+              }
+              aria-label="Página anterior"
+            >
+
+              <ChevronLeft size={20} />
+
+            </button>
+
+            <span>
+
+              {pagina} de {totalPaginas}
+
+            </span>
+
+            <button
+              type="button"
+              className={styles.paginationButton}
+              disabled={
+                pagina >= totalPaginas ||
+                carregando ||
+                Boolean(erro)
+              }
+              onClick={() =>
+                setPagina((anterior) => anterior + 1)
+              }
+              aria-label="Próxima página"
+            >
+
+              <ChevronRight size={20} />
+
+            </button>
+
+          </div>
+
         </div>
 
       </article>
 
     </section>
+
   );
 }

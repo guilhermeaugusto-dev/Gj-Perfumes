@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import {
@@ -7,30 +7,210 @@ import {
   CheckCircle,
   PackageX,
   Info,
+  LoaderCircle,
+  AlertCircle,
 } from 'lucide-react';
 
 import { FaWhatsapp } from 'react-icons/fa';
 
-import { perfumesMock } from '../../../mocks/perfumes.mock';
-import { formatCurrency } from '../../../utils/formatCurrency';
-import { siteConfig } from '../../../config/site.config';
+import {
+  buscarPerfumePorId,
+} from '../services/catalogApi';
+
+import type { Perfume } from '../types/perfume';
+
+import {
+  formatCurrency,
+} from '../../../utils/formatCurrency';
+
+import {
+  siteConfig,
+} from '../../../config/site.config';
 
 import styles from './PerfumeDetails.module.css';
+
+type EstadoConsulta =
+  | {
+      id: string | undefined;
+      status: 'carregando';
+    }
+  | {
+      id: string | undefined;
+      status: 'naoEncontrado';
+    }
+  | {
+      id: string | undefined;
+      status: 'erro';
+    }
+  | {
+      id: string | undefined;
+      status: 'sucesso';
+      perfume: Perfume;
+    };
 
 export default function PerfumeDetails() {
   const { id } = useParams<{ id: string }>();
 
-  const perfume = perfumesMock.find(
-    (item) => item.id === id
-  );
+  const [consulta, setConsulta] =
+    useState<EstadoConsulta>({
+      id,
+      status: 'carregando',
+    });
+
+  const [tentativa, setTentativa] = useState(0);
+
+  /* Posicionar página no topo */
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
 
+  /* Consultar perfume na API */
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function carregarPerfume() {
+      if (!id) {
+        setConsulta({
+          id,
+          status: 'naoEncontrado',
+        });
+
+        return;
+      }
+
+      setConsulta({
+        id,
+        status: 'carregando',
+      });
+
+      try {
+        const resultado = await buscarPerfumePorId(
+          id,
+          controller.signal,
+        );
+
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        if (!resultado) {
+          setConsulta({
+            id,
+            status: 'naoEncontrado',
+          });
+
+          return;
+        }
+
+        setConsulta({
+          id,
+          status: 'sucesso',
+          perfume: resultado,
+        });
+
+      } catch {
+        if (!controller.signal.aborted) {
+          setConsulta({
+            id,
+            status: 'erro',
+          });
+        }
+      }
+    }
+
+    void carregarPerfume();
+
+    return () => {
+      controller.abort();
+    };
+
+  }, [id, tentativa]);
+
+  const estado: EstadoConsulta =
+    consulta.id === id
+      ? consulta
+      : {
+          id,
+          status: 'carregando',
+        };
+
+  /* Carregamento */
+
+  if (estado.status === 'carregando') {
+    return (
+      <section
+        className={styles.notFound}
+        aria-live="polite"
+        aria-busy="true"
+      >
+        <LoaderCircle
+          size={40}
+          strokeWidth={1.5}
+          className={styles.loadingIcon}
+        />
+
+        <h1>Carregando perfume</h1>
+
+        <p>
+          Aguarde enquanto buscamos as informações.
+        </p>
+      </section>
+    );
+  }
+
+  /* Erro de comunicação */
+
+  if (estado.status === 'erro') {
+    return (
+      <section
+        className={styles.notFound}
+        role="alert"
+      >
+        <AlertCircle
+          size={64}
+          strokeWidth={1.3}
+        />
+
+        <h1>Não foi possível carregar</h1>
+
+        <p>
+          Ocorreu um problema ao consultar o perfume.
+          Tente novamente.
+        </p>
+
+        <button
+          type="button"
+          className={styles.retryButton}
+          onClick={() => {
+            setConsulta({
+              id,
+              status: 'carregando',
+            });
+
+            setTentativa(
+              (anterior) => anterior + 1,
+            );
+          }}
+        >
+          Tentar novamente
+        </button>
+
+        <Link
+          to="/catalogo"
+          className={styles.backLink}
+        >
+          <ArrowLeft size={20} />
+          Voltar ao catálogo
+        </Link>
+      </section>
+    );
+  }
+
   /* Perfume não encontrado */
 
-  if (!perfume) {
+  if (estado.status === 'naoEncontrado') {
     return (
       <section className={styles.notFound}>
         <PackageX size={64} strokeWidth={1.3} />
@@ -51,6 +231,8 @@ export default function PerfumeDetails() {
       </section>
     );
   }
+
+  const perfume = estado.perfume;
 
   /* Disponibilidade */
 
@@ -77,7 +259,7 @@ export default function PerfumeDetails() {
 
   const whatsappUrl = whatsappNumber
     ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-        whatsappMessage
+        whatsappMessage,
       )}`
     : '';
 
@@ -114,6 +296,7 @@ export default function PerfumeDetails() {
                 src={perfume.imagemUrl}
                 alt={perfume.nome}
                 className={styles.image}
+                decoding="async"
               />
             ) : (
               <div className={styles.placeholder}>

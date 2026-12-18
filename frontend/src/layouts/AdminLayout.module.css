@@ -475,3 +475,62 @@
     transition: none;
   }
 }
+/* Encerrar sessão */
+
+.logoutButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  border: none;
+  background: transparent;
+
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s,
+              color 0.2s;
+}
+
+.logoutButton:not(:disabled):hover {
+  background-color: #faeae6;
+  color: #943b2a;
+}
+
+.logoutButton:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.logoutButton:focus-visible {
+  outline: 2px solid #c6a16b;
+  outline-offset: 3px;
+}
+  
+/* Erro ao encerrar sessão */
+
+.logoutError {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  padding: 10px;
+  margin-top: 8px;
+
+  border-radius: 6px;
+  background-color: #faeae6;
+
+  color: #943b2a;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.logoutError svg {
+  flex-shrink: 0;
+}

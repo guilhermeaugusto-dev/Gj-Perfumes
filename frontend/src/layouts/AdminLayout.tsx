@@ -1,7 +1,10 @@
+import { useState } from 'react';
+
 import {
   Link,
   NavLink,
   Outlet,
+  useNavigate,
 } from 'react-router-dom';
 
 import {
@@ -9,31 +12,80 @@ import {
   Package,
   Boxes,
   ExternalLink,
-  LogIn,
+  LogOut,
   UserRound,
+  AlertCircle,
 } from 'lucide-react';
+
+import { useAuth } from '../features/auth/hooks/useAuth';
 
 import styles from './AdminLayout.module.css';
 
 const navigation = [
   {
     label: 'Dashboard',
-    path: '',
+    path: '/admin',
     icon: LayoutDashboard,
+    end: true,
   },
   {
     label: 'Perfumes',
-    path: 'perfumes',
+    path: '/admin/perfumes',
     icon: Package,
+    end: false,
   },
   {
     label: 'Estoque',
-    path: 'estoque',
+    path: '/admin/estoque',
     icon: Boxes,
+    end: false,
   },
 ];
 
 export default function AdminLayout() {
+  const navigate = useNavigate();
+
+  const { estado, sair } = useAuth();
+
+  const [isLoggingOut, setIsLoggingOut] =
+    useState(false);
+
+  const [logoutError, setLogoutError] =
+    useState('');
+
+  /* Encerrar sessão */
+
+  async function handleLogout() {
+    if (isLoggingOut) {
+      return;
+    }
+
+    setIsLoggingOut(true);
+    setLogoutError('');
+
+    try {
+      await sair();
+
+      navigate('/admin/login', {
+        replace: true,
+      });
+    } catch {
+      setLogoutError(
+        'Não foi possível sair da conta. Tente novamente.'
+      );
+    } finally {
+      setIsLoggingOut(false);
+    }
+  }
+
+  /* Verificar administrador */
+
+  if (estado.status !== 'autenticado') {
+    return null;
+  }
+
+  const { administrador } = estado;
+
   return (
     <div className={styles.layout}>
 
@@ -77,13 +129,9 @@ export default function AdminLayout() {
 
             return (
               <NavLink
-                key={item.label}
-                to={
-                  item.path
-                    ? `/admin/preview/${item.path}`
-                    : '/admin/preview'
-                }
-                end={!item.path}
+                key={item.path}
+                to={item.path}
+                end={item.end}
                 className={({ isActive }) =>
                   `${styles.navLink} ${
                     isActive ? styles.active : ''
@@ -120,16 +168,38 @@ export default function AdminLayout() {
 
           </Link>
 
-          <Link
-            to="/admin/login"
-            className={styles.navLink}
+          {/* Encerrar sessão */}
+
+          <button
+            type="button"
+            className={`${styles.navLink} ${styles.logoutButton}`}
+            onClick={handleLogout}
+            disabled={isLoggingOut}
+            aria-busy={isLoggingOut}
           >
 
-            <LogIn size={19} />
+            <LogOut size={19} />
 
-            <span>Voltar ao login</span>
+            <span>
+              {isLoggingOut
+                ? 'Saindo...'
+                : 'Sair da conta'}
+            </span>
 
-          </Link>
+          </button>
+
+          {/* Erro ao encerrar sessão */}
+
+          {logoutError && (
+            <div
+              className={styles.logoutError}
+              role="alert"
+            >
+              <AlertCircle size={17} />
+
+              <span>{logoutError}</span>
+            </div>
+          )}
 
         </div>
 
@@ -155,18 +225,18 @@ export default function AdminLayout() {
 
           </div>
 
-          {/* Perfil */}
+          {/* Perfil do administrador */}
 
           <div className={styles.profile}>
 
             <div className={styles.profileInfo}>
 
               <span className={styles.profileName}>
-                Desenvolvimento
+                {administrador.nome}
               </span>
 
               <span className={styles.profileRole}>
-                Visualização da interface
+                Administrador
               </span>
 
             </div>

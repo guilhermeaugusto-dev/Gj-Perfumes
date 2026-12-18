@@ -2,10 +2,14 @@ import {
   Routes,
   Route,
   Navigate,
+  Outlet,
 } from 'react-router-dom';
 
 import PublicLayout from '../layouts/PublicLayout';
 import AdminLayout from '../layouts/AdminLayout';
+
+import AuthProvider from '../features/auth/context/AuthProvider';
+import ProtectedRoute from './ProtectedRoute';
 
 import Home from '../features/home/pages/Home';
 import Catalog from '../features/catalog/pages/Catalog';
@@ -18,11 +22,11 @@ import Login from '../features/auth/pages/Login';
 import Dashboard from '../features/admin/pages/Dashboard';
 
 import AdminPerfumes from '../features/admin/pages/perfumes/AdminPerfumes';
-
 import CreatePerfume from '../features/admin/pages/perfumes/CreatePerfume';
-
 import EditPerfume from '../features/admin/pages/perfumes/EditPerfume';
+
 import AdminStock from '../features/admin/pages/stock/AdminStock';
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -64,57 +68,67 @@ export default function AppRoutes() {
 
       </Route>
 
-      {/* Login administrativo */}
+      {/* Contexto administrativo */}
 
       <Route
-        path="/admin/login"
-        element={<Login />}
-      />
+        path="admin"
+        element={
+          <AuthProvider>
+            <Outlet />
+          </AuthProvider>
+        }
+      >
 
-      {/* Visualização de desenvolvimento */}
+        {/* Login */}
 
-      {import.meta.env.DEV && (
         <Route
-          path="/admin/preview"
-          element={<AdminLayout />}
-        >
+          path="login"
+          element={<Login />}
+        />
 
-          <Route
-            index
-            element={<Dashboard />}
-          />
+        {/* Rotas protegidas */}
 
-          <Route
-            path="perfumes"
-            element={<AdminPerfumes />}
-          />
+        <Route element={<ProtectedRoute />}>
 
-          <Route
-            path="perfumes/novo"
-            element={<CreatePerfume />}
-          />
+          <Route element={<AdminLayout />}>
 
-          <Route
-            path="perfumes/:id/editar"
-            element={<EditPerfume />}
-          />
+            <Route
+              index
+              element={<Dashboard />}
+            />
 
-          <Route
-            path="estoque"
-            element={<AdminStock />}
-          />
+            <Route
+              path="perfumes"
+              element={<AdminPerfumes />}
+            />
+
+            <Route
+              path="perfumes/novo"
+              element={<CreatePerfume />}
+            />
+
+            <Route
+              path="perfumes/:id/editar"
+              element={<EditPerfume />}
+            />
+
+            <Route
+              path="estoque"
+              element={<AdminStock />}
+            />
+
+            <Route
+              path="*"
+              element={
+                <Navigate to="/admin" replace />
+              }
+            />
+
+          </Route>
 
         </Route>
-      )}
 
-      {/* Área administrativa */}
-
-      <Route
-        path="/admin/*"
-        element={
-          <Navigate to="/admin/login" replace />
-        }
-      />
+      </Route>
 
     </Routes>
   );

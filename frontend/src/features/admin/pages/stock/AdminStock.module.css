@@ -565,3 +565,162 @@
     transition: none;
   }
 }
+/* Atualizar estoque */
+
+.refreshButton,
+.paginationButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-height: 36px;
+  padding: 7px 12px;
+
+  border: 1px solid #d8c7af;
+  border-radius: 6px;
+
+  background: #ffffff;
+  color: #79552c;
+
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.refreshButton:not(:disabled):hover,
+.paginationButton:not(:disabled):hover {
+  background: #f4ebe1;
+}
+
+/* Mensagens */
+
+.pageMessage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 10px 14px;
+  border-radius: 7px;
+
+  font-size: 0.9375rem;
+}
+
+.messageSuccess {
+  background: #edf3e6;
+  border: 1px solid #ceddba;
+  color: #466324;
+}
+
+.messageError {
+  background: #faeae6;
+  border: 1px solid #edc7bf;
+  color: #943b2a;
+}
+
+.pageMessage span {
+  flex: 1;
+}
+
+.pageMessage svg {
+  flex-shrink: 0;
+}
+
+.pageMessage button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+  color: inherit;
+
+  cursor: pointer;
+}
+
+/* Paginação */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 0.875rem;
+  color: #492819;
+}
+
+.paginationButton {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.refreshButton:disabled,
+.paginationButton:disabled,
+.quantityInput:disabled,
+.cancelButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Alteração pendente */
+
+.pendingChange {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #79552c;
+}
+
+/* Carregamento */
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Acessibilidade */
+
+.refreshButton:focus-visible,
+.paginationButton:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 2px;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+
+  .footer {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .paginationButton {
+    width: 44px;
+    height: 44px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .spinner {
+    animation: none;
+  }
+
+}

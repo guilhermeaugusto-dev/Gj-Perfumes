@@ -421,3 +421,16 @@
     font-size: 0.7rem;
   }
 }
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.inputWrapper input:disabled {
+  cursor: not-allowed;
+}
+
+.passwordToggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

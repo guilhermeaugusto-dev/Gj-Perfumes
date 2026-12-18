@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import {
@@ -5,44 +6,133 @@ import {
   SlidersHorizontal,
   PackageSearch,
   X,
+  ChevronLeft,
+  ChevronRight,
+  LoaderCircle,
+  AlertCircle,
 } from 'lucide-react';
 
 import PerfumeCard from '../components/PerfumeCard/PerfumeCard';
 
-import { perfumesMock } from '../../../mocks/perfumes.mock';
+import {
+  useCatalogPerfumes,
+} from '../hooks/useCatalogPerfumes';
+
+import {
+  listarMarcas,
+} from '../services/catalogApi';
 
 import styles from './Catalog.module.css';
 
-function normalizeText(value: string) {
-  return value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
-
 export default function Catalog() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] =
+    useSearchParams();
 
-  const perfumes = perfumesMock;
+  const [brands, setBrands] =
+    useState<string[]>([]);
+
+  const [brandsError, setBrandsError] =
+    useState('');
 
   /* Parâmetros da URL */
 
   const search = searchParams.get('busca') ?? '';
-  const category = searchParams.get('categoria') ?? '';
+
+  const rawCategory = searchParams.get('categoria');
+
+  const category =
+    rawCategory === 'masculino' ||
+    rawCategory === 'feminino'
+      ? rawCategory
+      : '';
+
   const brand = searchParams.get('marca') ?? '';
-  const availability = searchParams.get('disponibilidade') ?? '';
+
+  const rawAvailability = searchParams.get(
+    'disponibilidade',
+  );
+
+  const availability =
+    rawAvailability === 'disponivel' ||
+    rawAvailability === 'esgotado'
+      ? rawAvailability
+      : '';
+
   const sort = searchParams.get('ordenacao') ?? '';
 
-  /* Marcas disponíveis */
+  const rawPage = Number(
+    searchParams.get('pagina') ?? 1,
+  );
 
-  const brands = [
-    ...new Set(perfumes.map((perfume) => perfume.marca)),
-  ].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const page =
+    Number.isInteger(rawPage) &&
+    rawPage >= 1 &&
+    rawPage <= 10000
+      ? rawPage
+      : 1;
+
+  /* Converter ordenação para o formato da API */
+
+  const ordenacao =
+    sort === 'menor-preco'
+      ? 'menor_preco'
+      : sort === 'maior-preco'
+        ? 'maior_preco'
+        : sort === 'nome-za'
+          ? 'nome_desc'
+          : 'nome';
+
+  /* Consulta dos perfumes */
+
+  const {
+    perfumes,
+    paginacao,
+    carregando,
+    erro,
+    recarregar,
+  } = useCatalogPerfumes({
+    busca: search,
+    categoria: category || undefined,
+    marca: brand || undefined,
+    status: availability || undefined,
+    ordenacao,
+    pagina: page,
+    limite: 12,
+  });
+
+  /* Consultar marcas disponíveis */
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    listarMarcas(controller.signal)
+      .then((dados) => {
+        if (!controller.signal.aborted) {
+          setBrands(dados);
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setBrandsError(
+            'Não foi possível carregar as marcas.',
+          );
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  const availableBrands =
+    brand && !brands.includes(brand)
+      ? [brand, ...brands]
+      : brands;
 
   /* Atualizar filtros */
 
-  function updateFilter(key: string, value: string) {
+  function updateFilter(
+    key: string,
+    value: string,
+  ) {
     setSearchParams(
       (previous) => {
         const params = new URLSearchParams(previous);
@@ -53,9 +143,12 @@ export default function Catalog() {
           params.delete(key);
         }
 
+        // Toda pesquisa começa na primeira página
+        params.delete('pagina');
+
         return params;
       },
-      { replace: true }
+      { replace: true },
     );
   }
 
@@ -63,69 +156,48 @@ export default function Catalog() {
     setSearchParams({}, { replace: true });
   }
 
+  function changePage(newPage: number) {
+    if (newPage < 1 || newPage > 10000) {
+      return;
+    }
+
+    setSearchParams((previous) => {
+      const params = new URLSearchParams(previous);
+
+      if (newPage === 1) {
+        params.delete('pagina');
+      } else {
+        params.set('pagina', String(newPage));
+      }
+
+      return params;
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'auto',
+    });
+  }
+
   const hasFilters = Boolean(
-    search || category || brand || availability || sort
+    search ||
+    category ||
+    brand ||
+    availability ||
+    sort,
   );
 
-  /* Filtrar perfumes */
+  const total = paginacao?.total ?? 0;
 
-  const normalizedSearch = normalizeText(search);
-
-  const filteredPerfumes = perfumes.filter((perfume) => {
-    const matchesSearch =
-      normalizeText(perfume.nome).includes(normalizedSearch) ||
-      normalizeText(perfume.marca).includes(normalizedSearch);
-
-    const matchesCategory =
-      !category || perfume.categoria === category;
-
-    const matchesBrand =
-      !brand || perfume.marca === brand;
-
-    const perfumeStatus =
-      perfume.quantidade > 0
-        ? 'disponivel'
-        : 'esgotado';
-
-    const matchesAvailability =
-      !availability || perfumeStatus === availability;
-
-    return (
-      matchesSearch &&
-      matchesCategory &&
-      matchesBrand &&
-      matchesAvailability
-    );
-  });
-
-  /* Ordenação */
-
-  const sortedPerfumes = [...filteredPerfumes].sort((a, b) => {
-    switch (sort) {
-      case 'menor-preco':
-        return a.preco - b.preco;
-
-      case 'maior-preco':
-        return b.preco - a.preco;
-
-      case 'nome-az':
-        return a.nome.localeCompare(b.nome, 'pt-BR');
-
-      case 'nome-za':
-        return b.nome.localeCompare(a.nome, 'pt-BR');
-
-      default:
-        return 0;
-    }
-  });
+  const totalPages =
+    paginacao?.totalPaginas ?? 0;
 
   return (
     <section className={styles.page}>
 
-      {/* Cabeçalho do catálogo */}
+      {/* Cabeçalho */}
 
       <div className={styles.hero}>
-
         <span className={styles.eyebrow}>
           GJ PARFUMS
         </span>
@@ -137,7 +209,6 @@ export default function Catalog() {
         <p className={styles.description}>
           Encontre a fragrância perfeita para você.
         </p>
-
       </div>
 
       <div className={styles.container}>
@@ -155,7 +226,6 @@ export default function Catalog() {
           {/* Pesquisa */}
 
           <div className={styles.searchInput}>
-
             <Search size={22} />
 
             <input
@@ -163,8 +233,12 @@ export default function Catalog() {
               placeholder="Buscar perfume ou marca..."
               aria-label="Buscar perfume ou marca"
               value={search}
+              maxLength={100}
               onChange={(event) =>
-                updateFilter('busca', event.target.value)
+                updateFilter(
+                  'busca',
+                  event.target.value,
+                )
               }
             />
 
@@ -173,12 +247,13 @@ export default function Catalog() {
                 type="button"
                 className={styles.clearSearch}
                 aria-label="Limpar pesquisa"
-                onClick={() => updateFilter('busca', '')}
+                onClick={() =>
+                  updateFilter('busca', '')
+                }
               >
                 <X size={20} />
               </button>
             )}
-
           </div>
 
           {/* Seletores */}
@@ -188,7 +263,6 @@ export default function Catalog() {
             {/* Categoria */}
 
             <div className={styles.field}>
-
               <label htmlFor="catalog-category">
                 Categoria
               </label>
@@ -197,10 +271,12 @@ export default function Catalog() {
                 id="catalog-category"
                 value={category}
                 onChange={(event) =>
-                  updateFilter('categoria', event.target.value)
+                  updateFilter(
+                    'categoria',
+                    event.target.value,
+                  )
                 }
               >
-
                 <option value="">
                   Todas as categorias
                 </option>
@@ -212,15 +288,12 @@ export default function Catalog() {
                 <option value="feminino">
                   Feminino
                 </option>
-
               </select>
-
             </div>
 
             {/* Marca */}
 
             <div className={styles.field}>
-
               <label htmlFor="catalog-brand">
                 Marca
               </label>
@@ -229,28 +302,33 @@ export default function Catalog() {
                 id="catalog-brand"
                 value={brand}
                 onChange={(event) =>
-                  updateFilter('marca', event.target.value)
+                  updateFilter(
+                    'marca',
+                    event.target.value,
+                  )
                 }
               >
-
                 <option value="">
                   Todas as marcas
                 </option>
 
-                {brands.map((item) => (
+                {availableBrands.map((item) => (
                   <option key={item} value={item}>
                     {item}
                   </option>
                 ))}
-
               </select>
 
+              {brandsError && (
+                <p className={styles.fieldError}>
+                  {brandsError}
+                </p>
+              )}
             </div>
 
             {/* Disponibilidade */}
 
             <div className={styles.field}>
-
               <label htmlFor="catalog-availability">
                 Disponibilidade
               </label>
@@ -261,11 +339,10 @@ export default function Catalog() {
                 onChange={(event) =>
                   updateFilter(
                     'disponibilidade',
-                    event.target.value
+                    event.target.value,
                   )
                 }
               >
-
                 <option value="">
                   Todos os perfumes
                 </option>
@@ -277,15 +354,12 @@ export default function Catalog() {
                 <option value="esgotado">
                   Esgotados
                 </option>
-
               </select>
-
             </div>
 
             {/* Ordenação */}
 
             <div className={styles.field}>
-
               <label htmlFor="catalog-sort">
                 Ordenar por
               </label>
@@ -294,10 +368,12 @@ export default function Catalog() {
                 id="catalog-sort"
                 value={sort}
                 onChange={(event) =>
-                  updateFilter('ordenacao', event.target.value)
+                  updateFilter(
+                    'ordenacao',
+                    event.target.value,
+                  )
                 }
               >
-
                 <option value="">
                   Ordem padrão
                 </option>
@@ -317,13 +393,10 @@ export default function Catalog() {
                 <option value="nome-za">
                   Nome: Z-A
                 </option>
-
               </select>
-
             </div>
 
           </div>
-
         </div>
 
         {/* Quantidade de resultados */}
@@ -331,15 +404,19 @@ export default function Catalog() {
         <div className={styles.resultsHeader}>
 
           <p aria-live="polite">
+            {carregando ? (
+              'Buscando perfumes...'
+            ) : erro ? (
+              'Consulta indisponível'
+            ) : (
+              <>
+                <strong>{total}</strong>{' '}
 
-            <strong>{sortedPerfumes.length}</strong>
-
-            {' '}
-
-            {sortedPerfumes.length === 1
-              ? 'perfume encontrado'
-              : 'perfumes encontrados'}
-
+                {total === 1
+                  ? 'perfume encontrado'
+                  : 'perfumes encontrados'}
+              </>
+            )}
           </p>
 
           {hasFilters && (
@@ -349,57 +426,146 @@ export default function Catalog() {
               onClick={clearFilters}
             >
               <X size={19} />
-
               Limpar filtros
             </button>
           )}
 
         </div>
 
-        {/* Listagem de perfumes */}
+        {/* Listagem */}
 
-        {sortedPerfumes.length > 0 ? (
+        <div aria-busy={carregando}>
 
-          <div className={styles.grid}>
+          {erro ? (
 
-            {sortedPerfumes.map((perfume) => (
-              <PerfumeCard
-                key={perfume.id}
-                perfume={perfume}
+            <div
+              className={styles.empty}
+              role="alert"
+            >
+              <AlertCircle
+                size={52}
+                strokeWidth={1.3}
               />
-            ))}
 
-          </div>
+              <h2>Não foi possível carregar</h2>
 
-        ) : (
+              <p>{erro}</p>
 
-          <div className={styles.empty}>
-
-            <PackageSearch size={64} strokeWidth={1.2} />
-
-            <h2>Nenhum perfume encontrado</h2>
-
-            <p>
-              Tente pesquisar por outro nome ou alterar
-              os filtros selecionados.
-            </p>
-
-            {hasFilters && (
               <button
                 type="button"
                 className={styles.primaryButton}
-                onClick={clearFilters}
+                onClick={recarregar}
               >
-                Limpar filtros
+                Tentar novamente
               </button>
-            )}
+            </div>
 
-          </div>
+          ) : perfumes.length > 0 ? (
 
+            <div className={styles.grid}>
+              {perfumes.map((perfume) => (
+                <PerfumeCard
+                  key={perfume.id}
+                  perfume={perfume}
+                />
+              ))}
+            </div>
+
+          ) : carregando ? (
+
+            <div className={styles.empty}>
+              <LoaderCircle
+                size={36}
+                className={styles.loadingIcon}
+              />
+
+              <p>Carregando perfumes...</p>
+            </div>
+
+          ) : (
+
+            <div className={styles.empty}>
+              <PackageSearch
+                size={64}
+                strokeWidth={1.2}
+              />
+
+              <h2>Nenhum perfume encontrado</h2>
+
+              <p>
+                Tente pesquisar por outro nome ou
+                alterar os filtros selecionados.
+              </p>
+
+              {page > 1 && (
+                <button
+                  type="button"
+                  className={styles.primaryButton}
+                  onClick={() => changePage(1)}
+                >
+                  Voltar à primeira página
+                </button>
+              )}
+
+              {hasFilters && (
+                <button
+                  type="button"
+                  className={styles.primaryButton}
+                  onClick={clearFilters}
+                >
+                  Limpar filtros
+                </button>
+              )}
+            </div>
+
+          )}
+
+        </div>
+
+        {/* Paginação */}
+
+        {!erro && totalPages > 1 && (
+          <nav
+            className={styles.pagination}
+            aria-label="Paginação do catálogo"
+          >
+
+            <button
+              type="button"
+              className={styles.paginationButton}
+              disabled={page === 1 || carregando}
+              onClick={() =>
+                changePage(
+                  Math.min(page - 1, totalPages),
+                )
+              }
+            >
+              <ChevronLeft size={20} />
+              Anterior
+            </button>
+
+            <span className={styles.pageInfo}>
+              Página {page} de {totalPages}
+            </span>
+
+            <button
+              type="button"
+              className={styles.paginationButton}
+              disabled={
+                page >= totalPages ||
+                page >= 10000 ||
+                carregando
+              }
+              onClick={() => changePage(page + 1)}
+            >
+              Próxima
+              <ChevronRight size={20} />
+            </button>
+
+          </nav>
         )}
 
       </div>
-
     </section>
   );
 }

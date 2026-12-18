@@ -1,4 +1,22 @@
-.footer {
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #d8b780;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.adminLink:hover {
+  color: #ffffff;
+}
+
+.adminLink:focus-visible {
+  outline: 2px solid #d8b780;
+  outline-offset: 4px;
+}.footer {
   width: 100%;
 
   margin-top: 28px;
@@ -271,5 +289,58 @@
 
   .socialLink {
     font-size: 22px;
+  }
+}
+/* Parte inferior do rodapé */
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  padding-block: 12px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.copyright {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #e3d4c5;
+}
+
+/* Acesso administrativo */
+
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  color: #d8b780;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.adminLink:hover {
+  color: #ffffff;
+}
+
+.adminLink:focus-visible {
+  outline: 2px solid #d8b780;
+  outline-offset: 4px;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+  .bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
   }
 }

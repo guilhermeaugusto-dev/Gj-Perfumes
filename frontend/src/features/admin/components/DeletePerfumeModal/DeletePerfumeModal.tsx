@@ -1,4 +1,9 @@
-import { useLayoutEffect, useRef } from 'react';
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+
 import { createPortal } from 'react-dom';
 
 import {
@@ -6,17 +11,24 @@ import {
   X,
   ImageOff,
   AlertTriangle,
+  AlertCircle,
+  LoaderCircle,
 } from 'lucide-react';
 
-import type { Perfume } from '../../../catalog/types/perfume';
-import { formatCurrency } from '../../../../utils/formatCurrency';
+import type {
+  Perfume,
+} from '../../../catalog/types/perfume';
+
+import {
+  formatCurrency,
+} from '../../../../utils/formatCurrency';
 
 import styles from './DeletePerfumeModal.module.css';
 
 interface DeletePerfumeModalProps {
   perfume: Perfume;
   onClose: () => void;
-  onConfirm: (perfume: Perfume) => void;
+  onConfirm: (perfume: Perfume) => Promise<void>;
 }
 
 export default function DeletePerfumeModal({
@@ -24,11 +36,25 @@ export default function DeletePerfumeModal({
   onClose,
   onConfirm,
 }: DeletePerfumeModalProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const cancelButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef =
+    useRef<HTMLDialogElement>(null);
+
+  const cancelButtonRef =
+    useRef<HTMLButtonElement>(null);
+
+  const deletingRef = useRef(false);
+
+  const [isDeleting, setIsDeleting] =
+    useState(false);
+
+  const [error, setError] =
+    useState('');
+
+  /* Abrir modal */
 
   useLayoutEffect(() => {
+
     const dialog = dialogRef.current;
 
     if (!dialog) return;
@@ -40,21 +66,73 @@ export default function DeletePerfumeModal({
     cancelButtonRef.current?.focus();
 
     return () => {
+
       if (dialog.open) {
         dialog.close();
       }
+
     };
+
   }, []);
 
+  /* Fechar modal */
+
+  function handleClose() {
+
+    if (deletingRef.current) {
+      return;
+    }
+
+    onClose();
+
+  }
+
+  /* Confirmar exclusão */
+
+  async function handleConfirm() {
+
+    if (deletingRef.current) {
+      return;
+    }
+
+    deletingRef.current = true;
+
+    setIsDeleting(true);
+    setError('');
+
+    try {
+
+      await onConfirm(perfume);
+
+    } catch (error) {
+
+      setError(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível excluir o perfume.'
+      );
+
+    } finally {
+
+      deletingRef.current = false;
+
+      setIsDeleting(false);
+
+    }
+
+  }
+
   return createPortal(
+
     <dialog
       ref={dialogRef}
       className={styles.modal}
       aria-labelledby="delete-perfume-title"
       aria-describedby="delete-perfume-description"
+      aria-busy={isDeleting}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        handleClose();
       }}
     >
 
@@ -63,21 +141,29 @@ export default function DeletePerfumeModal({
       <div className={styles.header}>
 
         <div className={styles.iconContainer}>
-          <Trash2 size={28} strokeWidth={1.8} />
+
+          <Trash2
+            size={28}
+            strokeWidth={1.8}
+          />
+
         </div>
 
         <button
           type="button"
           className={styles.closeButton}
-          onClick={onClose}
+          onClick={handleClose}
+          disabled={isDeleting}
           aria-label="Fechar modal"
         >
+
           <X size={24} />
+
         </button>
 
       </div>
 
-      {/* Título e descrição */}
+      {/* Título */}
 
       <h2
         id="delete-perfume-title"
@@ -90,8 +176,11 @@ export default function DeletePerfumeModal({
         id="delete-perfume-description"
         className={styles.description}
       >
+
         Tem certeza de que deseja excluir este
-        perfume do catálogo?
+        perfume do catálogo? Esta ação não poderá
+        ser desfeita.
+
       </p>
 
       {/* Informações do perfume */}
@@ -101,12 +190,19 @@ export default function DeletePerfumeModal({
         <div className={styles.productImage}>
 
           {perfume.imagemUrl ? (
+
             <img
               src={perfume.imagemUrl}
               alt={perfume.nome}
             />
+
           ) : (
-            <ImageOff size={26} strokeWidth={1.4} />
+
+            <ImageOff
+              size={26}
+              strokeWidth={1.4}
+            />
+
           )}
 
         </div>
@@ -132,24 +228,53 @@ export default function DeletePerfumeModal({
       {/* Aviso de estoque */}
 
       {perfume.quantidade > 0 && (
+
         <div className={styles.stockWarning}>
 
-          <AlertTriangle size={23} strokeWidth={1.8} />
+          <AlertTriangle
+            size={23}
+            strokeWidth={1.8}
+          />
 
           <div>
+
             <strong>Atenção ao estoque</strong>
 
             <p>
+
               Este perfume ainda possui{' '}
+
               {perfume.quantidade}{' '}
+
               {perfume.quantidade === 1
                 ? 'unidade'
                 : 'unidades'}{' '}
+
               em estoque.
+
             </p>
+
           </div>
 
         </div>
+
+      )}
+
+      {/* Mensagem de erro */}
+
+      {error && (
+
+        <div
+          className={styles.error}
+          role="alert"
+        >
+
+          <AlertCircle size={20} />
+
+          <span>{error}</span>
+
+        </div>
+
       )}
 
       {/* Botões */}
@@ -160,7 +285,8 @@ export default function DeletePerfumeModal({
           ref={cancelButtonRef}
           type="button"
           className={styles.cancelButton}
-          onClick={onClose}
+          onClick={handleClose}
+          disabled={isDeleting}
         >
           Cancelar
         </button>
@@ -168,11 +294,27 @@ export default function DeletePerfumeModal({
         <button
           type="button"
           className={styles.deleteButton}
-          onClick={() => onConfirm(perfume)}
+          onClick={handleConfirm}
+          disabled={isDeleting}
         >
-          <Trash2 size={20} />
 
-          Excluir perfume
+          {isDeleting ? (
+
+            <LoaderCircle
+              size={20}
+              className={styles.spinner}
+            />
+
+          ) : (
+
+            <Trash2 size={20} />
+
+          )}
+
+          {isDeleting
+            ? 'Excluindo...'
+            : 'Excluir perfume'}
+
         </button>
 
       </div>
