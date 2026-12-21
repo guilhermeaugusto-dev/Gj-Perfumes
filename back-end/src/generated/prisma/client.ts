@@ -66,3 +66,8 @@ export type Venda = Prisma.VendaModel
  * 
  */
 export type ItemVenda = Prisma.ItemVendaModel
+/**
+ * Model MovimentacaoCaixa
+ * 
+ */
+export type MovimentacaoCaixa = Prisma.MovimentacaoCaixaModel

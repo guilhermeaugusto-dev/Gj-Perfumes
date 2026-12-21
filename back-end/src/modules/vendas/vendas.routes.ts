@@ -10,12 +10,20 @@ import {
 import {
   registrarVendaSchema,
   buscarProdutosVendaSchema,
+  listarVendasSchema
 } from './vendas.schema.js';
+import {
+  cancelarVenda,
+} from './vendas-cancelamento.service.js';
 
 import {
   registrarVenda,
   buscarProdutosVenda,
 } from './vendas.service.js';
+import {
+  listarVendas,
+  buscarVendaPorId,
+} from './vendas-consulta.service.js';
 
 const router = Router();
 
@@ -110,5 +118,90 @@ router.get('/produtos', async (req, res) => {
   res.status(200).json(resultado);
 
 });
+/* Histórico de vendas */
 
+router.get('/', async (req, res) => {
+
+  const validacao = listarVendasSchema.safeParse(
+    req.query,
+  );
+
+  if (!validacao.success) {
+
+    throw new AppError(
+      'Parâmetros de consulta inválidos.',
+      400,
+    );
+
+  }
+
+  const resultado = await listarVendas(
+    validacao.data,
+  );
+
+  res.status(200).json(resultado);
+
+});
+
+/* Detalhes da venda */
+
+router.get('/:id', async (req, res) => {
+
+  const validacao = z.uuid().safeParse(req.params.id);
+
+  if (!validacao.success) {
+
+    throw new AppError(
+      'ID da venda inválido.',
+      400,
+    );
+
+  }
+
+  const venda = await buscarVendaPorId(
+    validacao.data,
+  );
+
+  if (!venda) {
+
+    throw new AppError(
+      'Venda não encontrada.',
+      404,
+    );
+
+  }
+
+  res.status(200).json(venda);
+
+});
+router.patch(
+  '/:id/cancelar',
+  verificarOrigem,
+
+  async (req, res) => {
+    const id = z.uuid().safeParse(req.params.id);
+
+    const administrador = z.uuid().safeParse(
+      res.locals.administrador?.id,
+    );
+
+    if (!administrador.success) {
+      throw new AppError('Sessão inválida.', 401);
+    }
+
+    if (!id.success) {
+      throw new AppError('ID da venda inválido.', 400);
+    }
+
+    const resultado = await cancelarVenda(
+      id.data,
+      administrador.data,
+    );
+
+    res.status(200).json({
+      message: 'Venda cancelada com sucesso.',
+      ...resultado,
+    });
+  },
+);
 export default router;

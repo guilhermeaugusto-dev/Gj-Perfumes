@@ -64,14 +64,15 @@ model Perfume {
 // Administradores
 
 model Administrador {
-  id            String                @id @default(uuid()) @db.Uuid
-  nome          String                @db.VarChar(100)
-  email         String                @unique @db.VarChar(254)
-  senhaHash     String
-  criadoEm      DateTime              @default(now())
-  atualizadoEm  DateTime              @updatedAt
-  vendas        Venda[]
-  movimentacoes MovimentacaoEstoque[]
+  id                 String                @id @default(uuid()) @db.Uuid
+  nome               String                @db.VarChar(100)
+  email              String                @unique @db.VarChar(254)
+  movimentacoesCaixa MovimentacaoCaixa[]
+  senhaHash          String
+  criadoEm           DateTime              @default(now())
+  atualizadoEm       DateTime              @updatedAt
+  vendas             Venda[]
+  movimentacoes      MovimentacaoEstoque[]
 
   @@map("administradores")
 }
@@ -121,13 +122,13 @@ model Venda {
   formaPagamento FormaPagamento
   status         StatusVenda    @default(registrada)
 
-  totalBruto Decimal @db.Decimal(18, 2)
-  desconto   Decimal @default(0) @db.Decimal(18, 2)
-  total      Decimal @db.Decimal(18, 2)
-
-  vendidoEm   DateTime  @default(now()) @db.Timestamptz(3)
-  criadoEm    DateTime  @default(now()) @db.Timestamptz(3)
-  canceladoEm DateTime? @db.Timestamptz(3)
+  totalBruto         Decimal             @db.Decimal(18, 2)
+  desconto           Decimal             @default(0) @db.Decimal(18, 2)
+  total              Decimal             @db.Decimal(18, 2)
+  movimentacoesCaixa MovimentacaoCaixa[]
+  vendidoEm          DateTime            @default(now()) @db.Timestamptz(3)
+  criadoEm           DateTime            @default(now()) @db.Timestamptz(3)
+  canceladoEm        DateTime?           @db.Timestamptz(3)
 
   administradorId String        @db.Uuid
   administrador   Administrador @relation(fields: [administradorId], references: [id], onDelete: Restrict)
@@ -161,4 +162,33 @@ model ItemVenda {
   @@index([vendaId])
   @@index([perfumeId])
   @@map("itens_venda")
+}
+
+enum TipoMovimentacaoCaixa {
+  entrada_venda
+  entrada_manual
+  saida_manual
+  estorno_venda
+}
+
+model MovimentacaoCaixa {
+  id             String                @id @default(uuid()) @db.Uuid
+  chaveOperacao  String                @unique @default(uuid()) @db.Uuid
+  tipo           TipoMovimentacaoCaixa
+  descricao      String                @db.VarChar(250)
+  valor          Decimal               @db.Decimal(18, 2)
+  formaPagamento FormaPagamento
+  criadoEm       DateTime              @default(now()) @db.Timestamptz(3)
+
+  vendaId String? @db.Uuid
+  venda   Venda?  @relation(fields: [vendaId], references: [id], onDelete: Restrict)
+
+  administradorId String        @db.Uuid
+  administrador   Administrador @relation(fields: [administradorId], references: [id], onDelete: Restrict)
+
+  @@unique([vendaId, tipo])
+  @@index([criadoEm, id])
+  @@index([tipo, criadoEm])
+  @@index([administradorId, criadoEm])
+  @@map("movimentacoes_caixa")
 }

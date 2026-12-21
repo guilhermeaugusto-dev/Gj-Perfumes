@@ -55,7 +55,8 @@ export const ModelName = {
   Administrador: 'Administrador',
   MovimentacaoEstoque: 'MovimentacaoEstoque',
   Venda: 'Venda',
-  ItemVenda: 'ItemVenda'
+  ItemVenda: 'ItemVenda',
+  MovimentacaoCaixa: 'MovimentacaoCaixa'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -156,6 +157,21 @@ export const ItemVendaScalarFieldEnum = {
 } as const
 
 export type ItemVendaScalarFieldEnum = (typeof ItemVendaScalarFieldEnum)[keyof typeof ItemVendaScalarFieldEnum]
+
+
+export const MovimentacaoCaixaScalarFieldEnum = {
+  id: 'id',
+  chaveOperacao: 'chaveOperacao',
+  tipo: 'tipo',
+  descricao: 'descricao',
+  valor: 'valor',
+  formaPagamento: 'formaPagamento',
+  criadoEm: 'criadoEm',
+  vendaId: 'vendaId',
+  administradorId: 'administradorId'
+} as const
+
+export type MovimentacaoCaixaScalarFieldEnum = (typeof MovimentacaoCaixaScalarFieldEnum)[keyof typeof MovimentacaoCaixaScalarFieldEnum]
 
 
 export const SortOrder = {

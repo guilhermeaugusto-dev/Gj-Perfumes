@@ -12,11 +12,13 @@ import {
   Package,
   Boxes,
   ExternalLink,
+  ReceiptText,
   LogOut,
   UserRound,
   History,
   Trash2,
   ShoppingBag,
+  Wallet,
   AlertCircle,
 } from 'lucide-react';
 
@@ -59,6 +61,18 @@ const navigation = [
   label: 'Vendas',
   path: '/admin/vendas',
   icon: ShoppingBag,
+  end: true,
+},
+{
+  label: 'Histórico de vendas',
+  path: '/admin/vendas/historico',
+  icon: ReceiptText,
+  end: false,
+},
+{
+  label: 'Caixa',
+  path: '/admin/caixa',
+  icon: Wallet,
   end: true,
 },
 ];

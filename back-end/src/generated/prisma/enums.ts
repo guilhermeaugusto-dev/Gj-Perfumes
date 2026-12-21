@@ -47,3 +47,13 @@ export const StatusVenda = {
 } as const
 
 export type StatusVenda = (typeof StatusVenda)[keyof typeof StatusVenda]
+
+
+export const TipoMovimentacaoCaixa = {
+  entrada_venda: 'entrada_venda',
+  entrada_manual: 'entrada_manual',
+  saida_manual: 'saida_manual',
+  estorno_venda: 'estorno_venda'
+} as const
+
+export type TipoMovimentacaoCaixa = (typeof TipoMovimentacaoCaixa)[keyof typeof TipoMovimentacaoCaixa]

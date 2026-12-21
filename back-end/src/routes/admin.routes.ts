@@ -10,6 +10,7 @@ import destaquesRoutes from '../modules/destaques/destaques.routes.js';
 import estoqueRoutes from '../modules/estoque/estoque.routes.js';
 import imagensRoutes from '../modules/imagens/imagens.routes.js';
 import vendasRoutes from '../modules/vendas/vendas.routes.js';
+import caixaRoutes from '../modules/caixa/caixa.routes.js';
 const router = Router();
 
 
@@ -25,5 +26,5 @@ router.use('/perfumes', imagensRoutes);
 
 router.use('/perfumes', adminPerfumesRoutes);
 router.use('/vendas', vendasRoutes);
-
+router.use('/caixa', caixaRoutes);
 export default router;

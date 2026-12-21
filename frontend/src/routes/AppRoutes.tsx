@@ -4,7 +4,12 @@ import {
   Navigate,
   Outlet,
 } from 'react-router-dom';
+import SalesHistory from
+  '../features/admin/sales/pages/SalesHistory';
+import AdminCash from '../features/admin/cash/pages/AdminCash';
 
+import SaleDetails from
+  '../features/admin/sales/pages/SaleDetails';
 import PublicLayout from '../layouts/PublicLayout';
 import AdminLayout from '../layouts/AdminLayout';
 import AdminSales from
@@ -144,6 +149,16 @@ export default function AppRoutes() {
   path="vendas"
   element={<AdminSales />}
 />
+<Route
+  path="vendas/historico"
+  element={<SalesHistory />}
+/>
+
+<Route
+  path="vendas/historico/:id"
+  element={<SaleDetails />}
+/>
+<Route path="caixa" element={<AdminCash />} />
 
           </Route>
 

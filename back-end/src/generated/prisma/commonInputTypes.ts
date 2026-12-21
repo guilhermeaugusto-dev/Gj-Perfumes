@@ -378,6 +378,23 @@ export type EnumStatusVendaWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumStatusVendaFilter<$PrismaModel>
 }
 
+export type EnumTipoMovimentacaoCaixaFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoMovimentacaoCaixa | Prisma.EnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  in?: $Enums.TipoMovimentacaoCaixa[] | Prisma.ListEnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TipoMovimentacaoCaixa[] | Prisma.ListEnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTipoMovimentacaoCaixaFilter<$PrismaModel> | $Enums.TipoMovimentacaoCaixa
+}
+
+export type EnumTipoMovimentacaoCaixaWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoMovimentacaoCaixa | Prisma.EnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  in?: $Enums.TipoMovimentacaoCaixa[] | Prisma.ListEnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TipoMovimentacaoCaixa[] | Prisma.ListEnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTipoMovimentacaoCaixaWithAggregatesFilter<$PrismaModel> | $Enums.TipoMovimentacaoCaixa
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTipoMovimentacaoCaixaFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTipoMovimentacaoCaixaFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -749,6 +766,23 @@ export type NestedEnumStatusVendaWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumStatusVendaFilter<$PrismaModel>
   _max?: Prisma.NestedEnumStatusVendaFilter<$PrismaModel>
+}
+
+export type NestedEnumTipoMovimentacaoCaixaFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoMovimentacaoCaixa | Prisma.EnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  in?: $Enums.TipoMovimentacaoCaixa[] | Prisma.ListEnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TipoMovimentacaoCaixa[] | Prisma.ListEnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTipoMovimentacaoCaixaFilter<$PrismaModel> | $Enums.TipoMovimentacaoCaixa
+}
+
+export type NestedEnumTipoMovimentacaoCaixaWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoMovimentacaoCaixa | Prisma.EnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  in?: $Enums.TipoMovimentacaoCaixa[] | Prisma.ListEnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TipoMovimentacaoCaixa[] | Prisma.ListEnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTipoMovimentacaoCaixaWithAggregatesFilter<$PrismaModel> | $Enums.TipoMovimentacaoCaixa
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTipoMovimentacaoCaixaFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTipoMovimentacaoCaixaFilter<$PrismaModel>
 }
 
 
