@@ -51,3 +51,18 @@ export type Perfume = Prisma.PerfumeModel
  * 
  */
 export type Administrador = Prisma.AdministradorModel
+/**
+ * Model MovimentacaoEstoque
+ * 
+ */
+export type MovimentacaoEstoque = Prisma.MovimentacaoEstoqueModel
+/**
+ * Model Venda
+ * 
+ */
+export type Venda = Prisma.VendaModel
+/**
+ * Model ItemVenda
+ * 
+ */
+export type ItemVenda = Prisma.ItemVendaModel

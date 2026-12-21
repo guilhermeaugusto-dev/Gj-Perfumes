@@ -13,7 +13,7 @@ export interface FiltrosCatalogo {
   busca?: string | undefined;
   categoria?: PerfumeCategory | undefined;
   marca?: string | undefined;
-  status?: PerfumeStatus | undefined;
+status?: PerfumeStatus | 'baixo' | undefined;
   destaque?: boolean | undefined;
 
   ordenacao?:

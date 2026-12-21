@@ -4,10 +4,6 @@ import { z } from 'zod';
 import { prisma } from '../../database/prisma.js';
 
 import {
-  exigirAdministrador,
-} from '../../middlewares/auth.middleware.js';
-
-import {
   verificarOrigem,
 } from '../../middlewares/origem.middleware.js';
 
@@ -24,10 +20,37 @@ import {
 
 const router = Router();
 
+/* Limpeza segura de fotografias */
+
+async function tentarRemoverImagem(
+  imagemUrl: string | null,
+): Promise<void> {
+
+  if (!imagemUrl) {
+    return;
+  }
+
+  try {
+
+    await removerImagemSemReferencia(
+      imagemUrl,
+    );
+
+  } catch {
+
+    console.error(
+      'Não foi possível realizar a limpeza da fotografia.',
+    );
+
+  }
+
+}
+
+/* Upload de fotografia */
+
 router.post(
   '/:id/imagem',
 
-  exigirAdministrador,
   verificarOrigem,
   limitarUpload,
   receberImagem,
@@ -60,14 +83,17 @@ router.post(
       return;
     }
 
+    let novaImagemUrl: string | null = null;
+
     try {
 
-      /* Buscar perfume */
+      /* Buscar perfume ativo */
 
-      const perfume = await prisma.perfume.findUnique({
+      const perfume = await prisma.perfume.findFirst({
 
         where: {
           id: validacao.data,
+          arquivadoEm: null,
         },
 
         select: {
@@ -92,12 +118,15 @@ router.post(
         req.file.buffer,
       );
 
+      novaImagemUrl = imagemUrl;
+
       /* Atualizar banco de dados */
 
       const resultado = await prisma.perfume.updateMany({
 
         where: {
           id: perfume.id,
+          arquivadoEm: null,
           imagemUrl: perfume.imagemUrl,
         },
 
@@ -111,35 +140,47 @@ router.post(
 
       if (resultado.count === 0) {
 
-        await removerImagemSemReferencia(
-          imagemUrl,
+        await tentarRemoverImagem(
+          novaImagemUrl,
         );
 
         res.status(409).json({
-          message: 'O perfume foi alterado. Tente novamente.',
+          message:
+            'O perfume foi alterado. Tente novamente.',
         });
 
         return;
       }
 
+      /*
+        A nova fotografia já está vinculada
+        ao perfume no banco de dados.
+      */
+
+      novaImagemUrl = null;
+
       /* Remover fotografia antiga */
 
-      await removerImagemSemReferencia(
+      await tentarRemoverImagem(
         perfume.imagemUrl,
       );
 
-      /* Enviar uma única resposta */
+      /* Enviar resposta */
 
       res.status(200).json({
         message: 'Fotografia salva com sucesso.',
         imagemUrl,
       });
 
-      return;
-
     } catch (error) {
 
-      /* Evitar enviar outra resposta */
+      /* Limpar fotografia não vinculada */
+
+      await tentarRemoverImagem(
+        novaImagemUrl,
+      );
+
+      /* Evitar resposta duplicada */
 
       if (res.headersSent) {
 
@@ -158,6 +199,7 @@ router.post(
         });
 
         return;
+
       }
 
       /* Erro interno */
@@ -168,10 +210,9 @@ router.post(
       );
 
       res.status(500).json({
-        message: 'Não foi possível salvar a fotografia.',
+        message:
+          'Não foi possível salvar a fotografia.',
       });
-
-      return;
 
     }
 

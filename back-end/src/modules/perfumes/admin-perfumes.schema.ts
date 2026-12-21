@@ -1,13 +1,44 @@
 import { z } from 'zod';
 
-export const criarPerfumeSchema = z.strictObject({
+/* Validação do identificador */
 
+export const perfumeIdSchema = z.uuid();
+
+/* Cadastro de perfume */
+/* Código do produto */
+
+const codigoSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .min(1)
+  .max(30)
+  .regex(
+    /^[A-Z0-9][A-Z0-9_-]*$/,
+    'Informe um código válido.',
+  )
+  .nullable()
+  .optional();
+
+/* Custo unitário */
+
+const custoUnitarioSchema = z
+  .number()
+  .nonnegative()
+  .max(99999999.99)
+  .multipleOf(0.01)
+  .nullable()
+  .optional();
+  
+export const criarPerfumeSchema = z.strictObject({
   nome: z
     .string()
     .trim()
     .min(1, 'Informe o nome do perfume.')
     .max(150),
+codigo: codigoSchema,
 
+custoUnitario: custoUnitarioSchema,
   marca: z
     .string()
     .trim()
@@ -43,65 +74,75 @@ export const criarPerfumeSchema = z.strictObject({
     .nonnegative()
     .max(1000000)
     .default(0),
-
 });
 
 export type CriarPerfumeInput = z.infer<
   typeof criarPerfumeSchema
 >;
-/* Validação do identificador */
-
-export const perfumeIdSchema = z.uuid();
 
 /* Atualização de perfume */
 
-export const atualizarPerfumeSchema = criarPerfumeSchema
+export const atualizarPerfumeSchema =
+  criarPerfumeSchema
 
-  .pick({
-    nome: true,
-    marca: true,
-    categoria: true,
-    volumeMl: true,
-    preco: true,
-  })
+    .pick({
+  codigo: true,
+  nome: true,
+  marca: true,
+  categoria: true,
+  volumeMl: true,
+  preco: true,
+  custoUnitario: true,
+})
 
-  .extend({
-    descricao: z
-      .string()
-      .trim()
-      .max(5000),
-  })
+    .extend({
+      descricao: z
+        .string()
+        .trim()
+        .max(5000),
+    })
 
-  .partial()
+    .partial()
 
-  .refine(
-    (dados) => Object.keys(dados).length > 0,
-    {
-      message: 'Informe pelo menos um campo para atualizar.',
-    }
-  );
+    .refine(
+      (dados) => Object.keys(dados).length > 0,
+      {
+        message:
+          'Informe pelo menos um campo para atualizar.',
+      },
+    );
 
 export type AtualizarPerfumeInput = z.infer<
   typeof atualizarPerfumeSchema
 >;
-/* Atualização de estoque */
+/* Consulta de perfumes arquivados */
 
-export const atualizarEstoqueSchema = z.strictObject({
+export const listarArquivadosSchema = z.strictObject({
 
-  quantidadeAnterior: z
+  busca: z
+    .string()
+    .trim()
+    .max(100)
+    .optional(),
+
+  pagina: z
+    .coerce
     .number()
     .int()
-    .nonnegative()
-    .max(1000000),
+    .min(1)
+    .max(100000)
+    .default(1),
 
-  quantidade: z
+  limite: z
+    .coerce
     .number()
     .int()
-    .nonnegative()
-    .max(1000000),
+    .min(1)
+    .max(48)
+    .default(12),
 
 });
 
-export type AtualizarEstoqueInput = z.infer<
-  typeof atualizarEstoqueSchema
+export type ListarArquivadosInput = z.infer<
+  typeof listarArquivadosSchema
 >;

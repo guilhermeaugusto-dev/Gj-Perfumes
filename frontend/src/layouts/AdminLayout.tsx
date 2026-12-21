@@ -14,6 +14,9 @@ import {
   ExternalLink,
   LogOut,
   UserRound,
+  History,
+  Trash2,
+  ShoppingBag,
   AlertCircle,
 } from 'lucide-react';
 
@@ -38,10 +41,27 @@ const navigation = [
     label: 'Estoque',
     path: '/admin/estoque',
     icon: Boxes,
-    end: false,
+    end: true,
   },
+  {
+    label: 'Movimentações',
+    path: '/admin/estoque/movimentacoes',
+    icon: History,
+    end: true,
+  },
+  {
+  label: 'Lixeira',
+  path: '/admin/lixeira',
+  icon: Trash2,
+  end: true,
+},
+{
+  label: 'Vendas',
+  path: '/admin/vendas',
+  icon: ShoppingBag,
+  end: true,
+},
 ];
-
 export default function AdminLayout() {
   const navigate = useNavigate();
 

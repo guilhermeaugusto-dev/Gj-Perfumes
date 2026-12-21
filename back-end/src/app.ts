@@ -2,78 +2,44 @@ import express from 'express';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 
-import perfumeRoutes from './modules/perfumes/perfumes.routes.js';
-import authRoutes from './modules/auth/auth.routes.js';
-import imagensRoutes from './modules/imagens/imagens.routes.js';
+import apiRoutes from './routes/index.js';
 
 import {
-  DIRETORIO_IMAGENS,
-} from './modules/imagens/imagens.service.js';
-import adminPerfumesRoutes from './modules/perfumes/admin-perfumes.routes.js';
+  tratarErros,
+} from './middlewares/error.middleware.js';
 
 const app = express();
 
-
+/* Segurança */
 
 app.disable('x-powered-by');
 
 app.use(helmet());
 
-
-
-app.use(express.json({
-  limit: '100kb',
-}));
-
-app.use(cookieParser());
-
-app.get('/api/health', (_req, res) => {
-
-  res.status(200).json({
-    status: 'ok',
-    message: 'API GJ Parfums funcionando',
-  });
-
-});
-
-
-app.use('/api/perfumes', perfumeRoutes);
-
-
-
-app.use('/api/auth', authRoutes);
-
-// Fotografias públicas
+/* Configuração das requisições */
 
 app.use(
-  '/api/imagens/perfumes',
-
-  express.static(DIRETORIO_IMAGENS, {
-    maxAge: '7d',
-    immutable: true,
-    index: false,
-    redirect: false,
-    dotfiles: 'deny',
+  express.json({
+    limit: '100kb',
   }),
 );
 
+app.use(cookieParser());
 
-app.use(
-  '/api/admin/perfumes',
-  imagensRoutes,
-);
-app.use(
-  '/api/admin/perfumes',
-  adminPerfumesRoutes
-);
+/* Rotas da API */
 
+app.use('/api', apiRoutes);
+
+/* Rotas inexistentes */
 
 app.use((_req, res) => {
-
   res.status(404).json({
     message: 'Rota não encontrada',
   });
-
 });
+
+/* Tratamento global de erros */
+
+app.use(tratarErros);
 
 export default app;

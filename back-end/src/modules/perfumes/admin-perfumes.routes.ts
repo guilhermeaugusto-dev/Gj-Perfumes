@@ -1,13 +1,9 @@
 import { Router } from 'express';
-
 import { z } from 'zod';
 
-import {
-  definirDestaque,
-} from './destaques.service.js';
-import {
-  exigirAdministrador,
-} from '../../middlewares/auth.middleware.js';
+import { Prisma } from '../../generated/prisma/client.js';
+
+import { AppError } from '../../errors/AppError.js';
 
 import {
   verificarOrigem,
@@ -16,113 +12,261 @@ import {
 import {
   criarPerfumeSchema,
   atualizarPerfumeSchema,
-  atualizarEstoqueSchema,
   perfumeIdSchema,
+  listarArquivadosSchema,
 } from './admin-perfumes.schema.js';
-
 
 import {
   criarPerfume,
   atualizarPerfume,
-  excluirPerfume,
-  atualizarEstoque,
+  arquivarPerfume,
+  listarPerfumesArquivados,
+  restaurarPerfume,
+  buscarPerfumeAdministrativo,
 } from './admin-perfumes.service.js';
-import {
-  buscarResumoDashboard,
-} from './dashboard.service.js';
+
 const router = Router();
 
+/* Verificar conflito de código */
 
+function verificarConflitoCodigo(
+  error: unknown,
+): boolean {
 
-router.use((_req, res, next) => {
-  res.setHeader('Cache-Control', 'no-store');
+  return (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    error.code === 'P2002'
+  );
 
-  next();
+}
+
+/* =================================
+   LISTAR PERFUMES ARQUIVADOS
+================================= */
+
+router.get('/arquivados', async (req, res) => {
+
+  const validacao = listarArquivadosSchema.safeParse(
+    req.query,
+  );
+
+  if (!validacao.success) {
+
+    res.status(400).json({
+
+      message: 'Parâmetros inválidos.',
+
+      erros: validacao.error.issues.map((erro) => ({
+        campo: erro.path.join('.'),
+        mensagem: erro.message,
+      })),
+
+    });
+
+    return;
+  }
+
+  const resultado = await listarPerfumesArquivados(
+    validacao.data,
+  );
+
+  res.status(200).json(resultado);
+
 });
 
-/* Proteger todas as rotas administrativas */
+/* =================================
+   CONSULTAR PERFUME ADMINISTRATIVO
+================================= */
 
-router.use(exigirAdministrador);
+router.get('/:id', async (req, res) => {
 
-/* Cadastrar perfume */
+  const validacao = perfumeIdSchema.safeParse(
+    req.params.id,
+  );
+
+  if (!validacao.success) {
+
+    throw new AppError(
+      'ID do perfume inválido.',
+      400,
+    );
+
+  }
+
+  const perfume = await buscarPerfumeAdministrativo(
+    validacao.data,
+  );
+
+  if (!perfume) {
+
+    throw new AppError(
+      'Perfume não encontrado.',
+      404,
+    );
+
+  }
+
+  res.status(200).json(perfume);
+
+});
+
+/* =================================
+   CADASTRAR PERFUME
+================================= */
 
 router.post(
   '/',
+
   verificarOrigem,
+
   async (req, res) => {
 
+    /* Verificar administrador */
+
+    const administrador = z.uuid().safeParse(
+      res.locals.administrador?.id,
+    );
+
+    if (!administrador.success) {
+
+      res.status(401).json({
+        message: 'Sessão inválida ou expirada.',
+      });
+
+      return;
+    }
+
+    /* Validar dados */
+
     const resultado = criarPerfumeSchema.safeParse(
-      req.body
+      req.body,
     );
 
     if (!resultado.success) {
+
       res.status(400).json({
+
         message: 'Dados inválidos.',
 
         erros: resultado.error.issues.map((erro) => ({
           campo: erro.path.join('.'),
           mensagem: erro.message,
         })),
+
       });
 
       return;
+
     }
 
     try {
+
       const perfume = await criarPerfume(
-        resultado.data
+        resultado.data,
+        administrador.data,
       );
 
       res.status(201).json({
+
         message: 'Perfume cadastrado com sucesso.',
+
         perfume,
+
       });
 
     } catch (error) {
+
+      /* Código duplicado */
+
+      if (verificarConflitoCodigo(error)) {
+
+        res.status(409).json({
+
+          message:
+            'Já existe um perfume com os dados informados. Verifique o código do produto.',
+
+        });
+
+        return;
+
+      }
+
       console.error(
         'Erro ao cadastrar perfume:',
-        error
+        error,
       );
 
       res.status(500).json({
-        message: 'Não foi possível cadastrar o perfume.',
+
+        message:
+          'Não foi possível cadastrar o perfume.',
+
       });
+
     }
-  }
+
+  },
 );
-router.get('/resumo', async (_req, res) => {
 
-  try {
+/* =================================
+   RESTAURAR PERFUME
+================================= */
 
-    const resumo = await buscarResumoDashboard();
+router.patch(
+  '/:id/restaurar',
 
-    res.status(200).json(resumo);
+  verificarOrigem,
 
-  } catch (error) {
+  async (req, res) => {
 
-    console.error(
-      'Erro ao consultar dashboard:',
-      error
+    const validacao = perfumeIdSchema.safeParse(
+      req.params.id,
     );
 
-    res.status(500).json({
-      message: 'Não foi possível carregar o dashboard.',
+    if (!validacao.success) {
+
+      throw new AppError(
+        'Identificador do perfume inválido.',
+        400,
+      );
+
+    }
+
+    const restaurado = await restaurarPerfume(
+      validacao.data,
+    );
+
+    if (!restaurado) {
+
+      throw new AppError(
+        'Perfume arquivado não encontrado.',
+        404,
+      );
+
+    }
+
+    res.status(200).json({
+      message: 'Perfume restaurado com sucesso.',
     });
 
-  }
+  },
+);
 
-});
-/* Atualizar perfume */
+/* =================================
+   ATUALIZAR PERFUME
+================================= */
 
 router.patch(
   '/:id',
+
   verificarOrigem,
+
   async (req, res) => {
 
     /* Validar ID */
 
     const idValidado = perfumeIdSchema.safeParse(
-      req.params.id
+      req.params.id,
     );
 
     if (!idValidado.success) {
@@ -138,7 +282,7 @@ router.patch(
     /* Validar dados */
 
     const resultado = atualizarPerfumeSchema.safeParse(
-      req.body
+      req.body,
     );
 
     if (!resultado.success) {
@@ -158,13 +302,11 @@ router.patch(
 
     }
 
-    /* Atualizar no banco */
-
     try {
 
       const perfume = await atualizarPerfume(
         idValidado.data,
-        resultado.data
+        resultado.data,
       );
 
       if (!perfume) {
@@ -184,30 +326,51 @@ router.patch(
 
     } catch (error) {
 
+      /* Código duplicado */
+
+      if (verificarConflitoCodigo(error)) {
+
+        res.status(409).json({
+
+          message:
+            'Já existe um perfume com os dados informados. Verifique o código do produto.',
+
+        });
+
+        return;
+
+      }
+
       console.error(
         'Erro ao atualizar perfume:',
-        error
+        error,
       );
 
       res.status(500).json({
-        message: 'Não foi possível atualizar o perfume.',
+
+        message:
+          'Não foi possível atualizar o perfume.',
+
       });
 
     }
 
-  }
+  },
 );
-/* Excluir perfume */
+
+/* =================================
+   ARQUIVAR PERFUME
+================================= */
 
 router.delete(
   '/:id',
+
   verificarOrigem,
+
   async (req, res) => {
 
-    /* Validar ID */
-
     const validacao = perfumeIdSchema.safeParse(
-      req.params.id
+      req.params.id,
     );
 
     if (!validacao.success) {
@@ -220,15 +383,13 @@ router.delete(
 
     }
 
-    /* Excluir do banco */
-
     try {
 
-      const excluido = await excluirPerfume(
-        validacao.data
+      const arquivado = await arquivarPerfume(
+        validacao.data,
       );
 
-      if (!excluido) {
+      if (!arquivado) {
 
         res.status(404).json({
           message: 'Perfume não encontrado.',
@@ -243,176 +404,20 @@ router.delete(
     } catch (error) {
 
       console.error(
-        'Erro ao excluir perfume:',
-        error
+        'Erro ao arquivar perfume:',
+        error,
       );
 
       res.status(500).json({
-        message: 'Não foi possível excluir o perfume.',
-      });
 
-    }
+        message:
+          'Não foi possível arquivar o perfume.',
 
-  }
-);
-/* Atualizar estoque */
-
-router.patch(
-  '/:id/estoque',
-  verificarOrigem,
-  async (req, res) => {
-
-    /* Validar ID */
-
-    const idValidado = perfumeIdSchema.safeParse(
-      req.params.id
-    );
-
-    if (!idValidado.success) {
-
-      res.status(400).json({
-        message: 'Identificador do perfume inválido.',
-      });
-
-      return;
-
-    }
-
-    /* Validar quantidade */
-
-    const validacao = atualizarEstoqueSchema.safeParse(
-      req.body
-    );
-
-    if (!validacao.success) {
-
-      res.status(400).json({
-
-        message: 'Quantidade de estoque inválida.',
-
-        erros: validacao.error.issues.map((erro) => ({
-          campo: erro.path.join('.'),
-          mensagem: erro.message,
-        })),
-
-      });
-
-      return;
-
-    }
-
-    /* Atualizar estoque */
-
-    try {
-
-      const resultado = await atualizarEstoque(
-        idValidado.data,
-        validacao.data
-      );
-
-      if (resultado.tipo === 'nao_encontrado') {
-
-        res.status(404).json({
-          message: 'Perfume não encontrado.',
-        });
-
-        return;
-
-      }
-
-      if (resultado.tipo === 'conflito') {
-
-        res.status(409).json({
-
-          message:
-            'O estoque foi alterado. Atualize os dados e tente novamente.',
-
-          quantidadeAtual:
-            resultado.quantidadeAtual,
-
-        });
-
-        return;
-
-      }
-
-      res.status(200).json({
-
-        message: 'Estoque atualizado com sucesso.',
-
-        perfume: resultado.perfume,
-
-      });
-
-    } catch (error) {
-
-      console.error(
-        'Erro ao atualizar estoque:',
-        error
-      );
-
-      res.status(500).json({
-        message: 'Não foi possível atualizar o estoque.',
-      });
-
-    }
-
-  }
-);
-router.patch(
-  '/:id/destaque',
-
-  verificarOrigem,
-
-  async (req, res) => {
-
-    const id = z.uuid().safeParse(
-      req.params.id,
-    );
-
-    const validacao = z.strictObject({
-      destaque: z.boolean(),
-    }).safeParse(req.body);
-
-    if (!id.success || !validacao.success) {
-
-      res.status(400).json({
-        message: 'Dados inválidos.',
-      });
-
-      return;
-    }
-
-    try {
-
-      const resultado = await definirDestaque(
-        id.data,
-        validacao.data.destaque,
-      );
-
-      if (resultado === null) {
-
-        res.status(404).json({
-          message: 'Perfume não encontrado.',
-        });
-
-        return;
-      }
-
-      res.status(200).json({
-        message: 'Destaque atualizado com sucesso.',
-      });
-
-    } catch (error) {
-
-      console.error('Erro ao atualizar destaque:', error);
-
-      res.status(500).json({
-        message: 'Não foi possível atualizar o destaque.',
       });
 
     }
 
   },
 );
+
 export default router;

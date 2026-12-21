@@ -4,66 +4,128 @@ import { Prisma } from '../../generated/prisma/client.js';
 import type {
   CriarPerfumeInput,
   AtualizarPerfumeInput,
-  AtualizarEstoqueInput,
+  ListarArquivadosInput,
 } from './admin-perfumes.schema.js';
 
-import {
-  removerImagemSemReferencia,
-} from '../imagens/imagens.service.js';
+
+
+/* Campos retornados pela API */
+
+const perfumeSelect = {
+  id: true,
+  codigo: true,
+  nome: true,
+  marca: true,
+  descricao: true,
+  categoria: true,
+  volumeMl: true,
+  custoUnitario: true,
+  preco: true,
+  quantidade: true,
+  imagemUrl: true,
+  destaque: true,
+  criadoEm: true,
+  atualizadoEm: true,
+} satisfies Prisma.PerfumeSelect;
+
+/* Cadastrar perfume */
+/* Cadastrar perfume e registrar saldo inicial */
+
 export async function criarPerfume(
-  dados: CriarPerfumeInput
+  dados: CriarPerfumeInput,
+  administradorId: string,
 ) {
-  const perfume = await prisma.perfume.create({
 
-    data: {
-      nome: dados.nome,
-      marca: dados.marca,
-      descricao: dados.descricao,
-      categoria: dados.categoria,
-      volumeMl: dados.volumeMl,
-      preco: dados.preco.toFixed(2),
-      quantidade: dados.quantidade,
-      imagemUrl: null,
-      destaque: false,
-      ordemDestaque: null,
-    },
+  return prisma.$transaction(async (tx) => {
 
-    select: {
-      id: true,
-      nome: true,
-      marca: true,
-      descricao: true,
-      categoria: true,
-      volumeMl: true,
-      preco: true,
-      quantidade: true,
-      imagemUrl: true,
-      destaque: true,
-      criadoEm: true,
-      atualizadoEm: true,
-    },
+    const perfume = await tx.perfume.create({
+
+      data: {
+        codigo: dados.codigo ?? null,
+
+        nome: dados.nome,
+        marca: dados.marca,
+        descricao: dados.descricao,
+        categoria: dados.categoria,
+        volumeMl: dados.volumeMl,
+
+        custoUnitario:
+          dados.custoUnitario != null
+            ? dados.custoUnitario.toFixed(2)
+            : null,
+
+        preco: dados.preco.toFixed(2),
+        quantidade: dados.quantidade,
+        imagemUrl: null,
+        destaque: false,
+        ordemDestaque: null,
+      },
+
+      select: perfumeSelect,
+
+    });
+
+    /* Registrar saldo inicial */
+
+    if (perfume.quantidade > 0) {
+
+      await tx.movimentacaoEstoque.create({
+
+        data: {
+          tipo: 'saldo_inicial',
+
+          quantidadeAnterior: 0,
+
+          quantidadePosterior:
+            perfume.quantidade,
+
+          perfumeId: perfume.id,
+
+          administradorId,
+        },
+
+        select: {
+          id: true,
+        },
+
+      });
+
+    }
+
+    return {
+      ...perfume,
+
+      preco: Number(perfume.preco),
+
+      custoUnitario:
+        perfume.custoUnitario !== null
+          ? Number(perfume.custoUnitario)
+          : null,
+    };
 
   });
 
-  return {
-    ...perfume,
-    preco: Number(perfume.preco),
-  };
 }
+
 /* Atualizar perfume */
 
 export async function atualizarPerfume(
   id: string,
-  dados: AtualizarPerfumeInput
+  dados: AtualizarPerfumeInput,
 ) {
 
-  const { preco, ...outrosDados } = dados;
+  const {
+    preco,
+    custoUnitario,
+    ...outrosDados
+  } = dados;
 
   const perfumes =
     await prisma.perfume.updateManyAndReturn({
 
       where: {
         id,
+        arquivadoEm: null,
       },
 
       data: {
@@ -72,22 +134,18 @@ export async function atualizarPerfume(
         ...(preco !== undefined
           ? { preco: preco.toFixed(2) }
           : {}),
+
+        ...(custoUnitario !== undefined
+          ? {
+              custoUnitario:
+                custoUnitario === null
+                  ? null
+                  : custoUnitario.toFixed(2),
+            }
+          : {}),
       },
 
-      select: {
-        id: true,
-        nome: true,
-        marca: true,
-        descricao: true,
-        categoria: true,
-        volumeMl: true,
-        preco: true,
-        quantidade: true,
-        imagemUrl: true,
-        destaque: true,
-        criadoEm: true,
-        atualizadoEm: true,
-      },
+      select: perfumeSelect,
 
     });
 
@@ -99,117 +157,191 @@ export async function atualizarPerfume(
 
   return {
     ...perfume,
+
     preco: Number(perfume.preco),
+
+    custoUnitario:
+      perfume.custoUnitario !== null
+        ? Number(perfume.custoUnitario)
+        : null,
   };
 
 }
-export async function excluirPerfume(
+/* Excluir perfume */
+
+/* Arquivar perfume */
+
+export async function arquivarPerfume(
   id: string,
 ): Promise<boolean> {
 
-  try {
+  const resultado = await prisma.perfume.updateMany({
 
-    const perfume = await prisma.perfume.delete({
+    where: {
+      id,
+      arquivadoEm: null,
+    },
 
-      where: {
-        id,
-      },
+    data: {
+      arquivadoEm: new Date(),
+      destaque: false,
+      ordemDestaque: null,
+    },
 
-      select: {
-        imagemUrl: true,
-      },
+  });
 
-    });
-
-    await removerImagemSemReferencia(
-      perfume.imagemUrl,
-    );
-
-    return true;
-
-  } catch (error) {
-
-    if (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === 'P2025'
-    ) {
-      return false;
-    }
-
-    throw error;
-  }
+  return resultado.count > 0;
 }
-/* Atualizar estoque */
-
-export async function atualizarEstoque(
-  id: string,
-  dados: AtualizarEstoqueInput
+export async function listarPerfumesArquivados(
+  filtros: ListarArquivadosInput,
 ) {
 
-  const perfumes =
-    await prisma.perfume.updateManyAndReturn({
+  const {
+    busca,
+    pagina,
+    limite,
+  } = filtros;
 
+  const where: Prisma.PerfumeWhereInput = {
+    arquivadoEm: {
+      not: null,
+    },
+  };
 
-      where: {
-        id,
+  /* Pesquisa por perfume ou marca */
 
-        quantidade: dados.quantidadeAnterior,
+  if (busca) {
+
+    const termo = busca.replace(
+      /[\\%_]/g,
+      '\\$&',
+    );
+
+    where.OR = [
+      {
+        nome: {
+          contains: termo,
+          mode: 'insensitive',
+        },
       },
-
-      data: {
-        quantidade: dados.quantidade,
+      {
+        marca: {
+          contains: termo,
+          mode: 'insensitive',
+        },
       },
-
-      select: {
-        id: true,
-        quantidade: true,
-      },
-
-    });
-
-  const perfume = perfumes[0];
-
-  if (perfume) {
-
-    return {
-      tipo: 'sucesso' as const,
-      perfume,
-    };
+    ];
 
   }
 
-  /* Verificar se o perfume ainda existe */
+  const skip = (pagina - 1) * limite;
 
-  const perfumeExistente =
-    await prisma.perfume.findUnique({
 
-      where: {
-        id,
-      },
+  const [perfumes, total] = await prisma.$transaction(
 
-      select: {
-        quantidade: true,
-      },
+    [
 
-    });
+      prisma.perfume.findMany({
+        where,
 
-  if (!perfumeExistente) {
+        skip,
+        take: limite,
 
-    return {
-      tipo: 'nao_encontrado' as const,
-    };
+        orderBy: [
+          { arquivadoEm: 'desc' },
+          { id: 'asc' },
+        ],
 
-  }
+        select: {
+          ...perfumeSelect,
+          arquivadoEm: true,
+        },
 
- 
+      }),
+
+      prisma.perfume.count({
+        where,
+      }),
+
+    ],
+
+    {
+      isolationLevel: 'RepeatableRead',
+    },
+
+  );
 
   return {
 
-    tipo: 'conflito' as const,
+    dados: perfumes.map((perfume) => ({
+      ...perfume,
+      preco: Number(perfume.preco),
+    })),
 
-    quantidadeAtual:
-      perfumeExistente.quantidade,
+    paginacao: {
+      pagina,
+      limite,
+      total,
+      totalPaginas: Math.ceil(total / limite),
+    },
 
+  };
+}
+export async function restaurarPerfume(
+  id: string,
+): Promise<boolean> {
+
+  const resultado = await prisma.perfume.updateMany({
+
+    where: {
+      id,
+
+      arquivadoEm: {
+        not: null,
+      },
+
+    },
+
+    data: {
+      arquivadoEm: null,
+      destaque: false,
+      ordemDestaque: null,
+    },
+
+  });
+
+  return resultado.count > 0;
+}
+
+
+export async function buscarPerfumeAdministrativo(
+  id: string,
+) {
+
+  const perfume = await prisma.perfume.findFirst({
+
+    where: {
+      id,
+      arquivadoEm: null,
+    },
+
+    select: perfumeSelect,
+
+  });
+
+  if (!perfume) {
+    return null;
+  }
+
+  return {
+    ...perfume,
+
+    preco: Number(perfume.preco),
+
+    custoUnitario:
+      perfume.custoUnitario !== null
+        ? Number(perfume.custoUnitario)
+        : null,
   };
 
 }

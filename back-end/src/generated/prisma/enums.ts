@@ -15,3 +15,35 @@ export const Categoria = {
 } as const
 
 export type Categoria = (typeof Categoria)[keyof typeof Categoria]
+
+
+export const TipoMovimentacaoEstoque = {
+  saldo_inicial: 'saldo_inicial',
+  reposicao: 'reposicao',
+  ajuste: 'ajuste',
+  venda: 'venda',
+  estorno_venda: 'estorno_venda',
+  fracionamento_entrada: 'fracionamento_entrada',
+  fracionamento_saida: 'fracionamento_saida'
+} as const
+
+export type TipoMovimentacaoEstoque = (typeof TipoMovimentacaoEstoque)[keyof typeof TipoMovimentacaoEstoque]
+
+
+export const FormaPagamento = {
+  pix: 'pix',
+  dinheiro: 'dinheiro',
+  debito: 'debito',
+  credito: 'credito',
+  fiado: 'fiado'
+} as const
+
+export type FormaPagamento = (typeof FormaPagamento)[keyof typeof FormaPagamento]
+
+
+export const StatusVenda = {
+  registrada: 'registrada',
+  cancelada: 'cancelada'
+} as const
+
+export type StatusVenda = (typeof StatusVenda)[keyof typeof StatusVenda]

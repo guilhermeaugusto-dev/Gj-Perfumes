@@ -7,7 +7,12 @@ import {
 
 import PublicLayout from '../layouts/PublicLayout';
 import AdminLayout from '../layouts/AdminLayout';
-
+import AdminSales from
+  '../features/admin/sales/pages/AdminSales';
+import ArchivedPerfumes from
+  '../features/admin/trash/pages/ArchivedPerfumes';
+import StockMovements from
+  '../features/admin/stock/pages/StockMovements';
 import AuthProvider from '../features/auth/context/AuthProvider';
 import ProtectedRoute from './ProtectedRoute';
 
@@ -19,13 +24,15 @@ import Contact from '../features/contact/pages/Contact';
 
 import Login from '../features/auth/pages/Login';
 
-import Dashboard from '../features/admin/pages/Dashboard';
+import Dashboard from '../features/admin/dashboard/pages/Dashboard';
 
-import AdminPerfumes from '../features/admin/pages/perfumes/AdminPerfumes';
-import CreatePerfume from '../features/admin/pages/perfumes/CreatePerfume';
-import EditPerfume from '../features/admin/pages/perfumes/EditPerfume';
+import AdminPerfumes from '../features/admin/perfumes/pages/AdminPerfumes';
+import CreatePerfume from
+  '../features/admin/perfumes/pages/CreatePerfume';
+import EditPerfume from '../features/admin/perfumes/pages/EditPerfume';
 
-import AdminStock from '../features/admin/pages/stock/AdminStock';
+import AdminStock from
+  '../features/admin/stock/pages/AdminStock';
 
 export default function AppRoutes() {
   return (
@@ -116,6 +123,10 @@ export default function AppRoutes() {
               path="estoque"
               element={<AdminStock />}
             />
+            <Route
+  path="lixeira"
+  element={<ArchivedPerfumes />}
+/>
 
             <Route
               path="*"
@@ -123,6 +134,16 @@ export default function AppRoutes() {
                 <Navigate to="/admin" replace />
               }
             />
+
+            <Route
+  path="estoque/movimentacoes"
+  element={<StockMovements />}
+  
+/>
+<Route
+  path="vendas"
+  element={<AdminSales />}
+/>
 
           </Route>
 

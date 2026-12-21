@@ -52,7 +52,10 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Perfume: 'Perfume',
-  Administrador: 'Administrador'
+  Administrador: 'Administrador',
+  MovimentacaoEstoque: 'MovimentacaoEstoque',
+  Venda: 'Venda',
+  ItemVenda: 'ItemVenda'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -73,18 +76,22 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const PerfumeScalarFieldEnum = {
   id: 'id',
+  codigo: 'codigo',
   nome: 'nome',
   marca: 'marca',
   descricao: 'descricao',
   categoria: 'categoria',
   volumeMl: 'volumeMl',
+  custoUnitario: 'custoUnitario',
   preco: 'preco',
   quantidade: 'quantidade',
+  controlaEstoque: 'controlaEstoque',
   imagemUrl: 'imagemUrl',
   destaque: 'destaque',
   ordemDestaque: 'ordemDestaque',
   criadoEm: 'criadoEm',
-  atualizadoEm: 'atualizadoEm'
+  atualizadoEm: 'atualizadoEm',
+  arquivadoEm: 'arquivadoEm'
 } as const
 
 export type PerfumeScalarFieldEnum = (typeof PerfumeScalarFieldEnum)[keyof typeof PerfumeScalarFieldEnum]
@@ -100,6 +107,55 @@ export const AdministradorScalarFieldEnum = {
 } as const
 
 export type AdministradorScalarFieldEnum = (typeof AdministradorScalarFieldEnum)[keyof typeof AdministradorScalarFieldEnum]
+
+
+export const MovimentacaoEstoqueScalarFieldEnum = {
+  id: 'id',
+  tipo: 'tipo',
+  quantidadeAnterior: 'quantidadeAnterior',
+  quantidadePosterior: 'quantidadePosterior',
+  observacao: 'observacao',
+  operacaoId: 'operacaoId',
+  criadoEm: 'criadoEm',
+  perfumeId: 'perfumeId',
+  administradorId: 'administradorId'
+} as const
+
+export type MovimentacaoEstoqueScalarFieldEnum = (typeof MovimentacaoEstoqueScalarFieldEnum)[keyof typeof MovimentacaoEstoqueScalarFieldEnum]
+
+
+export const VendaScalarFieldEnum = {
+  id: 'id',
+  chaveOperacao: 'chaveOperacao',
+  clienteNome: 'clienteNome',
+  formaPagamento: 'formaPagamento',
+  status: 'status',
+  totalBruto: 'totalBruto',
+  desconto: 'desconto',
+  total: 'total',
+  vendidoEm: 'vendidoEm',
+  criadoEm: 'criadoEm',
+  canceladoEm: 'canceladoEm',
+  administradorId: 'administradorId'
+} as const
+
+export type VendaScalarFieldEnum = (typeof VendaScalarFieldEnum)[keyof typeof VendaScalarFieldEnum]
+
+
+export const ItemVendaScalarFieldEnum = {
+  id: 'id',
+  vendaId: 'vendaId',
+  perfumeId: 'perfumeId',
+  nomePerfume: 'nomePerfume',
+  marcaPerfume: 'marcaPerfume',
+  volumeMl: 'volumeMl',
+  quantidade: 'quantidade',
+  precoUnitario: 'precoUnitario',
+  custoUnitario: 'custoUnitario',
+  subtotal: 'subtotal'
+} as const
+
+export type ItemVendaScalarFieldEnum = (typeof ItemVendaScalarFieldEnum)[keyof typeof ItemVendaScalarFieldEnum]
 
 
 export const SortOrder = {

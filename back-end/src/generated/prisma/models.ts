@@ -10,4 +10,7 @@
  */
 export type * from './models/Perfume.js'
 export type * from './models/Administrador.js'
+export type * from './models/MovimentacaoEstoque.js'
+export type * from './models/Venda.js'
+export type * from './models/ItemVenda.js'
 export type * from './commonInputTypes.js'

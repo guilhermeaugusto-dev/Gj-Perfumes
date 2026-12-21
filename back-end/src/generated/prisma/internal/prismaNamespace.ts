@@ -398,7 +398,10 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   Perfume: 'Perfume',
-  Administrador: 'Administrador'
+  Administrador: 'Administrador',
+  MovimentacaoEstoque: 'MovimentacaoEstoque',
+  Venda: 'Venda',
+  ItemVenda: 'ItemVenda'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -414,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "perfume" | "administrador"
+    modelProps: "perfume" | "administrador" | "movimentacaoEstoque" | "venda" | "itemVenda"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -566,6 +569,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MovimentacaoEstoque: {
+      payload: Prisma.$MovimentacaoEstoquePayload<ExtArgs>
+      fields: Prisma.MovimentacaoEstoqueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MovimentacaoEstoqueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MovimentacaoEstoqueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        findFirst: {
+          args: Prisma.MovimentacaoEstoqueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MovimentacaoEstoqueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        findMany: {
+          args: Prisma.MovimentacaoEstoqueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>[]
+        }
+        create: {
+          args: Prisma.MovimentacaoEstoqueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        createMany: {
+          args: Prisma.MovimentacaoEstoqueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MovimentacaoEstoqueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>[]
+        }
+        delete: {
+          args: Prisma.MovimentacaoEstoqueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        update: {
+          args: Prisma.MovimentacaoEstoqueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        deleteMany: {
+          args: Prisma.MovimentacaoEstoqueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MovimentacaoEstoqueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MovimentacaoEstoqueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>[]
+        }
+        upsert: {
+          args: Prisma.MovimentacaoEstoqueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MovimentacaoEstoquePayload>
+        }
+        aggregate: {
+          args: Prisma.MovimentacaoEstoqueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMovimentacaoEstoque>
+        }
+        groupBy: {
+          args: Prisma.MovimentacaoEstoqueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MovimentacaoEstoqueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MovimentacaoEstoqueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MovimentacaoEstoqueCountAggregateOutputType> | number
+        }
+      }
+    }
+    Venda: {
+      payload: Prisma.$VendaPayload<ExtArgs>
+      fields: Prisma.VendaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VendaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VendaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload>
+        }
+        findFirst: {
+          args: Prisma.VendaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VendaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload>
+        }
+        findMany: {
+          args: Prisma.VendaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload>[]
+        }
+        create: {
+          args: Prisma.VendaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload>
+        }
+        createMany: {
+          args: Prisma.VendaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VendaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload>[]
+        }
+        delete: {
+          args: Prisma.VendaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload>
+        }
+        update: {
+          args: Prisma.VendaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload>
+        }
+        deleteMany: {
+          args: Prisma.VendaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VendaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VendaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload>[]
+        }
+        upsert: {
+          args: Prisma.VendaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendaPayload>
+        }
+        aggregate: {
+          args: Prisma.VendaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVenda>
+        }
+        groupBy: {
+          args: Prisma.VendaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VendaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VendaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VendaCountAggregateOutputType> | number
+        }
+      }
+    }
+    ItemVenda: {
+      payload: Prisma.$ItemVendaPayload<ExtArgs>
+      fields: Prisma.ItemVendaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ItemVendaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ItemVendaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload>
+        }
+        findFirst: {
+          args: Prisma.ItemVendaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ItemVendaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload>
+        }
+        findMany: {
+          args: Prisma.ItemVendaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload>[]
+        }
+        create: {
+          args: Prisma.ItemVendaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload>
+        }
+        createMany: {
+          args: Prisma.ItemVendaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ItemVendaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload>[]
+        }
+        delete: {
+          args: Prisma.ItemVendaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload>
+        }
+        update: {
+          args: Prisma.ItemVendaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload>
+        }
+        deleteMany: {
+          args: Prisma.ItemVendaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ItemVendaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ItemVendaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload>[]
+        }
+        upsert: {
+          args: Prisma.ItemVendaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ItemVendaPayload>
+        }
+        aggregate: {
+          args: Prisma.ItemVendaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateItemVenda>
+        }
+        groupBy: {
+          args: Prisma.ItemVendaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ItemVendaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ItemVendaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ItemVendaCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -607,18 +832,22 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const PerfumeScalarFieldEnum = {
   id: 'id',
+  codigo: 'codigo',
   nome: 'nome',
   marca: 'marca',
   descricao: 'descricao',
   categoria: 'categoria',
   volumeMl: 'volumeMl',
+  custoUnitario: 'custoUnitario',
   preco: 'preco',
   quantidade: 'quantidade',
+  controlaEstoque: 'controlaEstoque',
   imagemUrl: 'imagemUrl',
   destaque: 'destaque',
   ordemDestaque: 'ordemDestaque',
   criadoEm: 'criadoEm',
-  atualizadoEm: 'atualizadoEm'
+  atualizadoEm: 'atualizadoEm',
+  arquivadoEm: 'arquivadoEm'
 } as const
 
 export type PerfumeScalarFieldEnum = (typeof PerfumeScalarFieldEnum)[keyof typeof PerfumeScalarFieldEnum]
@@ -634,6 +863,55 @@ export const AdministradorScalarFieldEnum = {
 } as const
 
 export type AdministradorScalarFieldEnum = (typeof AdministradorScalarFieldEnum)[keyof typeof AdministradorScalarFieldEnum]
+
+
+export const MovimentacaoEstoqueScalarFieldEnum = {
+  id: 'id',
+  tipo: 'tipo',
+  quantidadeAnterior: 'quantidadeAnterior',
+  quantidadePosterior: 'quantidadePosterior',
+  observacao: 'observacao',
+  operacaoId: 'operacaoId',
+  criadoEm: 'criadoEm',
+  perfumeId: 'perfumeId',
+  administradorId: 'administradorId'
+} as const
+
+export type MovimentacaoEstoqueScalarFieldEnum = (typeof MovimentacaoEstoqueScalarFieldEnum)[keyof typeof MovimentacaoEstoqueScalarFieldEnum]
+
+
+export const VendaScalarFieldEnum = {
+  id: 'id',
+  chaveOperacao: 'chaveOperacao',
+  clienteNome: 'clienteNome',
+  formaPagamento: 'formaPagamento',
+  status: 'status',
+  totalBruto: 'totalBruto',
+  desconto: 'desconto',
+  total: 'total',
+  vendidoEm: 'vendidoEm',
+  criadoEm: 'criadoEm',
+  canceladoEm: 'canceladoEm',
+  administradorId: 'administradorId'
+} as const
+
+export type VendaScalarFieldEnum = (typeof VendaScalarFieldEnum)[keyof typeof VendaScalarFieldEnum]
+
+
+export const ItemVendaScalarFieldEnum = {
+  id: 'id',
+  vendaId: 'vendaId',
+  perfumeId: 'perfumeId',
+  nomePerfume: 'nomePerfume',
+  marcaPerfume: 'marcaPerfume',
+  volumeMl: 'volumeMl',
+  quantidade: 'quantidade',
+  precoUnitario: 'precoUnitario',
+  custoUnitario: 'custoUnitario',
+  subtotal: 'subtotal'
+} as const
+
+export type ItemVendaScalarFieldEnum = (typeof ItemVendaScalarFieldEnum)[keyof typeof ItemVendaScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -740,6 +1018,48 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoMovimentacaoEstoque'
+ */
+export type EnumTipoMovimentacaoEstoqueFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoMovimentacaoEstoque'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoMovimentacaoEstoque[]'
+ */
+export type ListEnumTipoMovimentacaoEstoqueFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoMovimentacaoEstoque[]'>
+    
+
+
+/**
+ * Reference to a field of type 'FormaPagamento'
+ */
+export type EnumFormaPagamentoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FormaPagamento'>
+    
+
+
+/**
+ * Reference to a field of type 'FormaPagamento[]'
+ */
+export type ListEnumFormaPagamentoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FormaPagamento[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusVenda'
+ */
+export type EnumStatusVendaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusVenda'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusVenda[]'
+ */
+export type ListEnumStatusVendaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusVenda[]'>
     
 
 
@@ -909,6 +1229,9 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   perfume?: Prisma.PerfumeOmit
   administrador?: Prisma.AdministradorOmit
+  movimentacaoEstoque?: Prisma.MovimentacaoEstoqueOmit
+  venda?: Prisma.VendaOmit
+  itemVenda?: Prisma.ItemVendaOmit
 }
 
 /* Types for Logging */

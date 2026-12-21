@@ -9,47 +9,156 @@ datasource db {
   provider = "postgresql"
 }
 
-// Categorias de perfumes
+// Categorias
 
 enum Categoria {
   masculino
   feminino
 }
 
+// Tipos de movimentação de estoque
+
+enum TipoMovimentacaoEstoque {
+  saldo_inicial
+  reposicao
+  ajuste
+  venda
+  estorno_venda
+  fracionamento_entrada
+  fracionamento_saida
+}
+
 // Cadastro de perfumes
 
 model Perfume {
-  id            String    @id @default(uuid()) @db.Uuid
-  nome          String    @db.VarChar(150)
-  marca         String    @db.VarChar(100)
-  descricao     String    @db.Text
-  categoria     Categoria
-  volumeMl      Int
-  preco         Decimal   @db.Decimal(10, 2)
-  quantidade    Int       @default(0)
-  imagemUrl     String?
-  destaque      Boolean   @default(false)
-  ordemDestaque Int?      @unique
-  criadoEm      DateTime  @default(now())
-  atualizadoEm  DateTime  @updatedAt
+  id              String      @id @default(uuid()) @db.Uuid
+  codigo          String?     @unique @db.VarChar(30)
+  nome            String      @db.VarChar(150)
+  marca           String      @db.VarChar(100)
+  descricao       String      @db.Text
+  categoria       Categoria
+  volumeMl        Int
+  custoUnitario   Decimal?    @db.Decimal(10, 2)
+  preco           Decimal     @db.Decimal(10, 2)
+  quantidade      Int         @default(0)
+  controlaEstoque Boolean     @default(true)
+  imagemUrl       String?
+  destaque        Boolean     @default(false)
+  ordemDestaque   Int?        @unique
+  criadoEm        DateTime    @default(now())
+  atualizadoEm    DateTime    @updatedAt
+  arquivadoEm     DateTime?
+  itensVenda      ItemVenda[]
+
+  movimentacoes MovimentacaoEstoque[]
 
   @@index([nome, id])
   @@index([categoria, nome, id])
   @@index([preco, id])
   @@index([destaque, nome, id])
   @@index([marca, nome, id])
+  @@index([arquivadoEm, nome, id])
   @@map("perfumes")
 }
 
-// Administradores do catálogo
+// Administradores
 
 model Administrador {
-  id           String   @id @default(uuid()) @db.Uuid
-  nome         String   @db.VarChar(100)
-  email        String   @unique @db.VarChar(254)
-  senhaHash    String
-  criadoEm     DateTime @default(now())
-  atualizadoEm DateTime @updatedAt
+  id            String                @id @default(uuid()) @db.Uuid
+  nome          String                @db.VarChar(100)
+  email         String                @unique @db.VarChar(254)
+  senhaHash     String
+  criadoEm      DateTime              @default(now())
+  atualizadoEm  DateTime              @updatedAt
+  vendas        Venda[]
+  movimentacoes MovimentacaoEstoque[]
 
   @@map("administradores")
+}
+
+// Movimentações de estoque
+
+model MovimentacaoEstoque {
+  id                  String                  @id @default(uuid()) @db.Uuid
+  tipo                TipoMovimentacaoEstoque
+  quantidadeAnterior  Int
+  quantidadePosterior Int
+  observacao          String?                 @db.VarChar(500)
+  operacaoId          String?                 @db.Uuid
+  criadoEm            DateTime                @default(now()) @db.Timestamptz(3)
+
+  perfumeId String  @db.Uuid
+  perfume   Perfume @relation(fields: [perfumeId], references: [id], onDelete: Restrict)
+
+  administradorId String        @db.Uuid
+  administrador   Administrador @relation(fields: [administradorId], references: [id], onDelete: Restrict)
+
+  @@index([perfumeId, criadoEm])
+  @@index([administradorId, criadoEm])
+  @@index([tipo, criadoEm])
+  @@index([operacaoId])
+  @@map("movimentacoes_estoque")
+}
+
+enum FormaPagamento {
+  pix
+  dinheiro
+  debito
+  credito
+  fiado
+}
+
+enum StatusVenda {
+  registrada
+  cancelada
+}
+
+model Venda {
+  id            String @id @default(uuid()) @db.Uuid
+  chaveOperacao String @unique @db.Uuid
+
+  clienteNome    String?        @db.VarChar(150)
+  formaPagamento FormaPagamento
+  status         StatusVenda    @default(registrada)
+
+  totalBruto Decimal @db.Decimal(18, 2)
+  desconto   Decimal @default(0) @db.Decimal(18, 2)
+  total      Decimal @db.Decimal(18, 2)
+
+  vendidoEm   DateTime  @default(now()) @db.Timestamptz(3)
+  criadoEm    DateTime  @default(now()) @db.Timestamptz(3)
+  canceladoEm DateTime? @db.Timestamptz(3)
+
+  administradorId String        @db.Uuid
+  administrador   Administrador @relation(fields: [administradorId], references: [id], onDelete: Restrict)
+
+  itens ItemVenda[]
+
+  @@index([vendidoEm])
+  @@index([status, vendidoEm])
+  @@index([administradorId, vendidoEm])
+  @@map("vendas")
+}
+
+model ItemVenda {
+  id String @id @default(uuid()) @db.Uuid
+
+  vendaId String @db.Uuid
+  venda   Venda  @relation(fields: [vendaId], references: [id], onDelete: Restrict)
+
+  perfumeId String  @db.Uuid
+  perfume   Perfume @relation(fields: [perfumeId], references: [id], onDelete: Restrict)
+
+  nomePerfume  String @db.VarChar(150)
+  marcaPerfume String @db.VarChar(100)
+  volumeMl     Int
+
+  quantidade    Int
+  precoUnitario Decimal  @db.Decimal(10, 2)
+  custoUnitario Decimal? @db.Decimal(10, 2)
+  subtotal      Decimal  @db.Decimal(18, 2)
+
+  @@index([vendaId])
+  @@index([perfumeId])
+  @@map("itens_venda")
 }
