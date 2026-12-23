@@ -8,7 +8,12 @@ export type FormaPagamentoVenda =
   | 'pix'
   | 'dinheiro'
   | 'debito'
-  | 'credito';
+  | 'credito'
+  | 'fiado';
+  export type FormaPagamentoEntrada = Exclude<
+  FormaPagamentoVenda,
+  'fiado'
+>;
 
 export interface ProdutoVenda {
   id: string;
@@ -23,7 +28,15 @@ export interface ProdutoVenda {
 export interface RegistrarVendaInput {
   chaveOperacao: string;
   clienteNome: string | null;
+  vencimentosParcelas?: string[];
+
   formaPagamento: FormaPagamentoVenda;
+
+  vencimento?: string;
+  valorEntrada?: number;
+  formaPagamentoEntrada?: FormaPagamentoEntrada;
+  quantidadeParcelas?: number;
+
   desconto: number;
 
   itens: {
@@ -48,17 +61,15 @@ interface RespostaProdutos {
   dados: ProdutoVenda[];
   temMais: boolean;
 }
-
 export class VendaApiError extends Error {
+  readonly status: number;
 
-  constructor(
-    message: string,
-    public readonly status: number,
-  ) {
+  constructor(message: string, status: number) {
     super(message);
-    this.name = 'VendaApiError';
-  }
 
+    this.name = 'VendaApiError';
+    this.status = status;
+  }
 }
 
 /* Buscar produtos */

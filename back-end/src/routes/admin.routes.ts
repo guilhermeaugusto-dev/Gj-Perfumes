@@ -11,6 +11,7 @@ import estoqueRoutes from '../modules/estoque/estoque.routes.js';
 import imagensRoutes from '../modules/imagens/imagens.routes.js';
 import vendasRoutes from '../modules/vendas/vendas.routes.js';
 import caixaRoutes from '../modules/caixa/caixa.routes.js';
+import recebimentosRoutes from '../modules/recebimentos/recebimentos.routes.js';
 const router = Router();
 
 
@@ -23,7 +24,7 @@ router.use('/perfumes', destaquesRoutes);
 router.use('/perfumes', estoqueRoutes);
 
 router.use('/perfumes', imagensRoutes);
-
+router.use('/recebimentos', recebimentosRoutes);
 router.use('/perfumes', adminPerfumesRoutes);
 router.use('/vendas', vendasRoutes);
 router.use('/caixa', caixaRoutes);

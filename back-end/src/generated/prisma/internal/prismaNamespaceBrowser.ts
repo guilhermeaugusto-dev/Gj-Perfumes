@@ -56,7 +56,10 @@ export const ModelName = {
   MovimentacaoEstoque: 'MovimentacaoEstoque',
   Venda: 'Venda',
   ItemVenda: 'ItemVenda',
-  MovimentacaoCaixa: 'MovimentacaoCaixa'
+  MovimentacaoCaixa: 'MovimentacaoCaixa',
+  ContaReceber: 'ContaReceber',
+  ParcelaContaReceber: 'ParcelaContaReceber',
+  RecebimentoConta: 'RecebimentoConta'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -168,10 +171,57 @@ export const MovimentacaoCaixaScalarFieldEnum = {
   formaPagamento: 'formaPagamento',
   criadoEm: 'criadoEm',
   vendaId: 'vendaId',
+  recebimentoId: 'recebimentoId',
   administradorId: 'administradorId'
 } as const
 
 export type MovimentacaoCaixaScalarFieldEnum = (typeof MovimentacaoCaixaScalarFieldEnum)[keyof typeof MovimentacaoCaixaScalarFieldEnum]
+
+
+export const ContaReceberScalarFieldEnum = {
+  id: 'id',
+  valorOriginal: 'valorOriginal',
+  valorEntrada: 'valorEntrada',
+  valorRecebido: 'valorRecebido',
+  vencimento: 'vencimento',
+  proximoVencimento: 'proximoVencimento',
+  status: 'status',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm',
+  vendaId: 'vendaId'
+} as const
+
+export type ContaReceberScalarFieldEnum = (typeof ContaReceberScalarFieldEnum)[keyof typeof ContaReceberScalarFieldEnum]
+
+
+export const ParcelaContaReceberScalarFieldEnum = {
+  id: 'id',
+  numero: 'numero',
+  valorOriginal: 'valorOriginal',
+  valorRecebido: 'valorRecebido',
+  vencimento: 'vencimento',
+  status: 'status',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm',
+  vencimentoOriginal: 'vencimentoOriginal',
+  contaId: 'contaId'
+} as const
+
+export type ParcelaContaReceberScalarFieldEnum = (typeof ParcelaContaReceberScalarFieldEnum)[keyof typeof ParcelaContaReceberScalarFieldEnum]
+
+
+export const RecebimentoContaScalarFieldEnum = {
+  id: 'id',
+  chaveOperacao: 'chaveOperacao',
+  valor: 'valor',
+  formaPagamento: 'formaPagamento',
+  criadoEm: 'criadoEm',
+  contaId: 'contaId',
+  parcelaId: 'parcelaId',
+  administradorId: 'administradorId'
+} as const
+
+export type RecebimentoContaScalarFieldEnum = (typeof RecebimentoContaScalarFieldEnum)[keyof typeof RecebimentoContaScalarFieldEnum]
 
 
 export const SortOrder = {

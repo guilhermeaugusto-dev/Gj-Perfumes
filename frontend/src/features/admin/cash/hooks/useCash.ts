@@ -120,6 +120,12 @@ export function useCash() {
       pagina,
     }));
   }
+  function recarregar() {
+  setFiltros((anterior) => ({
+    ...anterior,
+    pagina: 1,
+  }));
+}
 
   return {
     filtros,
@@ -128,5 +134,6 @@ export function useCash() {
     erro,
     atualizarFiltro,
     mudarPagina,
+    recarregar
   };
 }

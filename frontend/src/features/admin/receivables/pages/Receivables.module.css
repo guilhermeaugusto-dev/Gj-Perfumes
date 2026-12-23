@@ -1,0 +1,223 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #492819;
+}
+
+.heading,
+.cardHeader,
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.heading h2 {
+  font-size: 30px;
+}
+
+.heading p {
+  color: #85786c;
+}
+
+.indicators {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card,
+.panel,
+.filters {
+  background: #fff;
+  border: 1px solid #e4ddd3;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.card strong {
+  display: block;
+  margin-top: 20px;
+  font-size: 26px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d9d0c3;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+  color: #492819;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.tableWrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.tableWrapper th,
+.tableWrapper td {
+  padding: 16px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee7de;
+}
+
+.tableWrapper th {
+  background: #f8f6f2;
+}
+
+.green {
+  color: #56752e;
+}
+
+.gold {
+  color: #98713c;
+}
+
+.red {
+  color: #943b2a;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: #f1ebe3;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status[data-status="vencida"],
+.status[data-status="cancelada"] {
+  background: #fbe9e6;
+  color: #943b2a;
+}
+
+.status[data-status="quitada"] {
+  background: #edf3e4;
+  color: #56752e;
+}
+
+.status[data-status="parcial"] {
+  background: #fff1d9;
+  color: #98713c;
+}
+
+.link {
+  color: #98713c;
+  font-weight: 600;
+}
+
+.button,
+.pagination button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #492819;
+  border: 1px solid #d9d0c3;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pagination {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.button:disabled,
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .indicators,
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
+.paymentForm {
+  margin: 20px 0;
+  padding: 20px;
+  background: #fcfaf7;
+  border: 1px solid #e4ddd3;
+  border-radius: 8px;
+  display: grid;
+  gap: 16px;
+}
+
+.paymentForm .filters {
+  padding: 0;
+  border: none;
+  background: transparent;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.paymentActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.primaryButton {
+  border: 1px solid #d99d49;
+  border-radius: 6px;
+  padding: 12px 18px;
+  background: linear-gradient(#ffe2b7, #edbd7b, #d99d49);
+  color: #492819;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+  .paymentForm .filters {
+    grid-template-columns: 1fr;
+  }
+}
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dateInput {
+  padding: 8px;
+  border: 1px solid #d9d0c3;
+  background: #fff;
+  border-radius: 5px;
+  color: #492819;
+  font: inherit;
+}

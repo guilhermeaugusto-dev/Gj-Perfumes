@@ -9,14 +9,12 @@ datasource db {
   provider = "postgresql"
 }
 
-// Categorias
+// ENUMS
 
 enum Categoria {
   masculino
   feminino
 }
-
-// Tipos de movimentação de estoque
 
 enum TipoMovimentacaoEstoque {
   saldo_inicial
@@ -28,28 +26,57 @@ enum TipoMovimentacaoEstoque {
   fracionamento_saida
 }
 
-// Cadastro de perfumes
+enum FormaPagamento {
+  pix
+  dinheiro
+  debito
+  credito
+  fiado
+}
+
+enum StatusVenda {
+  registrada
+  cancelada
+}
+
+enum TipoMovimentacaoCaixa {
+  entrada_venda
+  entrada_manual
+  saida_manual
+  estorno_venda
+  recebimento_fiado
+  estorno_recebimento
+}
+
+enum StatusContaReceber {
+  pendente
+  parcial
+  quitada
+  cancelada
+}
+
+// PERFUMES
 
 model Perfume {
-  id              String      @id @default(uuid()) @db.Uuid
-  codigo          String?     @unique @db.VarChar(30)
-  nome            String      @db.VarChar(150)
-  marca           String      @db.VarChar(100)
-  descricao       String      @db.Text
+  id              String    @id @default(uuid()) @db.Uuid
+  codigo          String?   @unique @db.VarChar(30)
+  nome            String    @db.VarChar(150)
+  marca           String    @db.VarChar(100)
+  descricao       String    @db.Text
   categoria       Categoria
   volumeMl        Int
-  custoUnitario   Decimal?    @db.Decimal(10, 2)
-  preco           Decimal     @db.Decimal(10, 2)
-  quantidade      Int         @default(0)
-  controlaEstoque Boolean     @default(true)
+  custoUnitario   Decimal?  @db.Decimal(10, 2)
+  preco           Decimal   @db.Decimal(10, 2)
+  quantidade      Int       @default(0)
+  controlaEstoque Boolean   @default(true)
   imagemUrl       String?
-  destaque        Boolean     @default(false)
-  ordemDestaque   Int?        @unique
-  criadoEm        DateTime    @default(now())
-  atualizadoEm    DateTime    @updatedAt
+  destaque        Boolean   @default(false)
+  ordemDestaque   Int?      @unique
+  criadoEm        DateTime  @default(now())
+  atualizadoEm    DateTime  @updatedAt
   arquivadoEm     DateTime?
-  itensVenda      ItemVenda[]
 
+  itensVenda    ItemVenda[]
   movimentacoes MovimentacaoEstoque[]
 
   @@index([nome, id])
@@ -61,23 +88,25 @@ model Perfume {
   @@map("perfumes")
 }
 
-// Administradores
+// ADMINISTRADORES
 
 model Administrador {
-  id                 String                @id @default(uuid()) @db.Uuid
-  nome               String                @db.VarChar(100)
-  email              String                @unique @db.VarChar(254)
-  movimentacoesCaixa MovimentacaoCaixa[]
-  senhaHash          String
-  criadoEm           DateTime              @default(now())
-  atualizadoEm       DateTime              @updatedAt
+  id           String   @id @default(uuid()) @db.Uuid
+  nome         String   @db.VarChar(100)
+  email        String   @unique @db.VarChar(254)
+  senhaHash    String
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
   vendas             Venda[]
   movimentacoes      MovimentacaoEstoque[]
+  movimentacoesCaixa MovimentacaoCaixa[]
+  recebimentos       RecebimentoConta[]
 
   @@map("administradores")
 }
 
-// Movimentações de estoque
+// MOVIMENTAÇÕES DE ESTOQUE
 
 model MovimentacaoEstoque {
   id                  String                  @id @default(uuid()) @db.Uuid
@@ -101,45 +130,35 @@ model MovimentacaoEstoque {
   @@map("movimentacoes_estoque")
 }
 
-enum FormaPagamento {
-  pix
-  dinheiro
-  debito
-  credito
-  fiado
-}
-
-enum StatusVenda {
-  registrada
-  cancelada
-}
+// VENDAS
 
 model Venda {
-  id            String @id @default(uuid()) @db.Uuid
-  chaveOperacao String @unique @db.Uuid
-
+  id             String         @id @default(uuid()) @db.Uuid
+  chaveOperacao  String         @unique @db.Uuid
   clienteNome    String?        @db.VarChar(150)
   formaPagamento FormaPagamento
   status         StatusVenda    @default(registrada)
-
-  totalBruto         Decimal             @db.Decimal(18, 2)
-  desconto           Decimal             @default(0) @db.Decimal(18, 2)
-  total              Decimal             @db.Decimal(18, 2)
-  movimentacoesCaixa MovimentacaoCaixa[]
-  vendidoEm          DateTime            @default(now()) @db.Timestamptz(3)
-  criadoEm           DateTime            @default(now()) @db.Timestamptz(3)
-  canceladoEm        DateTime?           @db.Timestamptz(3)
+  totalBruto     Decimal        @db.Decimal(18, 2)
+  desconto       Decimal        @default(0) @db.Decimal(18, 2)
+  total          Decimal        @db.Decimal(18, 2)
+  vendidoEm      DateTime       @default(now()) @db.Timestamptz(3)
+  criadoEm       DateTime       @default(now()) @db.Timestamptz(3)
+  canceladoEm    DateTime?      @db.Timestamptz(3)
 
   administradorId String        @db.Uuid
   administrador   Administrador @relation(fields: [administradorId], references: [id], onDelete: Restrict)
 
-  itens ItemVenda[]
+  itens              ItemVenda[]
+  movimentacoesCaixa MovimentacaoCaixa[]
+  contaReceber       ContaReceber?
 
   @@index([vendidoEm])
   @@index([status, vendidoEm])
   @@index([administradorId, vendidoEm])
   @@map("vendas")
 }
+
+// ITENS DA VENDA
 
 model ItemVenda {
   id String @id @default(uuid()) @db.Uuid
@@ -164,12 +183,7 @@ model ItemVenda {
   @@map("itens_venda")
 }
 
-enum TipoMovimentacaoCaixa {
-  entrada_venda
-  entrada_manual
-  saida_manual
-  estorno_venda
-}
+// CONTROLE DE CAIXA
 
 model MovimentacaoCaixa {
   id             String                @id @default(uuid()) @db.Uuid
@@ -183,12 +197,89 @@ model MovimentacaoCaixa {
   vendaId String? @db.Uuid
   venda   Venda?  @relation(fields: [vendaId], references: [id], onDelete: Restrict)
 
+  recebimentoId String?           @db.Uuid
+  recebimento   RecebimentoConta? @relation(fields: [recebimentoId], references: [id], onDelete: Restrict)
+
   administradorId String        @db.Uuid
   administrador   Administrador @relation(fields: [administradorId], references: [id], onDelete: Restrict)
 
   @@unique([vendaId, tipo])
+  @@unique([recebimentoId, tipo])
   @@index([criadoEm, id])
   @@index([tipo, criadoEm])
   @@index([administradorId, criadoEm])
   @@map("movimentacoes_caixa")
+}
+
+// CONTAS A RECEBER
+
+model ContaReceber {
+  id                String             @id @default(uuid()) @db.Uuid
+  valorOriginal     Decimal            @db.Decimal(18, 2)
+  valorEntrada      Decimal            @default(0) @db.Decimal(18, 2)
+  valorRecebido     Decimal            @default(0) @db.Decimal(18, 2)
+  vencimento        DateTime           @db.Date
+  proximoVencimento DateTime?          @db.Date
+  status            StatusContaReceber @default(pendente)
+  criadoEm          DateTime           @default(now())
+  atualizadoEm      DateTime           @updatedAt
+
+  vendaId String @unique @db.Uuid
+  venda   Venda  @relation(fields: [vendaId], references: [id], onDelete: Restrict)
+
+  parcelas     ParcelaContaReceber[]
+  recebimentos RecebimentoConta[]
+
+  @@index([status, vencimento])
+  @@index([status, proximoVencimento])
+  @@map("contas_receber")
+}
+
+// PARCELAS
+
+model ParcelaContaReceber {
+  id                 String             @id @default(uuid()) @db.Uuid
+  numero             Int
+  valorOriginal      Decimal            @db.Decimal(18, 2)
+  valorRecebido      Decimal            @default(0) @db.Decimal(18, 2)
+  vencimento         DateTime           @db.Date
+  status             StatusContaReceber @default(pendente)
+  criadoEm           DateTime           @default(now())
+  atualizadoEm       DateTime           @updatedAt
+  vencimentoOriginal DateTime?          @db.Date
+
+  contaId String       @db.Uuid
+  conta   ContaReceber @relation(fields: [contaId], references: [id], onDelete: Restrict)
+
+  recebimentos RecebimentoConta[]
+
+  @@unique([contaId, numero])
+  @@index([status, vencimento])
+  @@index([contaId, status, vencimento])
+  @@map("parcelas_contas_receber")
+}
+
+// RECEBIMENTOS
+
+model RecebimentoConta {
+  id             String         @id @default(uuid()) @db.Uuid
+  chaveOperacao  String         @unique @db.Uuid
+  valor          Decimal        @db.Decimal(18, 2)
+  formaPagamento FormaPagamento
+  criadoEm       DateTime       @default(now()) @db.Timestamptz(3)
+
+  contaId String       @db.Uuid
+  conta   ContaReceber @relation(fields: [contaId], references: [id], onDelete: Restrict)
+
+  parcelaId String?              @db.Uuid
+  parcela   ParcelaContaReceber? @relation(fields: [parcelaId], references: [id], onDelete: Restrict)
+
+  administradorId String        @db.Uuid
+  administrador   Administrador @relation(fields: [administradorId], references: [id], onDelete: Restrict)
+
+  movimentacoesCaixa MovimentacaoCaixa[]
+
+  @@index([contaId, criadoEm])
+  @@index([parcelaId, criadoEm])
+  @@map("recebimentos_contas")
 }

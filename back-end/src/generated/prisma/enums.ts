@@ -53,7 +53,19 @@ export const TipoMovimentacaoCaixa = {
   entrada_venda: 'entrada_venda',
   entrada_manual: 'entrada_manual',
   saida_manual: 'saida_manual',
-  estorno_venda: 'estorno_venda'
+  estorno_venda: 'estorno_venda',
+  recebimento_fiado: 'recebimento_fiado',
+  estorno_recebimento: 'estorno_recebimento'
 } as const
 
 export type TipoMovimentacaoCaixa = (typeof TipoMovimentacaoCaixa)[keyof typeof TipoMovimentacaoCaixa]
+
+
+export const StatusContaReceber = {
+  pendente: 'pendente',
+  parcial: 'parcial',
+  quitada: 'quitada',
+  cancelada: 'cancelada'
+} as const
+
+export type StatusContaReceber = (typeof StatusContaReceber)[keyof typeof StatusContaReceber]

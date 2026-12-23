@@ -1,6 +1,16 @@
-/* Estrutura principal */
+/* Estrutura e variáveis */
 
 .dashboard {
+  --brown: #492819;
+  --text: #51443a;
+  --muted: #756458;
+  --gold: #9c7138;
+  --green: #56752e;
+  --red: #943b2a;
+  --border: #e5ded5;
+  --divider: #eee7de;
+  --shadow: 0 2px 6px rgba(73, 40, 25, 0.03);
+
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -10,9 +20,12 @@
   font-size: 0.9375rem;
 }
 
-/* Cabeçalho */
+/* Cabeçalhos */
 
-.heading {
+.heading,
+.stockHeader,
+.financialHeader,
+.stockFooter {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -22,101 +35,130 @@
 
 .title {
   font-size: 1.8rem;
-  font-weight: 600;
   line-height: 1.2;
-  color: #492819;
 }
 
-.description {
+.title,
+.panelTitle,
+.financialHeader h3 {
+  font-weight: 600;
+  color: var(--brown);
+}
+
+.description,
+.panelDescription,
+.financialHeader p {
   margin-top: 5px;
-  font-size: 0.9375rem;
   line-height: 1.5;
-  color: #756458;
+  color: var(--muted);
+}
+
+.panelDescription,
+.financialHeader p {
+  font-size: 0.875rem;
 }
 
 /* Indicadores */
 
-.indicators {
+.indicators,
+.financialGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
-.indicatorCard {
-  display: flex;
-  flex-direction: column;
+.indicatorCard,
+.financialCard,
+.panel {
   min-width: 0;
-  padding: 12px 14px;
-
-  background: #ffffff;
-  border: 1px solid #e5ded5;
+  background: #fff;
+  border: 1px solid var(--border);
   border-radius: 8px;
-
-  box-shadow: 0 2px 6px rgba(73, 40, 25, 0.03);
+  box-shadow: var(--shadow);
 }
 
-.indicatorHeader {
+.indicatorCard,
+.financialCard {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+}
+
+.indicatorHeader,
+.financialCardHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.indicatorTitle {
+.indicatorTitle,
+.financialCardHeader span {
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.4;
-  color: #51443a;
+  color: var(--text);
 }
 
-.iconContainer {
+.indicatorValue,
+.financialCard strong {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.indicatorValue {
+  margin-top: 6px;
+  color: var(--brown);
+}
+
+.indicatorDescription {
+  display: none;
+}
+
+/* Ícones e cores */
+
+.iconContainer,
+.actionIcon,
+.stockIcon {
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 34px;
   height: 34px;
   flex-shrink: 0;
-
   border-radius: 6px;
 }
 
-.iconContainer svg {
-  width: 19px;
-  height: 19px;
+.iconContainer svg,
+.actionIcon svg,
+.stockIcon svg,
+.panelTitle svg,
+.financialCardHeader svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 
-.gold {
+.gold,
+.actionIcon,
+.stockIcon {
   background: #f4ebe1;
-  color: #9c7138;
+  color: var(--gold);
 }
 
 .green {
   background: #edf3e6;
-  color: #56752e;
+  color: var(--green);
 }
 
-.red {
+.red,
+.soldOut {
   background: #faeae6;
-  color: #943b2a;
-}
-
-.indicatorValue {
-  display: block;
-  margin-top: 6px;
-
-  font-size: 1.85rem;
-  font-weight: 600;
-  line-height: 1.2;
-
-  font-variant-numeric: tabular-nums;
-  color: #492819;
-}
-
-/* As descrições repetem os títulos dos indicadores */
-
-.indicatorDescription {
-  display: none;
+  color: var(--red);
 }
 
 /* Painéis */
@@ -131,101 +173,88 @@
 }
 
 .panel {
-  min-width: 0;
   padding: 16px;
-
-  background: #ffffff;
-  border: 1px solid #e5ded5;
-  border-radius: 8px;
-
-  box-shadow: 0 2px 6px rgba(73, 40, 25, 0.03);
 }
 
 .panelHeader {
   padding-bottom: 10px;
-  border-bottom: 1px solid #eee7de;
+  border-bottom: 1px solid var(--divider);
 }
 
 .panelTitle {
   display: flex;
   align-items: center;
   gap: 7px;
-
   font-size: 1.125rem;
-  font-weight: 600;
-  color: #492819;
 }
 
-.panelTitle svg {
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  color: #9c7138;
-}
-
-.panelDescription {
-  margin-top: 4px;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: #756458;
+.panelTitle svg,
+.actionArrow {
+  color: var(--gold);
 }
 
 /* Gráfico */
 
-.chartContent {
+.chartContent,
+.chart,
+.chartCenter,
+.empty {
   display: flex;
   align-items: center;
   justify-content: center;
+}
 
+.chartContent {
   gap: 18px;
   padding-block: 14px;
 }
 
-.chart {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 120px;
-  height: 120px;
-  flex-shrink: 0;
+.chart,
+.chartCenter {
   border-radius: 50%;
 }
 
-.chartCenter {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+.chart {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+}
 
+.chartCenter {
+  flex-direction: column;
   width: 92px;
   height: 92px;
-
-  background: #ffffff;
-  border-radius: 50%;
+  background: #fff;
 }
 
 .chartCenter strong {
   font-size: 1.65rem;
   font-weight: 600;
-  line-height: 1.2;
-
-  font-variant-numeric: tabular-nums;
-  color: #492819;
+  color: var(--brown);
 }
 
-.chartCenter span {
+.chartCenter span,
+.stockInfo span,
+.actionInfo span,
+.empty span,
+.financialInfo,
+.stockFooter {
   font-size: 0.8125rem;
-  color: #756458;
+  color: var(--muted);
 }
 
 /* Legenda */
 
-.legend {
+.legend,
+.quickActions,
+.stockList,
+.financialSection {
   display: flex;
   flex-direction: column;
-  flex: 1;
+}
 
+.legend {
+  flex: 1;
   gap: 10px;
   max-width: 200px;
 }
@@ -234,18 +263,15 @@
   display: flex;
   align-items: center;
   gap: 7px;
-
   font-size: 0.875rem;
-  color: #51443a;
+  color: var(--text);
 }
 
 .legendItem strong {
   margin-left: auto;
   font-size: 1rem;
   font-weight: 600;
-
-  font-variant-numeric: tabular-nums;
-  color: #492819;
+  color: var(--brown);
 }
 
 .dot {
@@ -256,39 +282,34 @@
 }
 
 .availableDot {
-  background: #56752e;
+  background: var(--green);
 }
 
 .soldOutDot {
-  background: #943b2a;
+  background: var(--red);
 }
 
 /* Ações rápidas */
 
 .quickActions {
-  display: flex;
-  flex-direction: column;
-
   gap: 7px;
   padding-top: 10px;
 }
 
-.actionLink {
+.actionLink,
+.stockItem {
   display: flex;
   align-items: center;
   gap: 10px;
+}
 
+.actionLink {
   padding: 8px 10px;
-
   background: #fefcf9;
-  border: 1px solid #e5ded5;
+  border: 1px solid var(--border);
   border-radius: 6px;
-
   text-decoration: none;
-
-  transition:
-    background-color 0.2s,
-    border-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
 .actionLink:hover {
@@ -296,119 +317,7 @@
   border-color: #c6a16b;
 }
 
-.actionIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-
-  background: #f4ebe1;
-  border-radius: 6px;
-  color: #9c7138;
-}
-
-.actionIcon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.actionInfo {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  gap: 3px;
-}
-
-.actionInfo strong {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: #492819;
-}
-
-.actionInfo span {
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: #756458;
-}
-
-.actionArrow {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  color: #9c7138;
-}
-
-/* Cabeçalho do estoque */
-
-.stockHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.viewStock {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #79552c;
-
-  text-decoration: none;
-}
-
-.viewStock:hover {
-  color: #492819;
-}
-
-/* Alertas de estoque */
-
-.stockList {
-  display: flex;
-  flex-direction: column;
-
-  max-height: 260px;
-  overflow-y: auto;
-}
-
-.stockItem {
-  display: flex;
-  align-items: center;
-
-  gap: 10px;
-  padding-block: 9px;
-}
-
-.stockItem:not(:last-child) {
-  border-bottom: 1px solid #eee7de;
-}
-
-.stockIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-
-  background: #f4ebe1;
-  border-radius: 6px;
-  color: #9c7138;
-}
-
-.stockIcon svg {
-  width: 18px;
-  height: 18px;
-}
-
+.actionInfo,
 .stockInfo {
   display: flex;
   flex-direction: column;
@@ -417,106 +326,99 @@
   gap: 3px;
 }
 
+.actionInfo strong,
 .stockInfo strong {
   font-size: 0.9375rem;
   font-weight: 600;
+  color: var(--brown);
   overflow-wrap: anywhere;
-  color: #492819;
 }
 
-.stockInfo span {
-  font-size: 0.8125rem;
-  color: #756458;
+.actionArrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
-/* Status */
+/* Estoque */
+
+.viewStock,
+.refreshButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #79552c;
+}
+
+.viewStock {
+  text-decoration: none;
+}
+
+.viewStock:hover {
+  color: var(--brown);
+}
+
+.stockList {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.stockItem {
+  padding-block: 9px;
+}
+
+.stockItem:not(:last-child) {
+  border-bottom: 1px solid var(--divider);
+}
+
+.stockFooter {
+  padding-top: 10px;
+  border-top: 1px solid var(--divider);
+}
 
 .status {
   flex-shrink: 0;
   padding: 5px 9px;
   border-radius: 5px;
-
   font-size: 0.8125rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.lowStock {
+.lowStock,
+.financialWarning {
   background: #fff3df;
   color: #805b20;
-}
-
-.soldOut {
-  background: #faeae6;
-  color: #943b2a;
-}
-
-/* Rodapé do estoque */
-
-.stockFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-
-  gap: 8px;
-  padding-top: 10px;
-
-  border-top: 1px solid #eee7de;
-
-  font-size: 0.8125rem;
-  color: #51443a;
 }
 
 /* Estado vazio */
 
 .empty {
-  display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
   gap: 8px;
   min-height: 100px;
   padding: 14px;
-
   text-align: center;
-  color: #56752e;
+  color: var(--green);
 }
 
 .empty p {
-  font-size: 0.9375rem;
   font-weight: 500;
-  color: #492819;
+  color: var(--brown);
 }
 
-.empty span {
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: #756458;
-}
-
-/* Atualizar dashboard */
+/* Atualização e erros */
 
 .refreshButton {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  gap: 7px;
-
   min-height: 36px;
   padding: 7px 12px;
-
   border: 1px solid #d8c7af;
   border-radius: 6px;
-
-  background: #ffffff;
-  color: #79552c;
-
+  background: #fff;
   font-family: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-
   cursor: pointer;
 }
 
@@ -524,28 +426,27 @@
   background: #f4ebe1;
 }
 
-.refreshButton:disabled {
+.refreshButton:disabled,
+.errorMessage button:disabled {
   opacity: 0.5;
   cursor: wait;
 }
 
-/* Mensagem de erro */
+.errorMessage,
+.financialWarning {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
 
 .errorMessage {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-
-  padding: 10px 12px;
-
   border: 1px solid #edc7bf;
-  border-radius: 6px;
-
   background: #faeae6;
-  color: #943b2a;
-
-  font-size: 0.875rem;
+  color: var(--red);
 }
 
 .errorMessage span {
@@ -556,18 +457,87 @@
 .errorMessage button {
   border: none;
   background: transparent;
-  font-family: inherit;
+  font: inherit;
   font-weight: 600;
-  color: #943b2a;
+  color: var(--red);
   cursor: pointer;
 }
 
-.errorMessage button:disabled {
-  opacity: 0.5;
-  cursor: wait;
+/* Financeiro */
+
+.financialSection {
+  min-width: 0;
+  gap: 12px;
 }
 
-/* Carregamento */
+.financialHeader h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.financialFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.financialFilters label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+
+.financialFilters input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid #d8c7af;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  color: var(--brown);
+  box-sizing: border-box;
+}
+
+.financialCard strong {
+  margin-top: 12px;
+}
+
+.financialGold {
+  color: var(--gold);
+}
+
+.financialGreen {
+  color: var(--green);
+}
+
+.financialRed {
+  color: var(--red);
+}
+
+.financialInfo {
+  margin: 0;
+}
+
+.financialWarning {
+  border: 1px solid #e5c995;
+  line-height: 1.5;
+}
+
+/* Acessibilidade e carregamento */
+
+.actionLink:focus-visible,
+.viewStock:focus-visible,
+.refreshButton:focus-visible,
+.errorMessage button:focus-visible,
+.financialFilters input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
 
 .spinner {
   animation: spin 0.8s linear infinite;
@@ -579,28 +549,16 @@
   }
 }
 
-/* Acessibilidade */
-
-.actionLink:focus-visible,
-.viewStock:focus-visible,
-.refreshButton:focus-visible,
-.errorMessage button:focus-visible {
-  outline: 2px solid #9c7138;
-  outline-offset: 3px;
-}
-
 /* Responsividade */
 
 @media (max-width: 1050px) {
-
-  .indicators {
+  .indicators,
+  .financialGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 }
 
 @media (max-width: 768px) {
-
   .dashboard {
     gap: 12px;
   }
@@ -609,16 +567,19 @@
     font-size: 1.65rem;
   }
 
-  .indicators {
+  .indicators,
+  .financialGrid {
     gap: 8px;
   }
 
-  .indicatorCard {
+  .indicatorCard,
+  .financialCard {
     padding: 11px;
   }
 
-  .indicatorValue {
-    font-size: 1.65rem;
+  .indicatorValue,
+  .financialCard strong {
+    font-size: 1.5rem;
   }
 
   .panel {
@@ -627,33 +588,24 @@
 
   .panels {
     grid-template-columns: 1fr;
-    gap: 12px;
   }
 
-  .refreshButton {
+  .refreshButton,
+  .financialFilters input {
     min-height: 44px;
   }
-
 }
 
 @media (max-width: 480px) {
-
-  .indicatorHeader {
-    align-items: flex-start;
-  }
-
-  .indicatorTitle {
+  .indicatorTitle,
+  .financialCardHeader span {
     font-size: 0.8125rem;
   }
 
-  .iconContainer {
+  .iconContainer,
+  .stockIcon {
     width: 28px;
     height: 28px;
-  }
-
-  .iconContainer svg {
-    width: 16px;
-    height: 16px;
   }
 
   .chartContent {
@@ -665,28 +617,25 @@
     flex: 1 1 130px;
   }
 
-  .stockItem {
-    gap: 7px;
+  .financialGrid {
+    grid-template-columns: 1fr;
   }
 
-  .stockIcon {
-    width: 30px;
-    height: 30px;
+  .financialFilters {
+    width: 100%;
   }
 
-  .stockInfo strong {
-    font-size: 0.875rem;
+  .financialFilters label {
+    flex: 1 1 130px;
   }
 
   .status {
     padding: 5px 7px;
     font-size: 0.75rem;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .actionLink {
     transition: none;
   }
@@ -694,5 +643,4 @@
   .spinner {
     animation: none;
   }
-
 }

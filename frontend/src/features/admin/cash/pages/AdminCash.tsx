@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 
 import { useCash } from '../hooks/useCash';
+import CashEntryForm from '../components/CashEntryForm';
 
 import {
   tipoLabels,
@@ -26,6 +27,7 @@ export default function AdminCash() {
     erro,
     atualizarFiltro,
     mudarPagina,
+    recarregar,
   } = useCash();
 
   const resumo = resultado?.resumo;
@@ -59,6 +61,9 @@ export default function AdminCash() {
 
   return (
     <section className={styles.page}>
+
+      {/* Cabeçalho */}
+
       <header>
         <h2>Controle de caixa</h2>
         <p>Acompanhe as movimentações financeiras.</p>
@@ -82,6 +87,10 @@ export default function AdminCash() {
           </article>
         ))}
       </div>
+
+      {/* Nova movimentação */}
+
+      <CashEntryForm onSuccess={recarregar} />
 
       {/* Filtros */}
 
@@ -143,13 +152,15 @@ export default function AdminCash() {
         </label>
       </div>
 
-      {/* Movimentações */}
+      {/* Movimentações financeiras */}
 
       <article className={styles.panel}>
         <h3>Movimentações financeiras</h3>
 
         {carregando ? (
-          <p role="status">Carregando movimentações...</p>
+          <p role="status">
+            Carregando movimentações...
+          </p>
         ) : erro ? (
           <p role="alert" className={styles.red}>
             {erro}
@@ -160,6 +171,7 @@ export default function AdminCash() {
           </p>
         ) : (
           <>
+
             <div className={styles.tableWrapper}>
               <table>
                 <thead>
@@ -175,10 +187,10 @@ export default function AdminCash() {
 
                 <tbody>
                   {resultado.dados.map((item) => {
-                    const entrada =
-                      item.tipo === 'entrada_venda' ||
-                      item.tipo === 'entrada_manual';
-
+                   const entrada =
+  item.tipo === 'entrada_venda' ||
+  item.tipo === 'entrada_manual' ||
+  item.tipo === 'recebimento_fiado';
                     return (
                       <tr key={item.id}>
                         <td>
@@ -205,7 +217,11 @@ export default function AdminCash() {
 
                         <td>{item.administrador.nome}</td>
 
-                        <td className={entrada ? styles.green : styles.red}>
+                        <td
+                          className={
+                            entrada ? styles.green : styles.red
+                          }
+                        >
                           {entrada ? '+ ' : '- '}
                           {formatCurrency(Number(item.valor))}
                         </td>
@@ -220,6 +236,7 @@ export default function AdminCash() {
 
             <div className={styles.pagination}>
               <button
+                type="button"
                 disabled={filtros.pagina === 1}
                 onClick={() => mudarPagina(filtros.pagina - 1)}
               >
@@ -232,6 +249,7 @@ export default function AdminCash() {
               </span>
 
               <button
+                type="button"
                 disabled={
                   filtros.pagina >= resultado.paginacao.totalPaginas
                 }
@@ -240,9 +258,11 @@ export default function AdminCash() {
                 Próxima
               </button>
             </div>
+
           </>
         )}
       </article>
+
     </section>
   );
 }

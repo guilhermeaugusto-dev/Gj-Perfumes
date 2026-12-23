@@ -3,9 +3,7 @@ import { Prisma } from '../../generated/prisma/client.js';
 
 import type { ListarCaixaInput } from './caixa.schema.js';
 
-export async function listarCaixa(
-  filtros: ListarCaixaInput,
-) {
+export async function listarCaixa(filtros: ListarCaixaInput) {
   const {
     inicio,
     fim,
@@ -54,6 +52,16 @@ export async function listarCaixa(
           criadoEm: true,
           vendaId: true,
 
+          recebimento: {
+            select: {
+              conta: {
+                select: {
+                  vendaId: true,
+                },
+              },
+            },
+          },
+
           administrador: {
             select: {
               nome: true,
@@ -67,6 +75,7 @@ export async function listarCaixa(
       prisma.movimentacaoCaixa.groupBy({
         by: ['tipo', 'formaPagamento'],
         where: periodo,
+
         _sum: {
           valor: true,
         },
@@ -85,26 +94,36 @@ export async function listarCaixa(
   for (const grupo of grupos) {
     const valor = grupo._sum.valor ?? new Prisma.Decimal(0);
 
-    if (
-      grupo.tipo === 'entrada_venda' ||
-      grupo.tipo === 'entrada_manual'
-    ) {
-      entradas = entradas.plus(valor);
-    } else {
-      saidas = saidas.plus(valor);
-    }
+    switch (grupo.tipo) {
+      case 'entrada_venda':
+      case 'entrada_manual':
+      case 'recebimento_fiado':
+        entradas = entradas.plus(valor);
+        break;
 
-    if (grupo.tipo === 'estorno_venda') {
-      estornos = estornos.plus(valor);
+      case 'saida_manual':
+        saidas = saidas.plus(valor);
+        break;
+
+      case 'estorno_venda':
+      case 'estorno_recebimento':
+        estornos = estornos.plus(valor);
+        break;
     }
   }
+
+  /* Calcular saldo */
+
+  const saldo = entradas
+    .minus(saidas)
+    .minus(estornos);
 
   return {
     resumo: {
       entradas: entradas.toFixed(2),
       saidas: saidas.toFixed(2),
       estornos: estornos.toFixed(2),
-      saldo: entradas.minus(saidas).toFixed(2),
+      saldo: saldo.toFixed(2),
     },
 
     porPagamento: grupos.map((grupo) => ({
@@ -113,10 +132,20 @@ export async function listarCaixa(
       valor: grupo._sum.valor?.toFixed(2) ?? '0.00',
     })),
 
-    dados: movimentacoes.map((item) => ({
-      ...item,
-      valor: item.valor.toFixed(2),
-    })),
+    dados: movimentacoes.map((item) => {
+      const { recebimento, ...movimentacao } = item;
+
+      return {
+        ...movimentacao,
+
+        vendaId:
+          item.vendaId ??
+          recebimento?.conta.vendaId ??
+          null,
+
+        valor: item.valor.toFixed(2),
+      };
+    }),
 
     paginacao: {
       pagina,

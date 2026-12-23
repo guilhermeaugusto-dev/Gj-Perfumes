@@ -19,83 +19,80 @@ import {
   type ResumoDashboard,
 } from '../services/dashboardApi';
 
+import FinancialIndicators from '../components/FinancialIndicators';
 
 import styles from './Dashboard.module.css';
 
-export default function Dashboard() {
+/* Ações rápidas */
 
+const quickActions = [
+  {
+    title: 'Cadastrar perfume',
+    description: 'Adicionar um produto ao catálogo',
+    path: '/admin/perfumes/novo',
+    icon: Plus,
+  },
+  {
+    title: 'Gerenciar perfumes',
+    description: 'Consultar e editar os produtos',
+    path: '/admin/perfumes',
+    icon: Package,
+  },
+  {
+    title: 'Atualizar estoque',
+    description: 'Adicionar ou retirar unidades',
+    path: '/admin/estoque',
+    icon: Boxes,
+  },
+];
+
+export default function Dashboard() {
   const [resumo, setResumo] =
     useState<ResumoDashboard | null>(null);
 
-  const [carregando, setCarregando] =
-    useState(true);
-
-  const [erro, setErro] =
-    useState('');
-
-  const [versao, setVersao] =
-    useState(0);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState('');
+  const [versao, setVersao] = useState(0);
 
   /* Carregar informações */
 
   useEffect(() => {
-
     const controller = new AbortController();
 
-    setCarregando(true);
-    setErro('');
-
-    async function carregarDashboard() {
-
-      try {
-
-        const dados = await buscarResumoDashboard(
-          controller.signal
-        );
-
+    buscarResumoDashboard(controller.signal)
+      .then((dados) => {
         if (!controller.signal.aborted) {
           setResumo(dados);
         }
-
-      } catch (error) {
-
+      })
+      .catch((error) => {
         if (!controller.signal.aborted) {
-
           setErro(
             error instanceof Error
               ? error.message
-              : 'Não foi possível carregar o dashboard.'
+              : 'Não foi possível carregar o dashboard.',
           );
-
         }
-
-      } finally {
-
+      })
+      .finally(() => {
         if (!controller.signal.aborted) {
           setCarregando(false);
         }
-
-      }
-
-    }
-
-    void carregarDashboard();
+      });
 
     return () => controller.abort();
 
   }, [versao]);
 
-  /* Atualizar informações */
+  /* Atualizar dashboard */
 
   function atualizarDashboard() {
-
-    setVersao(
-      (anterior) => anterior + 1
-    );
-
+    setCarregando(true);
+    setErro('');
+    setVersao((anterior) => anterior + 1);
   }
 
-  /* Indicadores */
+  /* Indicadores de estoque */
 
   const totalPerfumes = resumo?.totalPerfumes;
   const totalEstoque = resumo?.totalEstoque;
@@ -108,96 +105,57 @@ export default function Dashboard() {
     {
       title: 'Perfumes cadastrados',
       value: totalPerfumes,
-      description: 'Total de produtos no catálogo',
       icon: Package,
       color: styles.gold,
     },
     {
       title: 'Unidades em estoque',
       value: totalEstoque,
-      description: 'Total de unidades disponíveis',
       icon: Boxes,
       color: styles.gold,
     },
     {
       title: 'Perfumes disponíveis',
       value: disponiveis,
-      description: 'Produtos com estoque disponível',
       icon: CheckCircle,
       color: styles.green,
     },
     {
       title: 'Perfumes esgotados',
       value: esgotados,
-      description: 'Produtos sem estoque',
       icon: PackageX,
       color: styles.red,
     },
   ];
 
-  /* Gráfico */
+  /* Gráfico de disponibilidade */
 
   const percentualDisponiveis = resumo?.totalPerfumes
-
-    ? (
-        resumo.disponiveis /
-        resumo.totalPerfumes
-      ) * 100
-
+    ? (resumo.disponiveis / resumo.totalPerfumes) * 100
     : 0;
 
   const chartBackground = resumo?.totalPerfumes
-
     ? `conic-gradient(
         #56752e 0% ${percentualDisponiveis}%,
         #943b2a ${percentualDisponiveis}% 100%
       )`
-
     : '#eee7de';
 
-  /* Ações rápidas */
-
-  const quickActions = [
-    {
-      title: 'Cadastrar perfume',
-      description: 'Adicionar um produto ao catálogo',
-      path: '/admin/perfumes/novo',
-      icon: Plus,
-    },
-    {
-      title: 'Gerenciar perfumes',
-      description: 'Consultar e editar os produtos',
-      path: '/admin/perfumes',
-      icon: Package,
-    },
-    {
-      title: 'Atualizar estoque',
-      description: 'Adicionar ou retirar unidades',
-      path: '/admin/estoque',
-      icon: Boxes,
-    },
-  ];
-
   return (
-    <section
-      className={styles.dashboard}
-      aria-busy={carregando}
-    >
+    <section className={styles.dashboard}>
 
       {/* Cabeçalho */}
 
-      <div className={styles.heading}>
+      <header className={styles.heading}>
 
         <div>
-
           <h2 className={styles.title}>
             Dashboard
           </h2>
 
           <p className={styles.description}>
-            Acompanhe a situação do seu catálogo.
+            Acompanhe as vendas e a situação do seu catálogo.
           </p>
-
         </div>
 
         <button
@@ -206,7 +164,6 @@ export default function Dashboard() {
           onClick={atualizarDashboard}
           disabled={carregando}
         >
-
           <RefreshCw
             size={17}
             className={
@@ -217,26 +174,28 @@ export default function Dashboard() {
           {carregando
             ? 'Atualizando...'
             : 'Atualizar'}
-
         </button>
 
-      </div>
+      </header>
 
-      {/* Erro */}
+      {/* Indicadores financeiros */}
+
+      <FinancialIndicators versao={versao} />
+
+      {/* Erro de estoque */}
 
       {erro && (
-
         <div
           className={styles.errorMessage}
           role="alert"
         >
-
           <AlertCircle size={20} />
 
           <span>
             {erro}
 
-            {resumo && ' Exibindo os últimos dados carregados.'}
+            {resumo &&
+              ' Exibindo os últimos dados carregados.'}
           </span>
 
           <button
@@ -246,60 +205,42 @@ export default function Dashboard() {
           >
             Tentar novamente
           </button>
-
         </div>
-
       )}
 
-      {/* Indicadores */}
+      {/* Indicadores de estoque */}
 
-      <div className={styles.indicators}>
-
-        {indicators.map((indicator) => {
-
-          const Icon = indicator.icon;
-
-          return (
-
+      <div
+        className={styles.indicators}
+        aria-busy={carregando}
+      >
+        {indicators.map(
+          ({ title, value, icon: Icon, color }) => (
             <article
-              key={indicator.title}
+              key={title}
               className={styles.indicatorCard}
             >
-
               <div className={styles.indicatorHeader}>
 
                 <span className={styles.indicatorTitle}>
-                  {indicator.title}
+                  {title}
                 </span>
 
                 <div
-                  className={`${styles.iconContainer} ${indicator.color}`}
+                  className={`${styles.iconContainer} ${color}`}
                 >
-
-                  <Icon
-                    size={21}
-                    strokeWidth={1.8}
-                  />
-
+                  <Icon size={21} strokeWidth={1.8} />
                 </div>
 
               </div>
 
               <strong className={styles.indicatorValue}>
-
-                {indicator.value?.toLocaleString('pt-BR')
-                  ?? '—'}
-
+                {value?.toLocaleString('pt-BR') ?? '—'}
               </strong>
 
-              <p className={styles.indicatorDescription}>
-                {indicator.description}
-              </p>
-
             </article>
-          );
-        })}
-
+          ),
+        )}
       </div>
 
       {/* Disponibilidade e ações rápidas */}
@@ -311,7 +252,6 @@ export default function Dashboard() {
         <article className={styles.panel}>
 
           <div className={styles.panelHeader}>
-
             <h3 className={styles.panelTitle}>
               Situação do catálogo
             </h3>
@@ -319,59 +259,44 @@ export default function Dashboard() {
             <p className={styles.panelDescription}>
               Distribuição dos perfumes por disponibilidade.
             </p>
-
           </div>
 
           <div className={styles.chartContent}>
 
             <div
               className={styles.chart}
-              style={{
-                background: chartBackground,
-              }}
+              style={{ background: chartBackground }}
               aria-hidden="true"
             >
-
               <div className={styles.chartCenter}>
 
-                <strong>
-                  {totalPerfumes ?? '—'}
-                </strong>
+                <strong>{totalPerfumes ?? '—'}</strong>
 
                 <span>Perfumes</span>
 
               </div>
-
             </div>
 
             <div className={styles.legend}>
 
               <div className={styles.legendItem}>
-
                 <span
                   className={`${styles.dot} ${styles.availableDot}`}
                 />
 
                 <span>Disponíveis</span>
 
-                <strong>
-                  {disponiveis ?? '—'}
-                </strong>
-
+                <strong>{disponiveis ?? '—'}</strong>
               </div>
 
               <div className={styles.legendItem}>
-
                 <span
                   className={`${styles.dot} ${styles.soldOutDot}`}
                 />
 
                 <span>Esgotados</span>
 
-                <strong>
-                  {esgotados ?? '—'}
-                </strong>
-
+                <strong>{esgotados ?? '—'}</strong>
               </div>
 
             </div>
@@ -385,50 +310,27 @@ export default function Dashboard() {
         <article className={styles.panel}>
 
           <div className={styles.panelHeader}>
-
             <h3 className={styles.panelTitle}>
               Ações rápidas
             </h3>
-
-            <p className={styles.panelDescription}>
-              Acesse as principais funcionalidades.
-            </p>
-
           </div>
 
           <div className={styles.quickActions}>
 
-            {quickActions.map((action) => {
-
-              const Icon = action.icon;
-
-              return (
-
+            {quickActions.map(
+              ({ title, description, path, icon: Icon }) => (
                 <Link
-                  key={action.path}
-                  to={action.path}
+                  key={path}
+                  to={path}
                   className={styles.actionLink}
                 >
-
                   <div className={styles.actionIcon}>
-
-                    <Icon
-                      size={21}
-                      strokeWidth={1.8}
-                    />
-
+                    <Icon size={21} strokeWidth={1.8} />
                   </div>
 
                   <div className={styles.actionInfo}>
-
-                    <strong>
-                      {action.title}
-                    </strong>
-
-                    <span>
-                      {action.description}
-                    </span>
-
+                    <strong>{title}</strong>
+                    <span>{description}</span>
                   </div>
 
                   <ChevronRight
@@ -437,9 +339,8 @@ export default function Dashboard() {
                   />
 
                 </Link>
-
-              );
-            })}
+              ),
+            )}
 
           </div>
 
@@ -456,36 +357,25 @@ export default function Dashboard() {
           <div className={styles.stockHeader}>
 
             <div>
-
               <h3 className={styles.panelTitle}>
-
                 <AlertTriangle size={20} />
 
                 Atenção ao estoque
-
               </h3>
 
               <p className={styles.panelDescription}>
-
                 Perfumes esgotados ou com até{' '}
-
                 {resumo?.limiteEstoqueBaixo ?? 3}
-
                 {' '}unidades disponíveis.
-
               </p>
-
             </div>
 
             <Link
               to="/admin/estoque"
               className={styles.viewStock}
             >
-
               Ver estoque
-
               <ChevronRight size={17} />
-
             </Link>
 
           </div>
@@ -496,79 +386,54 @@ export default function Dashboard() {
 
           {carregando && !resumo ? (
 
-            <div
-              className={styles.empty}
-              role="status"
-            >
-
+            <div className={styles.empty} role="status">
               <LoaderCircle
                 size={32}
                 className={styles.spinner}
               />
 
               <p>Carregando alertas...</p>
-
             </div>
 
           ) : !resumo ? (
 
             <div className={styles.empty}>
-
               <AlertCircle size={32} />
 
               <p>Informações indisponíveis.</p>
-
             </div>
 
           ) : stockAlerts.length === 0 ? (
 
             <div className={styles.empty}>
-
-              <CheckCircle
-                size={36}
-                strokeWidth={1.4}
-              />
+              <CheckCircle size={36} strokeWidth={1.4} />
 
               <p>Nenhum alerta de estoque.</p>
 
               <span>
                 {totalPerfumes === 0
-
                   ? 'Nenhum perfume cadastrado.'
-
                   : 'Todos os perfumes possuem estoque suficiente.'}
               </span>
-
             </div>
 
           ) : (
 
             stockAlerts.map((perfume) => (
-
               <div
                 key={perfume.id}
                 className={styles.stockItem}
               >
-
                 <div className={styles.stockIcon}>
-
-                  <Package
-                    size={22}
-                    strokeWidth={1.6}
-                  />
-
+                  <Package size={22} strokeWidth={1.6} />
                 </div>
 
                 <div className={styles.stockInfo}>
-
-                  <strong>
-                    {perfume.nome}
-                  </strong>
+                  <strong>{perfume.nome}</strong>
 
                   <span>
                     {perfume.marca} · {perfume.volumeMl} ml
                   </span>
-
                 </div>
 
                 <span
@@ -578,53 +443,42 @@ export default function Dashboard() {
                       : styles.lowStock
                   }`}
                 >
-
                   {perfume.quantidade === 0
-
                     ? 'Esgotado'
-
                     : `${perfume.quantidade} ${
                         perfume.quantidade === 1
                           ? 'unidade'
                           : 'unidades'
                       }`}
-
                 </span>
 
               </div>
-
             ))
 
           )}
 
         </div>
 
-        {/* Total de alertas */}
-
         {resumo &&
           resumo.totalAlertas > stockAlerts.length && (
 
-          <div className={styles.stockFooter}>
+            <div className={styles.stockFooter}>
 
-            <span>
-              Exibindo {stockAlerts.length} de{' '}
-              {resumo.totalAlertas} alertas.
-            </span>
+              <span>
+                Exibindo {stockAlerts.length} de{' '}
+                {resumo.totalAlertas} alertas.
+              </span>
 
-            <Link
-              to="/admin/estoque"
-              className={styles.viewStock}
-            >
+              <Link
+                to="/admin/estoque"
+                className={styles.viewStock}
+              >
+                Ver todos
+                <ChevronRight size={16} />
+              </Link>
 
-              Ver todos
-
-              <ChevronRight size={16} />
-
-            </Link>
-
-          </div>
-
-        )}
+            </div>
+          )}
 
       </article>
 

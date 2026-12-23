@@ -7,6 +7,8 @@ import {
 import SalesHistory from
   '../features/admin/sales/pages/SalesHistory';
 import AdminCash from '../features/admin/cash/pages/AdminCash';
+import AdminReceivables from
+  '../features/admin/receivables/pages/AdminReceivables';
 
 import SaleDetails from
   '../features/admin/sales/pages/SaleDetails';
@@ -35,7 +37,8 @@ import AdminPerfumes from '../features/admin/perfumes/pages/AdminPerfumes';
 import CreatePerfume from
   '../features/admin/perfumes/pages/CreatePerfume';
 import EditPerfume from '../features/admin/perfumes/pages/EditPerfume';
-
+import ReceivableDetails from
+  '../features/admin/receivables/pages/ReceivableDetails';
 import AdminStock from
   '../features/admin/stock/pages/AdminStock';
 
@@ -159,6 +162,14 @@ export default function AppRoutes() {
   element={<SaleDetails />}
 />
 <Route path="caixa" element={<AdminCash />} />
+<Route
+  path="recebimentos"
+  element={<AdminReceivables />}
+/>
+<Route
+  path="recebimentos/:id"
+  element={<ReceivableDetails />}
+/>
 
           </Route>
 

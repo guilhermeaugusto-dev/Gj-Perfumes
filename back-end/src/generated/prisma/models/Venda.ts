@@ -280,9 +280,10 @@ export type VendaWhereInput = {
   criadoEm?: Prisma.DateTimeFilter<"Venda"> | Date | string
   canceladoEm?: Prisma.DateTimeNullableFilter<"Venda"> | Date | string | null
   administradorId?: Prisma.UuidFilter<"Venda"> | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaListRelationFilter
   administrador?: Prisma.XOR<Prisma.AdministradorScalarRelationFilter, Prisma.AdministradorWhereInput>
   itens?: Prisma.ItemVendaListRelationFilter
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaListRelationFilter
+  contaReceber?: Prisma.XOR<Prisma.ContaReceberNullableScalarRelationFilter, Prisma.ContaReceberWhereInput> | null
 }
 
 export type VendaOrderByWithRelationInput = {
@@ -298,9 +299,10 @@ export type VendaOrderByWithRelationInput = {
   criadoEm?: Prisma.SortOrder
   canceladoEm?: Prisma.SortOrderInput | Prisma.SortOrder
   administradorId?: Prisma.SortOrder
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaOrderByRelationAggregateInput
   administrador?: Prisma.AdministradorOrderByWithRelationInput
   itens?: Prisma.ItemVendaOrderByRelationAggregateInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaOrderByRelationAggregateInput
+  contaReceber?: Prisma.ContaReceberOrderByWithRelationInput
 }
 
 export type VendaWhereUniqueInput = Prisma.AtLeast<{
@@ -319,9 +321,10 @@ export type VendaWhereUniqueInput = Prisma.AtLeast<{
   criadoEm?: Prisma.DateTimeFilter<"Venda"> | Date | string
   canceladoEm?: Prisma.DateTimeNullableFilter<"Venda"> | Date | string | null
   administradorId?: Prisma.UuidFilter<"Venda"> | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaListRelationFilter
   administrador?: Prisma.XOR<Prisma.AdministradorScalarRelationFilter, Prisma.AdministradorWhereInput>
   itens?: Prisma.ItemVendaListRelationFilter
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaListRelationFilter
+  contaReceber?: Prisma.XOR<Prisma.ContaReceberNullableScalarRelationFilter, Prisma.ContaReceberWhereInput> | null
 }, "id" | "chaveOperacao">
 
 export type VendaOrderByWithAggregationInput = {
@@ -374,9 +377,10 @@ export type VendaCreateInput = {
   vendidoEm?: Date | string
   criadoEm?: Date | string
   canceladoEm?: Date | string | null
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutVendaInput
   administrador: Prisma.AdministradorCreateNestedOneWithoutVendasInput
   itens?: Prisma.ItemVendaCreateNestedManyWithoutVendaInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutVendaInput
+  contaReceber?: Prisma.ContaReceberCreateNestedOneWithoutVendaInput
 }
 
 export type VendaUncheckedCreateInput = {
@@ -392,8 +396,9 @@ export type VendaUncheckedCreateInput = {
   criadoEm?: Date | string
   canceladoEm?: Date | string | null
   administradorId: string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutVendaInput
   itens?: Prisma.ItemVendaUncheckedCreateNestedManyWithoutVendaInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutVendaInput
+  contaReceber?: Prisma.ContaReceberUncheckedCreateNestedOneWithoutVendaInput
 }
 
 export type VendaUpdateInput = {
@@ -408,9 +413,10 @@ export type VendaUpdateInput = {
   vendidoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   canceladoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutVendaNestedInput
   administrador?: Prisma.AdministradorUpdateOneRequiredWithoutVendasNestedInput
   itens?: Prisma.ItemVendaUpdateManyWithoutVendaNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutVendaNestedInput
+  contaReceber?: Prisma.ContaReceberUpdateOneWithoutVendaNestedInput
 }
 
 export type VendaUncheckedUpdateInput = {
@@ -426,8 +432,9 @@ export type VendaUncheckedUpdateInput = {
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   canceladoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   administradorId?: Prisma.StringFieldUpdateOperationsInput | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutVendaNestedInput
   itens?: Prisma.ItemVendaUncheckedUpdateManyWithoutVendaNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutVendaNestedInput
+  contaReceber?: Prisma.ContaReceberUncheckedUpdateOneWithoutVendaNestedInput
 }
 
 export type VendaCreateManyInput = {
@@ -631,6 +638,20 @@ export type VendaUpdateOneWithoutMovimentacoesCaixaNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VendaUpdateToOneWithWhereWithoutMovimentacoesCaixaInput, Prisma.VendaUpdateWithoutMovimentacoesCaixaInput>, Prisma.VendaUncheckedUpdateWithoutMovimentacoesCaixaInput>
 }
 
+export type VendaCreateNestedOneWithoutContaReceberInput = {
+  create?: Prisma.XOR<Prisma.VendaCreateWithoutContaReceberInput, Prisma.VendaUncheckedCreateWithoutContaReceberInput>
+  connectOrCreate?: Prisma.VendaCreateOrConnectWithoutContaReceberInput
+  connect?: Prisma.VendaWhereUniqueInput
+}
+
+export type VendaUpdateOneRequiredWithoutContaReceberNestedInput = {
+  create?: Prisma.XOR<Prisma.VendaCreateWithoutContaReceberInput, Prisma.VendaUncheckedCreateWithoutContaReceberInput>
+  connectOrCreate?: Prisma.VendaCreateOrConnectWithoutContaReceberInput
+  upsert?: Prisma.VendaUpsertWithoutContaReceberInput
+  connect?: Prisma.VendaWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VendaUpdateToOneWithWhereWithoutContaReceberInput, Prisma.VendaUpdateWithoutContaReceberInput>, Prisma.VendaUncheckedUpdateWithoutContaReceberInput>
+}
+
 export type VendaCreateWithoutAdministradorInput = {
   id?: string
   chaveOperacao: string
@@ -643,8 +664,9 @@ export type VendaCreateWithoutAdministradorInput = {
   vendidoEm?: Date | string
   criadoEm?: Date | string
   canceladoEm?: Date | string | null
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutVendaInput
   itens?: Prisma.ItemVendaCreateNestedManyWithoutVendaInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutVendaInput
+  contaReceber?: Prisma.ContaReceberCreateNestedOneWithoutVendaInput
 }
 
 export type VendaUncheckedCreateWithoutAdministradorInput = {
@@ -659,8 +681,9 @@ export type VendaUncheckedCreateWithoutAdministradorInput = {
   vendidoEm?: Date | string
   criadoEm?: Date | string
   canceladoEm?: Date | string | null
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutVendaInput
   itens?: Prisma.ItemVendaUncheckedCreateNestedManyWithoutVendaInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutVendaInput
+  contaReceber?: Prisma.ContaReceberUncheckedCreateNestedOneWithoutVendaInput
 }
 
 export type VendaCreateOrConnectWithoutAdministradorInput = {
@@ -719,8 +742,9 @@ export type VendaCreateWithoutItensInput = {
   vendidoEm?: Date | string
   criadoEm?: Date | string
   canceladoEm?: Date | string | null
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutVendaInput
   administrador: Prisma.AdministradorCreateNestedOneWithoutVendasInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutVendaInput
+  contaReceber?: Prisma.ContaReceberCreateNestedOneWithoutVendaInput
 }
 
 export type VendaUncheckedCreateWithoutItensInput = {
@@ -737,6 +761,7 @@ export type VendaUncheckedCreateWithoutItensInput = {
   canceladoEm?: Date | string | null
   administradorId: string
   movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutVendaInput
+  contaReceber?: Prisma.ContaReceberUncheckedCreateNestedOneWithoutVendaInput
 }
 
 export type VendaCreateOrConnectWithoutItensInput = {
@@ -767,8 +792,9 @@ export type VendaUpdateWithoutItensInput = {
   vendidoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   canceladoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutVendaNestedInput
   administrador?: Prisma.AdministradorUpdateOneRequiredWithoutVendasNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutVendaNestedInput
+  contaReceber?: Prisma.ContaReceberUpdateOneWithoutVendaNestedInput
 }
 
 export type VendaUncheckedUpdateWithoutItensInput = {
@@ -785,6 +811,7 @@ export type VendaUncheckedUpdateWithoutItensInput = {
   canceladoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   administradorId?: Prisma.StringFieldUpdateOperationsInput | string
   movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutVendaNestedInput
+  contaReceber?: Prisma.ContaReceberUncheckedUpdateOneWithoutVendaNestedInput
 }
 
 export type VendaCreateWithoutMovimentacoesCaixaInput = {
@@ -801,6 +828,7 @@ export type VendaCreateWithoutMovimentacoesCaixaInput = {
   canceladoEm?: Date | string | null
   administrador: Prisma.AdministradorCreateNestedOneWithoutVendasInput
   itens?: Prisma.ItemVendaCreateNestedManyWithoutVendaInput
+  contaReceber?: Prisma.ContaReceberCreateNestedOneWithoutVendaInput
 }
 
 export type VendaUncheckedCreateWithoutMovimentacoesCaixaInput = {
@@ -817,6 +845,7 @@ export type VendaUncheckedCreateWithoutMovimentacoesCaixaInput = {
   canceladoEm?: Date | string | null
   administradorId: string
   itens?: Prisma.ItemVendaUncheckedCreateNestedManyWithoutVendaInput
+  contaReceber?: Prisma.ContaReceberUncheckedCreateNestedOneWithoutVendaInput
 }
 
 export type VendaCreateOrConnectWithoutMovimentacoesCaixaInput = {
@@ -849,6 +878,7 @@ export type VendaUpdateWithoutMovimentacoesCaixaInput = {
   canceladoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   administrador?: Prisma.AdministradorUpdateOneRequiredWithoutVendasNestedInput
   itens?: Prisma.ItemVendaUpdateManyWithoutVendaNestedInput
+  contaReceber?: Prisma.ContaReceberUpdateOneWithoutVendaNestedInput
 }
 
 export type VendaUncheckedUpdateWithoutMovimentacoesCaixaInput = {
@@ -865,6 +895,91 @@ export type VendaUncheckedUpdateWithoutMovimentacoesCaixaInput = {
   canceladoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   administradorId?: Prisma.StringFieldUpdateOperationsInput | string
   itens?: Prisma.ItemVendaUncheckedUpdateManyWithoutVendaNestedInput
+  contaReceber?: Prisma.ContaReceberUncheckedUpdateOneWithoutVendaNestedInput
+}
+
+export type VendaCreateWithoutContaReceberInput = {
+  id?: string
+  chaveOperacao: string
+  clienteNome?: string | null
+  formaPagamento: $Enums.FormaPagamento
+  status?: $Enums.StatusVenda
+  totalBruto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  desconto?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  vendidoEm?: Date | string
+  criadoEm?: Date | string
+  canceladoEm?: Date | string | null
+  administrador: Prisma.AdministradorCreateNestedOneWithoutVendasInput
+  itens?: Prisma.ItemVendaCreateNestedManyWithoutVendaInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutVendaInput
+}
+
+export type VendaUncheckedCreateWithoutContaReceberInput = {
+  id?: string
+  chaveOperacao: string
+  clienteNome?: string | null
+  formaPagamento: $Enums.FormaPagamento
+  status?: $Enums.StatusVenda
+  totalBruto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  desconto?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  total: runtime.Decimal | runtime.DecimalJsLike | number | string
+  vendidoEm?: Date | string
+  criadoEm?: Date | string
+  canceladoEm?: Date | string | null
+  administradorId: string
+  itens?: Prisma.ItemVendaUncheckedCreateNestedManyWithoutVendaInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutVendaInput
+}
+
+export type VendaCreateOrConnectWithoutContaReceberInput = {
+  where: Prisma.VendaWhereUniqueInput
+  create: Prisma.XOR<Prisma.VendaCreateWithoutContaReceberInput, Prisma.VendaUncheckedCreateWithoutContaReceberInput>
+}
+
+export type VendaUpsertWithoutContaReceberInput = {
+  update: Prisma.XOR<Prisma.VendaUpdateWithoutContaReceberInput, Prisma.VendaUncheckedUpdateWithoutContaReceberInput>
+  create: Prisma.XOR<Prisma.VendaCreateWithoutContaReceberInput, Prisma.VendaUncheckedCreateWithoutContaReceberInput>
+  where?: Prisma.VendaWhereInput
+}
+
+export type VendaUpdateToOneWithWhereWithoutContaReceberInput = {
+  where?: Prisma.VendaWhereInput
+  data: Prisma.XOR<Prisma.VendaUpdateWithoutContaReceberInput, Prisma.VendaUncheckedUpdateWithoutContaReceberInput>
+}
+
+export type VendaUpdateWithoutContaReceberInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  chaveOperacao?: Prisma.StringFieldUpdateOperationsInput | string
+  clienteNome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
+  status?: Prisma.EnumStatusVendaFieldUpdateOperationsInput | $Enums.StatusVenda
+  totalBruto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  desconto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  vendidoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  canceladoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  administrador?: Prisma.AdministradorUpdateOneRequiredWithoutVendasNestedInput
+  itens?: Prisma.ItemVendaUpdateManyWithoutVendaNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutVendaNestedInput
+}
+
+export type VendaUncheckedUpdateWithoutContaReceberInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  chaveOperacao?: Prisma.StringFieldUpdateOperationsInput | string
+  clienteNome?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
+  status?: Prisma.EnumStatusVendaFieldUpdateOperationsInput | $Enums.StatusVenda
+  totalBruto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  desconto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  vendidoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  canceladoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  administradorId?: Prisma.StringFieldUpdateOperationsInput | string
+  itens?: Prisma.ItemVendaUncheckedUpdateManyWithoutVendaNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutVendaNestedInput
 }
 
 export type VendaCreateManyAdministradorInput = {
@@ -893,8 +1008,9 @@ export type VendaUpdateWithoutAdministradorInput = {
   vendidoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   canceladoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutVendaNestedInput
   itens?: Prisma.ItemVendaUpdateManyWithoutVendaNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutVendaNestedInput
+  contaReceber?: Prisma.ContaReceberUpdateOneWithoutVendaNestedInput
 }
 
 export type VendaUncheckedUpdateWithoutAdministradorInput = {
@@ -909,8 +1025,9 @@ export type VendaUncheckedUpdateWithoutAdministradorInput = {
   vendidoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   canceladoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutVendaNestedInput
   itens?: Prisma.ItemVendaUncheckedUpdateManyWithoutVendaNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutVendaNestedInput
+  contaReceber?: Prisma.ContaReceberUncheckedUpdateOneWithoutVendaNestedInput
 }
 
 export type VendaUncheckedUpdateManyWithoutAdministradorInput = {
@@ -933,13 +1050,13 @@ export type VendaUncheckedUpdateManyWithoutAdministradorInput = {
  */
 
 export type VendaCountOutputType = {
-  movimentacoesCaixa: number
   itens: number
+  movimentacoesCaixa: number
 }
 
 export type VendaCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  movimentacoesCaixa?: boolean | VendaCountOutputTypeCountMovimentacoesCaixaArgs
   itens?: boolean | VendaCountOutputTypeCountItensArgs
+  movimentacoesCaixa?: boolean | VendaCountOutputTypeCountMovimentacoesCaixaArgs
 }
 
 /**
@@ -955,15 +1072,15 @@ export type VendaCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
 /**
  * VendaCountOutputType without action
  */
-export type VendaCountOutputTypeCountMovimentacoesCaixaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.MovimentacaoCaixaWhereInput
+export type VendaCountOutputTypeCountItensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ItemVendaWhereInput
 }
 
 /**
  * VendaCountOutputType without action
  */
-export type VendaCountOutputTypeCountItensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ItemVendaWhereInput
+export type VendaCountOutputTypeCountMovimentacoesCaixaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MovimentacaoCaixaWhereInput
 }
 
 
@@ -980,9 +1097,10 @@ export type VendaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   criadoEm?: boolean
   canceladoEm?: boolean
   administradorId?: boolean
-  movimentacoesCaixa?: boolean | Prisma.Venda$movimentacoesCaixaArgs<ExtArgs>
   administrador?: boolean | Prisma.AdministradorDefaultArgs<ExtArgs>
   itens?: boolean | Prisma.Venda$itensArgs<ExtArgs>
+  movimentacoesCaixa?: boolean | Prisma.Venda$movimentacoesCaixaArgs<ExtArgs>
+  contaReceber?: boolean | Prisma.Venda$contaReceberArgs<ExtArgs>
   _count?: boolean | Prisma.VendaCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["venda"]>
 
@@ -1035,9 +1153,10 @@ export type VendaSelectScalar = {
 
 export type VendaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "chaveOperacao" | "clienteNome" | "formaPagamento" | "status" | "totalBruto" | "desconto" | "total" | "vendidoEm" | "criadoEm" | "canceladoEm" | "administradorId", ExtArgs["result"]["venda"]>
 export type VendaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  movimentacoesCaixa?: boolean | Prisma.Venda$movimentacoesCaixaArgs<ExtArgs>
   administrador?: boolean | Prisma.AdministradorDefaultArgs<ExtArgs>
   itens?: boolean | Prisma.Venda$itensArgs<ExtArgs>
+  movimentacoesCaixa?: boolean | Prisma.Venda$movimentacoesCaixaArgs<ExtArgs>
+  contaReceber?: boolean | Prisma.Venda$contaReceberArgs<ExtArgs>
   _count?: boolean | Prisma.VendaCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type VendaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1050,9 +1169,10 @@ export type VendaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type $VendaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Venda"
   objects: {
-    movimentacoesCaixa: Prisma.$MovimentacaoCaixaPayload<ExtArgs>[]
     administrador: Prisma.$AdministradorPayload<ExtArgs>
     itens: Prisma.$ItemVendaPayload<ExtArgs>[]
+    movimentacoesCaixa: Prisma.$MovimentacaoCaixaPayload<ExtArgs>[]
+    contaReceber: Prisma.$ContaReceberPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1461,9 +1581,10 @@ readonly fields: VendaFieldRefs;
  */
 export interface Prisma__VendaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  movimentacoesCaixa<T extends Prisma.Venda$movimentacoesCaixaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Venda$movimentacoesCaixaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovimentacaoCaixaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   administrador<T extends Prisma.AdministradorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdministradorDefaultArgs<ExtArgs>>): Prisma.Prisma__AdministradorClient<runtime.Types.Result.GetResult<Prisma.$AdministradorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   itens<T extends Prisma.Venda$itensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Venda$itensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ItemVendaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  movimentacoesCaixa<T extends Prisma.Venda$movimentacoesCaixaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Venda$movimentacoesCaixaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovimentacaoCaixaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  contaReceber<T extends Prisma.Venda$contaReceberArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Venda$contaReceberArgs<ExtArgs>>): Prisma.Prisma__ContaReceberClient<runtime.Types.Result.GetResult<Prisma.$ContaReceberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1906,6 +2027,30 @@ export type VendaDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Venda.itens
+ */
+export type Venda$itensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ItemVenda
+   */
+  select?: Prisma.ItemVendaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ItemVenda
+   */
+  omit?: Prisma.ItemVendaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ItemVendaInclude<ExtArgs> | null
+  where?: Prisma.ItemVendaWhereInput
+  orderBy?: Prisma.ItemVendaOrderByWithRelationInput | Prisma.ItemVendaOrderByWithRelationInput[]
+  cursor?: Prisma.ItemVendaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ItemVendaScalarFieldEnum | Prisma.ItemVendaScalarFieldEnum[]
+}
+
+/**
  * Venda.movimentacoesCaixa
  */
 export type Venda$movimentacoesCaixaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1930,27 +2075,22 @@ export type Venda$movimentacoesCaixaArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
- * Venda.itens
+ * Venda.contaReceber
  */
-export type Venda$itensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Venda$contaReceberArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ItemVenda
+   * Select specific fields to fetch from the ContaReceber
    */
-  select?: Prisma.ItemVendaSelect<ExtArgs> | null
+  select?: Prisma.ContaReceberSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ItemVenda
+   * Omit specific fields from the ContaReceber
    */
-  omit?: Prisma.ItemVendaOmit<ExtArgs> | null
+  omit?: Prisma.ContaReceberOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ItemVendaInclude<ExtArgs> | null
-  where?: Prisma.ItemVendaWhereInput
-  orderBy?: Prisma.ItemVendaOrderByWithRelationInput | Prisma.ItemVendaOrderByWithRelationInput[]
-  cursor?: Prisma.ItemVendaWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ItemVendaScalarFieldEnum | Prisma.ItemVendaScalarFieldEnum[]
+  include?: Prisma.ContaReceberInclude<ExtArgs> | null
+  where?: Prisma.ContaReceberWhereInput
 }
 
 /**

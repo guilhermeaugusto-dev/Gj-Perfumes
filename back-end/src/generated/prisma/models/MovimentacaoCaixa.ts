@@ -43,6 +43,7 @@ export type MovimentacaoCaixaMinAggregateOutputType = {
   formaPagamento: $Enums.FormaPagamento | null
   criadoEm: Date | null
   vendaId: string | null
+  recebimentoId: string | null
   administradorId: string | null
 }
 
@@ -55,6 +56,7 @@ export type MovimentacaoCaixaMaxAggregateOutputType = {
   formaPagamento: $Enums.FormaPagamento | null
   criadoEm: Date | null
   vendaId: string | null
+  recebimentoId: string | null
   administradorId: string | null
 }
 
@@ -67,6 +69,7 @@ export type MovimentacaoCaixaCountAggregateOutputType = {
   formaPagamento: number
   criadoEm: number
   vendaId: number
+  recebimentoId: number
   administradorId: number
   _all: number
 }
@@ -89,6 +92,7 @@ export type MovimentacaoCaixaMinAggregateInputType = {
   formaPagamento?: true
   criadoEm?: true
   vendaId?: true
+  recebimentoId?: true
   administradorId?: true
 }
 
@@ -101,6 +105,7 @@ export type MovimentacaoCaixaMaxAggregateInputType = {
   formaPagamento?: true
   criadoEm?: true
   vendaId?: true
+  recebimentoId?: true
   administradorId?: true
 }
 
@@ -113,6 +118,7 @@ export type MovimentacaoCaixaCountAggregateInputType = {
   formaPagamento?: true
   criadoEm?: true
   vendaId?: true
+  recebimentoId?: true
   administradorId?: true
   _all?: true
 }
@@ -212,6 +218,7 @@ export type MovimentacaoCaixaGroupByOutputType = {
   formaPagamento: $Enums.FormaPagamento
   criadoEm: Date
   vendaId: string | null
+  recebimentoId: string | null
   administradorId: string
   _count: MovimentacaoCaixaCountAggregateOutputType | null
   _avg: MovimentacaoCaixaAvgAggregateOutputType | null
@@ -247,8 +254,10 @@ export type MovimentacaoCaixaWhereInput = {
   formaPagamento?: Prisma.EnumFormaPagamentoFilter<"MovimentacaoCaixa"> | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFilter<"MovimentacaoCaixa"> | Date | string
   vendaId?: Prisma.UuidNullableFilter<"MovimentacaoCaixa"> | string | null
+  recebimentoId?: Prisma.UuidNullableFilter<"MovimentacaoCaixa"> | string | null
   administradorId?: Prisma.UuidFilter<"MovimentacaoCaixa"> | string
   venda?: Prisma.XOR<Prisma.VendaNullableScalarRelationFilter, Prisma.VendaWhereInput> | null
+  recebimento?: Prisma.XOR<Prisma.RecebimentoContaNullableScalarRelationFilter, Prisma.RecebimentoContaWhereInput> | null
   administrador?: Prisma.XOR<Prisma.AdministradorScalarRelationFilter, Prisma.AdministradorWhereInput>
 }
 
@@ -261,8 +270,10 @@ export type MovimentacaoCaixaOrderByWithRelationInput = {
   formaPagamento?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   vendaId?: Prisma.SortOrderInput | Prisma.SortOrder
+  recebimentoId?: Prisma.SortOrderInput | Prisma.SortOrder
   administradorId?: Prisma.SortOrder
   venda?: Prisma.VendaOrderByWithRelationInput
+  recebimento?: Prisma.RecebimentoContaOrderByWithRelationInput
   administrador?: Prisma.AdministradorOrderByWithRelationInput
 }
 
@@ -270,6 +281,7 @@ export type MovimentacaoCaixaWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   chaveOperacao?: string
   vendaId_tipo?: Prisma.MovimentacaoCaixaVendaIdTipoCompoundUniqueInput
+  recebimentoId_tipo?: Prisma.MovimentacaoCaixaRecebimentoIdTipoCompoundUniqueInput
   AND?: Prisma.MovimentacaoCaixaWhereInput | Prisma.MovimentacaoCaixaWhereInput[]
   OR?: Prisma.MovimentacaoCaixaWhereInput[]
   NOT?: Prisma.MovimentacaoCaixaWhereInput | Prisma.MovimentacaoCaixaWhereInput[]
@@ -279,10 +291,12 @@ export type MovimentacaoCaixaWhereUniqueInput = Prisma.AtLeast<{
   formaPagamento?: Prisma.EnumFormaPagamentoFilter<"MovimentacaoCaixa"> | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFilter<"MovimentacaoCaixa"> | Date | string
   vendaId?: Prisma.UuidNullableFilter<"MovimentacaoCaixa"> | string | null
+  recebimentoId?: Prisma.UuidNullableFilter<"MovimentacaoCaixa"> | string | null
   administradorId?: Prisma.UuidFilter<"MovimentacaoCaixa"> | string
   venda?: Prisma.XOR<Prisma.VendaNullableScalarRelationFilter, Prisma.VendaWhereInput> | null
+  recebimento?: Prisma.XOR<Prisma.RecebimentoContaNullableScalarRelationFilter, Prisma.RecebimentoContaWhereInput> | null
   administrador?: Prisma.XOR<Prisma.AdministradorScalarRelationFilter, Prisma.AdministradorWhereInput>
-}, "id" | "chaveOperacao" | "vendaId_tipo">
+}, "id" | "chaveOperacao" | "vendaId_tipo" | "recebimentoId_tipo">
 
 export type MovimentacaoCaixaOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -293,6 +307,7 @@ export type MovimentacaoCaixaOrderByWithAggregationInput = {
   formaPagamento?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   vendaId?: Prisma.SortOrderInput | Prisma.SortOrder
+  recebimentoId?: Prisma.SortOrderInput | Prisma.SortOrder
   administradorId?: Prisma.SortOrder
   _count?: Prisma.MovimentacaoCaixaCountOrderByAggregateInput
   _avg?: Prisma.MovimentacaoCaixaAvgOrderByAggregateInput
@@ -313,6 +328,7 @@ export type MovimentacaoCaixaScalarWhereWithAggregatesInput = {
   formaPagamento?: Prisma.EnumFormaPagamentoWithAggregatesFilter<"MovimentacaoCaixa"> | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeWithAggregatesFilter<"MovimentacaoCaixa"> | Date | string
   vendaId?: Prisma.UuidNullableWithAggregatesFilter<"MovimentacaoCaixa"> | string | null
+  recebimentoId?: Prisma.UuidNullableWithAggregatesFilter<"MovimentacaoCaixa"> | string | null
   administradorId?: Prisma.UuidWithAggregatesFilter<"MovimentacaoCaixa"> | string
 }
 
@@ -325,6 +341,7 @@ export type MovimentacaoCaixaCreateInput = {
   formaPagamento: $Enums.FormaPagamento
   criadoEm?: Date | string
   venda?: Prisma.VendaCreateNestedOneWithoutMovimentacoesCaixaInput
+  recebimento?: Prisma.RecebimentoContaCreateNestedOneWithoutMovimentacoesCaixaInput
   administrador: Prisma.AdministradorCreateNestedOneWithoutMovimentacoesCaixaInput
 }
 
@@ -337,6 +354,7 @@ export type MovimentacaoCaixaUncheckedCreateInput = {
   formaPagamento: $Enums.FormaPagamento
   criadoEm?: Date | string
   vendaId?: string | null
+  recebimentoId?: string | null
   administradorId: string
 }
 
@@ -349,6 +367,7 @@ export type MovimentacaoCaixaUpdateInput = {
   formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venda?: Prisma.VendaUpdateOneWithoutMovimentacoesCaixaNestedInput
+  recebimento?: Prisma.RecebimentoContaUpdateOneWithoutMovimentacoesCaixaNestedInput
   administrador?: Prisma.AdministradorUpdateOneRequiredWithoutMovimentacoesCaixaNestedInput
 }
 
@@ -361,6 +380,7 @@ export type MovimentacaoCaixaUncheckedUpdateInput = {
   formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recebimentoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   administradorId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -373,6 +393,7 @@ export type MovimentacaoCaixaCreateManyInput = {
   formaPagamento: $Enums.FormaPagamento
   criadoEm?: Date | string
   vendaId?: string | null
+  recebimentoId?: string | null
   administradorId: string
 }
 
@@ -395,6 +416,7 @@ export type MovimentacaoCaixaUncheckedUpdateManyInput = {
   formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recebimentoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   administradorId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -413,6 +435,11 @@ export type MovimentacaoCaixaVendaIdTipoCompoundUniqueInput = {
   tipo: $Enums.TipoMovimentacaoCaixa
 }
 
+export type MovimentacaoCaixaRecebimentoIdTipoCompoundUniqueInput = {
+  recebimentoId: string
+  tipo: $Enums.TipoMovimentacaoCaixa
+}
+
 export type MovimentacaoCaixaCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   chaveOperacao?: Prisma.SortOrder
@@ -422,6 +449,7 @@ export type MovimentacaoCaixaCountOrderByAggregateInput = {
   formaPagamento?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   vendaId?: Prisma.SortOrder
+  recebimentoId?: Prisma.SortOrder
   administradorId?: Prisma.SortOrder
 }
 
@@ -438,6 +466,7 @@ export type MovimentacaoCaixaMaxOrderByAggregateInput = {
   formaPagamento?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   vendaId?: Prisma.SortOrder
+  recebimentoId?: Prisma.SortOrder
   administradorId?: Prisma.SortOrder
 }
 
@@ -450,6 +479,7 @@ export type MovimentacaoCaixaMinOrderByAggregateInput = {
   formaPagamento?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   vendaId?: Prisma.SortOrder
+  recebimentoId?: Prisma.SortOrder
   administradorId?: Prisma.SortOrder
 }
 
@@ -545,6 +575,48 @@ export type EnumTipoMovimentacaoCaixaFieldUpdateOperationsInput = {
   set?: $Enums.TipoMovimentacaoCaixa
 }
 
+export type MovimentacaoCaixaCreateNestedManyWithoutRecebimentoInput = {
+  create?: Prisma.XOR<Prisma.MovimentacaoCaixaCreateWithoutRecebimentoInput, Prisma.MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput> | Prisma.MovimentacaoCaixaCreateWithoutRecebimentoInput[] | Prisma.MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput[]
+  connectOrCreate?: Prisma.MovimentacaoCaixaCreateOrConnectWithoutRecebimentoInput | Prisma.MovimentacaoCaixaCreateOrConnectWithoutRecebimentoInput[]
+  createMany?: Prisma.MovimentacaoCaixaCreateManyRecebimentoInputEnvelope
+  connect?: Prisma.MovimentacaoCaixaWhereUniqueInput | Prisma.MovimentacaoCaixaWhereUniqueInput[]
+}
+
+export type MovimentacaoCaixaUncheckedCreateNestedManyWithoutRecebimentoInput = {
+  create?: Prisma.XOR<Prisma.MovimentacaoCaixaCreateWithoutRecebimentoInput, Prisma.MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput> | Prisma.MovimentacaoCaixaCreateWithoutRecebimentoInput[] | Prisma.MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput[]
+  connectOrCreate?: Prisma.MovimentacaoCaixaCreateOrConnectWithoutRecebimentoInput | Prisma.MovimentacaoCaixaCreateOrConnectWithoutRecebimentoInput[]
+  createMany?: Prisma.MovimentacaoCaixaCreateManyRecebimentoInputEnvelope
+  connect?: Prisma.MovimentacaoCaixaWhereUniqueInput | Prisma.MovimentacaoCaixaWhereUniqueInput[]
+}
+
+export type MovimentacaoCaixaUpdateManyWithoutRecebimentoNestedInput = {
+  create?: Prisma.XOR<Prisma.MovimentacaoCaixaCreateWithoutRecebimentoInput, Prisma.MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput> | Prisma.MovimentacaoCaixaCreateWithoutRecebimentoInput[] | Prisma.MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput[]
+  connectOrCreate?: Prisma.MovimentacaoCaixaCreateOrConnectWithoutRecebimentoInput | Prisma.MovimentacaoCaixaCreateOrConnectWithoutRecebimentoInput[]
+  upsert?: Prisma.MovimentacaoCaixaUpsertWithWhereUniqueWithoutRecebimentoInput | Prisma.MovimentacaoCaixaUpsertWithWhereUniqueWithoutRecebimentoInput[]
+  createMany?: Prisma.MovimentacaoCaixaCreateManyRecebimentoInputEnvelope
+  set?: Prisma.MovimentacaoCaixaWhereUniqueInput | Prisma.MovimentacaoCaixaWhereUniqueInput[]
+  disconnect?: Prisma.MovimentacaoCaixaWhereUniqueInput | Prisma.MovimentacaoCaixaWhereUniqueInput[]
+  delete?: Prisma.MovimentacaoCaixaWhereUniqueInput | Prisma.MovimentacaoCaixaWhereUniqueInput[]
+  connect?: Prisma.MovimentacaoCaixaWhereUniqueInput | Prisma.MovimentacaoCaixaWhereUniqueInput[]
+  update?: Prisma.MovimentacaoCaixaUpdateWithWhereUniqueWithoutRecebimentoInput | Prisma.MovimentacaoCaixaUpdateWithWhereUniqueWithoutRecebimentoInput[]
+  updateMany?: Prisma.MovimentacaoCaixaUpdateManyWithWhereWithoutRecebimentoInput | Prisma.MovimentacaoCaixaUpdateManyWithWhereWithoutRecebimentoInput[]
+  deleteMany?: Prisma.MovimentacaoCaixaScalarWhereInput | Prisma.MovimentacaoCaixaScalarWhereInput[]
+}
+
+export type MovimentacaoCaixaUncheckedUpdateManyWithoutRecebimentoNestedInput = {
+  create?: Prisma.XOR<Prisma.MovimentacaoCaixaCreateWithoutRecebimentoInput, Prisma.MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput> | Prisma.MovimentacaoCaixaCreateWithoutRecebimentoInput[] | Prisma.MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput[]
+  connectOrCreate?: Prisma.MovimentacaoCaixaCreateOrConnectWithoutRecebimentoInput | Prisma.MovimentacaoCaixaCreateOrConnectWithoutRecebimentoInput[]
+  upsert?: Prisma.MovimentacaoCaixaUpsertWithWhereUniqueWithoutRecebimentoInput | Prisma.MovimentacaoCaixaUpsertWithWhereUniqueWithoutRecebimentoInput[]
+  createMany?: Prisma.MovimentacaoCaixaCreateManyRecebimentoInputEnvelope
+  set?: Prisma.MovimentacaoCaixaWhereUniqueInput | Prisma.MovimentacaoCaixaWhereUniqueInput[]
+  disconnect?: Prisma.MovimentacaoCaixaWhereUniqueInput | Prisma.MovimentacaoCaixaWhereUniqueInput[]
+  delete?: Prisma.MovimentacaoCaixaWhereUniqueInput | Prisma.MovimentacaoCaixaWhereUniqueInput[]
+  connect?: Prisma.MovimentacaoCaixaWhereUniqueInput | Prisma.MovimentacaoCaixaWhereUniqueInput[]
+  update?: Prisma.MovimentacaoCaixaUpdateWithWhereUniqueWithoutRecebimentoInput | Prisma.MovimentacaoCaixaUpdateWithWhereUniqueWithoutRecebimentoInput[]
+  updateMany?: Prisma.MovimentacaoCaixaUpdateManyWithWhereWithoutRecebimentoInput | Prisma.MovimentacaoCaixaUpdateManyWithWhereWithoutRecebimentoInput[]
+  deleteMany?: Prisma.MovimentacaoCaixaScalarWhereInput | Prisma.MovimentacaoCaixaScalarWhereInput[]
+}
+
 export type MovimentacaoCaixaCreateWithoutAdministradorInput = {
   id?: string
   chaveOperacao?: string
@@ -554,6 +626,7 @@ export type MovimentacaoCaixaCreateWithoutAdministradorInput = {
   formaPagamento: $Enums.FormaPagamento
   criadoEm?: Date | string
   venda?: Prisma.VendaCreateNestedOneWithoutMovimentacoesCaixaInput
+  recebimento?: Prisma.RecebimentoContaCreateNestedOneWithoutMovimentacoesCaixaInput
 }
 
 export type MovimentacaoCaixaUncheckedCreateWithoutAdministradorInput = {
@@ -565,6 +638,7 @@ export type MovimentacaoCaixaUncheckedCreateWithoutAdministradorInput = {
   formaPagamento: $Enums.FormaPagamento
   criadoEm?: Date | string
   vendaId?: string | null
+  recebimentoId?: string | null
 }
 
 export type MovimentacaoCaixaCreateOrConnectWithoutAdministradorInput = {
@@ -605,6 +679,7 @@ export type MovimentacaoCaixaScalarWhereInput = {
   formaPagamento?: Prisma.EnumFormaPagamentoFilter<"MovimentacaoCaixa"> | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFilter<"MovimentacaoCaixa"> | Date | string
   vendaId?: Prisma.UuidNullableFilter<"MovimentacaoCaixa"> | string | null
+  recebimentoId?: Prisma.UuidNullableFilter<"MovimentacaoCaixa"> | string | null
   administradorId?: Prisma.UuidFilter<"MovimentacaoCaixa"> | string
 }
 
@@ -616,6 +691,7 @@ export type MovimentacaoCaixaCreateWithoutVendaInput = {
   valor: runtime.Decimal | runtime.DecimalJsLike | number | string
   formaPagamento: $Enums.FormaPagamento
   criadoEm?: Date | string
+  recebimento?: Prisma.RecebimentoContaCreateNestedOneWithoutMovimentacoesCaixaInput
   administrador: Prisma.AdministradorCreateNestedOneWithoutMovimentacoesCaixaInput
 }
 
@@ -627,6 +703,7 @@ export type MovimentacaoCaixaUncheckedCreateWithoutVendaInput = {
   valor: runtime.Decimal | runtime.DecimalJsLike | number | string
   formaPagamento: $Enums.FormaPagamento
   criadoEm?: Date | string
+  recebimentoId?: string | null
   administradorId: string
 }
 
@@ -656,6 +733,56 @@ export type MovimentacaoCaixaUpdateManyWithWhereWithoutVendaInput = {
   data: Prisma.XOR<Prisma.MovimentacaoCaixaUpdateManyMutationInput, Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutVendaInput>
 }
 
+export type MovimentacaoCaixaCreateWithoutRecebimentoInput = {
+  id?: string
+  chaveOperacao?: string
+  tipo: $Enums.TipoMovimentacaoCaixa
+  descricao: string
+  valor: runtime.Decimal | runtime.DecimalJsLike | number | string
+  formaPagamento: $Enums.FormaPagamento
+  criadoEm?: Date | string
+  venda?: Prisma.VendaCreateNestedOneWithoutMovimentacoesCaixaInput
+  administrador: Prisma.AdministradorCreateNestedOneWithoutMovimentacoesCaixaInput
+}
+
+export type MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput = {
+  id?: string
+  chaveOperacao?: string
+  tipo: $Enums.TipoMovimentacaoCaixa
+  descricao: string
+  valor: runtime.Decimal | runtime.DecimalJsLike | number | string
+  formaPagamento: $Enums.FormaPagamento
+  criadoEm?: Date | string
+  vendaId?: string | null
+  administradorId: string
+}
+
+export type MovimentacaoCaixaCreateOrConnectWithoutRecebimentoInput = {
+  where: Prisma.MovimentacaoCaixaWhereUniqueInput
+  create: Prisma.XOR<Prisma.MovimentacaoCaixaCreateWithoutRecebimentoInput, Prisma.MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput>
+}
+
+export type MovimentacaoCaixaCreateManyRecebimentoInputEnvelope = {
+  data: Prisma.MovimentacaoCaixaCreateManyRecebimentoInput | Prisma.MovimentacaoCaixaCreateManyRecebimentoInput[]
+  skipDuplicates?: boolean
+}
+
+export type MovimentacaoCaixaUpsertWithWhereUniqueWithoutRecebimentoInput = {
+  where: Prisma.MovimentacaoCaixaWhereUniqueInput
+  update: Prisma.XOR<Prisma.MovimentacaoCaixaUpdateWithoutRecebimentoInput, Prisma.MovimentacaoCaixaUncheckedUpdateWithoutRecebimentoInput>
+  create: Prisma.XOR<Prisma.MovimentacaoCaixaCreateWithoutRecebimentoInput, Prisma.MovimentacaoCaixaUncheckedCreateWithoutRecebimentoInput>
+}
+
+export type MovimentacaoCaixaUpdateWithWhereUniqueWithoutRecebimentoInput = {
+  where: Prisma.MovimentacaoCaixaWhereUniqueInput
+  data: Prisma.XOR<Prisma.MovimentacaoCaixaUpdateWithoutRecebimentoInput, Prisma.MovimentacaoCaixaUncheckedUpdateWithoutRecebimentoInput>
+}
+
+export type MovimentacaoCaixaUpdateManyWithWhereWithoutRecebimentoInput = {
+  where: Prisma.MovimentacaoCaixaScalarWhereInput
+  data: Prisma.XOR<Prisma.MovimentacaoCaixaUpdateManyMutationInput, Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutRecebimentoInput>
+}
+
 export type MovimentacaoCaixaCreateManyAdministradorInput = {
   id?: string
   chaveOperacao?: string
@@ -665,6 +792,7 @@ export type MovimentacaoCaixaCreateManyAdministradorInput = {
   formaPagamento: $Enums.FormaPagamento
   criadoEm?: Date | string
   vendaId?: string | null
+  recebimentoId?: string | null
 }
 
 export type MovimentacaoCaixaUpdateWithoutAdministradorInput = {
@@ -676,6 +804,7 @@ export type MovimentacaoCaixaUpdateWithoutAdministradorInput = {
   formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   venda?: Prisma.VendaUpdateOneWithoutMovimentacoesCaixaNestedInput
+  recebimento?: Prisma.RecebimentoContaUpdateOneWithoutMovimentacoesCaixaNestedInput
 }
 
 export type MovimentacaoCaixaUncheckedUpdateWithoutAdministradorInput = {
@@ -687,6 +816,7 @@ export type MovimentacaoCaixaUncheckedUpdateWithoutAdministradorInput = {
   formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recebimentoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MovimentacaoCaixaUncheckedUpdateManyWithoutAdministradorInput = {
@@ -698,6 +828,7 @@ export type MovimentacaoCaixaUncheckedUpdateManyWithoutAdministradorInput = {
   formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recebimentoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type MovimentacaoCaixaCreateManyVendaInput = {
@@ -708,6 +839,7 @@ export type MovimentacaoCaixaCreateManyVendaInput = {
   valor: runtime.Decimal | runtime.DecimalJsLike | number | string
   formaPagamento: $Enums.FormaPagamento
   criadoEm?: Date | string
+  recebimentoId?: string | null
   administradorId: string
 }
 
@@ -719,6 +851,7 @@ export type MovimentacaoCaixaUpdateWithoutVendaInput = {
   valor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recebimento?: Prisma.RecebimentoContaUpdateOneWithoutMovimentacoesCaixaNestedInput
   administrador?: Prisma.AdministradorUpdateOneRequiredWithoutMovimentacoesCaixaNestedInput
 }
 
@@ -730,6 +863,7 @@ export type MovimentacaoCaixaUncheckedUpdateWithoutVendaInput = {
   valor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recebimentoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   administradorId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -741,6 +875,55 @@ export type MovimentacaoCaixaUncheckedUpdateManyWithoutVendaInput = {
   valor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  recebimentoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  administradorId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type MovimentacaoCaixaCreateManyRecebimentoInput = {
+  id?: string
+  chaveOperacao?: string
+  tipo: $Enums.TipoMovimentacaoCaixa
+  descricao: string
+  valor: runtime.Decimal | runtime.DecimalJsLike | number | string
+  formaPagamento: $Enums.FormaPagamento
+  criadoEm?: Date | string
+  vendaId?: string | null
+  administradorId: string
+}
+
+export type MovimentacaoCaixaUpdateWithoutRecebimentoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  chaveOperacao?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo?: Prisma.EnumTipoMovimentacaoCaixaFieldUpdateOperationsInput | $Enums.TipoMovimentacaoCaixa
+  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  valor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  venda?: Prisma.VendaUpdateOneWithoutMovimentacoesCaixaNestedInput
+  administrador?: Prisma.AdministradorUpdateOneRequiredWithoutMovimentacoesCaixaNestedInput
+}
+
+export type MovimentacaoCaixaUncheckedUpdateWithoutRecebimentoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  chaveOperacao?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo?: Prisma.EnumTipoMovimentacaoCaixaFieldUpdateOperationsInput | $Enums.TipoMovimentacaoCaixa
+  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  valor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vendaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  administradorId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type MovimentacaoCaixaUncheckedUpdateManyWithoutRecebimentoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  chaveOperacao?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo?: Prisma.EnumTipoMovimentacaoCaixaFieldUpdateOperationsInput | $Enums.TipoMovimentacaoCaixa
+  descricao?: Prisma.StringFieldUpdateOperationsInput | string
+  valor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  formaPagamento?: Prisma.EnumFormaPagamentoFieldUpdateOperationsInput | $Enums.FormaPagamento
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vendaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   administradorId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -755,8 +938,10 @@ export type MovimentacaoCaixaSelect<ExtArgs extends runtime.Types.Extensions.Int
   formaPagamento?: boolean
   criadoEm?: boolean
   vendaId?: boolean
+  recebimentoId?: boolean
   administradorId?: boolean
   venda?: boolean | Prisma.MovimentacaoCaixa$vendaArgs<ExtArgs>
+  recebimento?: boolean | Prisma.MovimentacaoCaixa$recebimentoArgs<ExtArgs>
   administrador?: boolean | Prisma.AdministradorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["movimentacaoCaixa"]>
 
@@ -769,8 +954,10 @@ export type MovimentacaoCaixaSelectCreateManyAndReturn<ExtArgs extends runtime.T
   formaPagamento?: boolean
   criadoEm?: boolean
   vendaId?: boolean
+  recebimentoId?: boolean
   administradorId?: boolean
   venda?: boolean | Prisma.MovimentacaoCaixa$vendaArgs<ExtArgs>
+  recebimento?: boolean | Prisma.MovimentacaoCaixa$recebimentoArgs<ExtArgs>
   administrador?: boolean | Prisma.AdministradorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["movimentacaoCaixa"]>
 
@@ -783,8 +970,10 @@ export type MovimentacaoCaixaSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   formaPagamento?: boolean
   criadoEm?: boolean
   vendaId?: boolean
+  recebimentoId?: boolean
   administradorId?: boolean
   venda?: boolean | Prisma.MovimentacaoCaixa$vendaArgs<ExtArgs>
+  recebimento?: boolean | Prisma.MovimentacaoCaixa$recebimentoArgs<ExtArgs>
   administrador?: boolean | Prisma.AdministradorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["movimentacaoCaixa"]>
 
@@ -797,20 +986,24 @@ export type MovimentacaoCaixaSelectScalar = {
   formaPagamento?: boolean
   criadoEm?: boolean
   vendaId?: boolean
+  recebimentoId?: boolean
   administradorId?: boolean
 }
 
-export type MovimentacaoCaixaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "chaveOperacao" | "tipo" | "descricao" | "valor" | "formaPagamento" | "criadoEm" | "vendaId" | "administradorId", ExtArgs["result"]["movimentacaoCaixa"]>
+export type MovimentacaoCaixaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "chaveOperacao" | "tipo" | "descricao" | "valor" | "formaPagamento" | "criadoEm" | "vendaId" | "recebimentoId" | "administradorId", ExtArgs["result"]["movimentacaoCaixa"]>
 export type MovimentacaoCaixaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   venda?: boolean | Prisma.MovimentacaoCaixa$vendaArgs<ExtArgs>
+  recebimento?: boolean | Prisma.MovimentacaoCaixa$recebimentoArgs<ExtArgs>
   administrador?: boolean | Prisma.AdministradorDefaultArgs<ExtArgs>
 }
 export type MovimentacaoCaixaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   venda?: boolean | Prisma.MovimentacaoCaixa$vendaArgs<ExtArgs>
+  recebimento?: boolean | Prisma.MovimentacaoCaixa$recebimentoArgs<ExtArgs>
   administrador?: boolean | Prisma.AdministradorDefaultArgs<ExtArgs>
 }
 export type MovimentacaoCaixaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   venda?: boolean | Prisma.MovimentacaoCaixa$vendaArgs<ExtArgs>
+  recebimento?: boolean | Prisma.MovimentacaoCaixa$recebimentoArgs<ExtArgs>
   administrador?: boolean | Prisma.AdministradorDefaultArgs<ExtArgs>
 }
 
@@ -818,6 +1011,7 @@ export type $MovimentacaoCaixaPayload<ExtArgs extends runtime.Types.Extensions.I
   name: "MovimentacaoCaixa"
   objects: {
     venda: Prisma.$VendaPayload<ExtArgs> | null
+    recebimento: Prisma.$RecebimentoContaPayload<ExtArgs> | null
     administrador: Prisma.$AdministradorPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -829,6 +1023,7 @@ export type $MovimentacaoCaixaPayload<ExtArgs extends runtime.Types.Extensions.I
     formaPagamento: $Enums.FormaPagamento
     criadoEm: Date
     vendaId: string | null
+    recebimentoId: string | null
     administradorId: string
   }, ExtArgs["result"]["movimentacaoCaixa"]>
   composites: {}
@@ -1225,6 +1420,7 @@ readonly fields: MovimentacaoCaixaFieldRefs;
 export interface Prisma__MovimentacaoCaixaClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   venda<T extends Prisma.MovimentacaoCaixa$vendaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MovimentacaoCaixa$vendaArgs<ExtArgs>>): Prisma.Prisma__VendaClient<runtime.Types.Result.GetResult<Prisma.$VendaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  recebimento<T extends Prisma.MovimentacaoCaixa$recebimentoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MovimentacaoCaixa$recebimentoArgs<ExtArgs>>): Prisma.Prisma__RecebimentoContaClient<runtime.Types.Result.GetResult<Prisma.$RecebimentoContaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   administrador<T extends Prisma.AdministradorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdministradorDefaultArgs<ExtArgs>>): Prisma.Prisma__AdministradorClient<runtime.Types.Result.GetResult<Prisma.$AdministradorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1263,6 +1459,7 @@ export interface MovimentacaoCaixaFieldRefs {
   readonly formaPagamento: Prisma.FieldRef<"MovimentacaoCaixa", 'FormaPagamento'>
   readonly criadoEm: Prisma.FieldRef<"MovimentacaoCaixa", 'DateTime'>
   readonly vendaId: Prisma.FieldRef<"MovimentacaoCaixa", 'String'>
+  readonly recebimentoId: Prisma.FieldRef<"MovimentacaoCaixa", 'String'>
   readonly administradorId: Prisma.FieldRef<"MovimentacaoCaixa", 'String'>
 }
     
@@ -1681,6 +1878,25 @@ export type MovimentacaoCaixa$vendaArgs<ExtArgs extends runtime.Types.Extensions
    */
   include?: Prisma.VendaInclude<ExtArgs> | null
   where?: Prisma.VendaWhereInput
+}
+
+/**
+ * MovimentacaoCaixa.recebimento
+ */
+export type MovimentacaoCaixa$recebimentoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecebimentoConta
+   */
+  select?: Prisma.RecebimentoContaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RecebimentoConta
+   */
+  omit?: Prisma.RecebimentoContaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecebimentoContaInclude<ExtArgs> | null
+  where?: Prisma.RecebimentoContaWhereInput
 }
 
 /**

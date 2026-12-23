@@ -1,15 +1,11 @@
 import { z } from 'zod';
-
 import { prisma } from '../../database/prisma.js';
 
-import type {
-  Prisma,
-} from '../../generated/prisma/client.js';
-
+import { Prisma } from '../../generated/prisma/client.js';
 import type {
   ListarVendasInput,
+  ResumoFinanceiroInput,
 } from './vendas.schema.js';
-
 /* Campos resumidos */
 
 const vendaSelect = {
@@ -41,10 +37,9 @@ type VendaResumo = Prisma.VendaGetPayload<{
   select: typeof vendaSelect;
 }>;
 
-/* Adaptar resumo */
+/* Adaptar venda */
 
 function adaptarVenda(venda: VendaResumo) {
-
   const { _count, ...dados } = venda;
 
   return {
@@ -56,7 +51,6 @@ function adaptarVenda(venda: VendaResumo) {
 
     totalItens: _count.itens,
   };
-
 }
 
 /* Listar vendas */
@@ -64,7 +58,6 @@ function adaptarVenda(venda: VendaResumo) {
 export async function listarVendas(
   filtros: ListarVendasInput,
 ) {
-
   const {
     busca,
     status,
@@ -80,14 +73,9 @@ export async function listarVendas(
   /* Pesquisa */
 
   if (busca) {
-
-    const termo = busca.replace(
-      /[\\%_]/g,
-      '\\$&',
-    );
+    const termo = busca.replace(/[\\%_]/g, '\\$&');
 
     where.OR = [
-
       {
         clienteNome: {
           contains: termo,
@@ -115,20 +103,16 @@ export async function listarVendas(
           },
         },
       },
-
     ];
 
     const identificador = z.uuid().safeParse(busca);
 
     if (identificador.success) {
-
       where.OR.push(
         { id: identificador.data },
         { chaveOperacao: identificador.data },
       );
-
     }
-
   }
 
   if (status) {
@@ -140,48 +124,34 @@ export async function listarVendas(
   }
 
   if (inicio || fim) {
-
     where.vendidoEm = {
       ...(inicio ? { gte: new Date(inicio) } : {}),
       ...(fim ? { lt: new Date(fim) } : {}),
     };
-
   }
 
   /* Paginação */
 
-  const [vendas, total] = await prisma.$transaction(
+  const [vendas, total] = await prisma.$transaction([
+    prisma.venda.findMany({
+      where,
 
-    [
+      skip: (pagina - 1) * limite,
+      take: limite,
 
-      prisma.venda.findMany({
+      orderBy: [
+        { vendidoEm: 'desc' },
+        { id: 'desc' },
+      ],
 
-        where,
+      select: vendaSelect,
+    }),
 
-        skip: (pagina - 1) * limite,
+    prisma.venda.count({ where }),
 
-        take: limite,
-
-        orderBy: [
-          { vendidoEm: 'desc' },
-          { id: 'desc' },
-        ],
-
-        select: vendaSelect,
-
-      }),
-
-      prisma.venda.count({
-        where,
-      }),
-
-    ],
-
-    {
-      isolationLevel: 'RepeatableRead',
-    },
-
-  );
+  ], {
+    isolationLevel: 'RepeatableRead',
+  });
 
   return {
     dados: vendas.map(adaptarVenda),
@@ -193,27 +163,48 @@ export async function listarVendas(
       totalPaginas: Math.ceil(total / limite),
     },
   };
-
 }
 
 /* Consultar detalhes da venda */
 
-export async function buscarVendaPorId(
-  id: string,
-) {
-
+export async function buscarVendaPorId(id: string) {
   const venda = await prisma.venda.findUnique({
-
-    where: {
-      id,
-    },
+    where: { id },
 
     select: {
-
       ...vendaSelect,
 
-      itens: {
+      /* Conta a receber */
 
+      contaReceber: {
+        select: {
+          id: true,
+          valorRecebido: true,
+          status: true,
+        },
+      },
+
+      /* Movimentações de vendas à vista */
+
+      movimentacoesCaixa: {
+        where: {
+          tipo: {
+            in: [
+              'entrada_venda',
+              'estorno_venda',
+            ],
+          },
+        },
+
+        select: {
+          tipo: true,
+          criadoEm: true,
+        },
+      },
+
+      /* Produtos vendidos */
+
+      itens: {
         orderBy: [
           { nomePerfume: 'asc' },
           { id: 'asc' },
@@ -230,21 +221,97 @@ export async function buscarVendaPorId(
           custoUnitario: true,
           subtotal: true,
         },
-
       },
     },
-
   });
 
   if (!venda) {
     return null;
   }
 
-  const { itens, ...resumo } = venda;
+  const {
+    itens,
+    movimentacoesCaixa,
+    contaReceber,
+    ...resumo
+  } = venda;
+
+  /* Verificar se todos os produtos possuem custo */
+
+  const custoCompleto =
+    itens.length > 0 &&
+    itens.every(
+      (item) => item.custoUnitario !== null,
+    );
+
+  /* Calcular custo total dos produtos */
+
+  const custoTotal = custoCompleto
+    ? itens.reduce(
+        (total, item) =>
+          total.plus(
+            item.custoUnitario?.mul(item.quantidade) ?? 0,
+          ),
+        new Prisma.Decimal(0),
+      )
+    : null;
+
+  /* Calcular lucro bruto */
+
+  const lucroBruto =
+    venda.status !== 'cancelada' &&
+    custoTotal !== null
+      ? venda.total.minus(custoTotal)
+      : null;
+
+  /* Calcular margem bruta */
+
+  const margemBruta =
+    lucroBruto !== null &&
+    venda.total.gt(0)
+      ? lucroBruto.div(venda.total).mul(100)
+      : null;
+
+  /* Retornar detalhes */
 
   return {
-
     ...adaptarVenda(resumo),
+
+    /* Resultado financeiro */
+
+    custoTotal:
+      custoTotal?.toFixed(2) ?? null,
+
+    lucroBruto:
+      lucroBruto?.toFixed(2) ?? null,
+
+    margemBruta:
+      margemBruta?.toFixed(2) ?? null,
+
+    /* Dados da venda a prazo */
+
+    contaReceber: contaReceber
+      ? {
+          id: contaReceber.id,
+
+          valorRecebido:
+            contaReceber.valorRecebido.toFixed(2),
+
+          status: contaReceber.status,
+        }
+      : null,
+
+    /* Controle financeiro das vendas à vista */
+
+    entradaCaixa: movimentacoesCaixa.some(
+      (item) => item.tipo === 'entrada_venda',
+    ),
+
+    estornadoEm: movimentacoesCaixa.find(
+      (item) => item.tipo === 'estorno_venda',
+    )?.criadoEm ?? null,
+
+    /* Produtos vendidos */
 
     itens: itens.map((item) => ({
       ...item,
@@ -258,7 +325,98 @@ export async function buscarVendaPorId(
       subtotal:
         item.subtotal.toFixed(2),
     })),
-
   };
+}
+interface ResumoFinanceiroConsulta {
+  totalVendas: number;
+  vendasSemCusto: number;
+  faturamento: Prisma.Decimal;
+  custoTotal: Prisma.Decimal;
+}
 
+/* Consultar resumo financeiro */
+
+export async function buscarResumoFinanceiro(
+  filtros: ResumoFinanceiroInput,
+) {
+  const [resumo] = await prisma.$queryRaw<
+    ResumoFinanceiroConsulta[]
+  >`
+    WITH custos AS (
+      SELECT
+        v.id,
+        v.total,
+
+        COALESCE(
+          SUM(i."custoUnitario" * i.quantidade),
+          0
+        ) AS custo,
+
+        (
+          COUNT(i.id) > 0
+          AND COUNT(i.id) = COUNT(i."custoUnitario")
+        ) AS completo
+
+      FROM vendas v
+
+      LEFT JOIN itens_venda i
+        ON i."vendaId" = v.id
+
+      WHERE v.status = 'registrada'
+        AND v."vendidoEm" >= ${filtros.inicio}::timestamptz
+        AND v."vendidoEm" < ${filtros.fim}::timestamptz
+
+      GROUP BY v.id, v.total
+    )
+
+    SELECT
+      COUNT(*)::int AS "totalVendas",
+
+      (
+        COUNT(*) FILTER (WHERE NOT completo)
+      )::int AS "vendasSemCusto",
+
+      COALESCE(SUM(total), 0) AS faturamento,
+
+      COALESCE(SUM(custo), 0) AS "custoTotal"
+
+    FROM custos
+  `;
+
+  if (!resumo) {
+    throw new Error(
+      'Não foi possível calcular o resumo financeiro.',
+    );
+  }
+
+  const custoCompleto = resumo.vendasSemCusto === 0;
+
+  const custoTotal = custoCompleto
+    ? resumo.custoTotal
+    : null;
+
+  const lucroBruto = custoTotal !== null
+    ? resumo.faturamento.minus(custoTotal)
+    : null;
+
+  const margemBruta =
+    lucroBruto !== null && resumo.faturamento.gt(0)
+      ? lucroBruto
+          .div(resumo.faturamento)
+          .mul(100)
+      : null;
+
+  return {
+    totalVendas: resumo.totalVendas,
+
+    vendasSemCusto: resumo.vendasSemCusto,
+
+    faturamento: resumo.faturamento.toFixed(2),
+
+    custoTotal: custoTotal?.toFixed(2) ?? null,
+
+    lucroBruto: lucroBruto?.toFixed(2) ?? null,
+
+    margemBruta: margemBruta?.toFixed(2) ?? null,
+  };
 }

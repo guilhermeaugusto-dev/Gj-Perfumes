@@ -395,6 +395,23 @@ export type EnumTipoMovimentacaoCaixaWithAggregatesFilter<$PrismaModel = never> 
   _max?: Prisma.NestedEnumTipoMovimentacaoCaixaFilter<$PrismaModel>
 }
 
+export type EnumStatusContaReceberFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusContaReceber | Prisma.EnumStatusContaReceberFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusContaReceber[] | Prisma.ListEnumStatusContaReceberFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusContaReceber[] | Prisma.ListEnumStatusContaReceberFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusContaReceberFilter<$PrismaModel> | $Enums.StatusContaReceber
+}
+
+export type EnumStatusContaReceberWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusContaReceber | Prisma.EnumStatusContaReceberFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusContaReceber[] | Prisma.ListEnumStatusContaReceberFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusContaReceber[] | Prisma.ListEnumStatusContaReceberFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusContaReceberWithAggregatesFilter<$PrismaModel> | $Enums.StatusContaReceber
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusContaReceberFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusContaReceberFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -783,6 +800,23 @@ export type NestedEnumTipoMovimentacaoCaixaWithAggregatesFilter<$PrismaModel = n
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumTipoMovimentacaoCaixaFilter<$PrismaModel>
   _max?: Prisma.NestedEnumTipoMovimentacaoCaixaFilter<$PrismaModel>
+}
+
+export type NestedEnumStatusContaReceberFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusContaReceber | Prisma.EnumStatusContaReceberFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusContaReceber[] | Prisma.ListEnumStatusContaReceberFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusContaReceber[] | Prisma.ListEnumStatusContaReceberFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusContaReceberFilter<$PrismaModel> | $Enums.StatusContaReceber
+}
+
+export type NestedEnumStatusContaReceberWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusContaReceber | Prisma.EnumStatusContaReceberFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusContaReceber[] | Prisma.ListEnumStatusContaReceberFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StatusContaReceber[] | Prisma.ListEnumStatusContaReceberFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStatusContaReceberWithAggregatesFilter<$PrismaModel> | $Enums.StatusContaReceber
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusContaReceberFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusContaReceberFilter<$PrismaModel>
 }
 
 

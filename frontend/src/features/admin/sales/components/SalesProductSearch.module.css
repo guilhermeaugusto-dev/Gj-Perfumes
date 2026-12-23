@@ -80,3 +80,145 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+.installments {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #ded6ca;
+  border-radius: 8px;
+  background: #fcfaf7;
+}
+
+.installments legend {
+  padding: 0 8px;
+  font-weight: 600;
+  color: #492819;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.fields input,
+.fields select,
+.parcel input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #d8cebf;
+  border-radius: 6px;
+  font: inherit;
+  color: #492819;
+  box-sizing: border-box;
+}
+
+.fields input:focus,
+.fields select:focus,
+.parcel input:focus {
+  outline: 2px solid #c8a16a;
+  outline-offset: 1px;
+}
+
+.balance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding: 16px 0;
+  border-top: 1px solid #ded6ca;
+}
+
+.balance strong {
+  color: #56703b;
+  font-size: 1.2rem;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.previewHeader h4 {
+  margin: 0;
+  color: #492819;
+  font-size: 0.95rem;
+}
+
+.parcel {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) minmax(135px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e5dfd6;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.parcel strong {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.firstDate {
+  padding: 10px 12px;
+}
+
+.resetButton {
+  border: none;
+  background: transparent;
+  color: #97703c;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.resetButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.error {
+  color: #a13e30;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .installments {
+    padding: 14px;
+  }
+
+  .parcel {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .parcel strong {
+    grid-column: 1 / -1;
+  }
+}

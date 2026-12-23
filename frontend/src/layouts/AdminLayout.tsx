@@ -16,6 +16,7 @@ import {
   LogOut,
   UserRound,
   History,
+  HandCoins,
   Trash2,
   ShoppingBag,
   Wallet,
@@ -51,6 +52,12 @@ const navigation = [
     icon: History,
     end: true,
   },
+  {
+  label: 'Contas a receber',
+  path: '/admin/recebimentos',
+  icon: HandCoins,
+  end: false,
+},
   {
   label: 'Lixeira',
   path: '/admin/lixeira',

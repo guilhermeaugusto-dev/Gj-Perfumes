@@ -2,6 +2,8 @@ import { prisma } from '../../database/prisma.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { AppError } from '../../errors/AppError.js';
 
+import { gerarPlanoPrazo } from './vendas-parcelas.service.js';
+
 import type {
   RegistrarVendaInput,
   BuscarProdutosVendaInput,
@@ -9,7 +11,7 @@ import type {
 
 const MAX_TENTATIVAS = 3;
 
-/* Campos retornados pela venda */
+/* Campos retornados */
 
 const vendaSelect = {
   id: true,
@@ -22,6 +24,43 @@ const vendaSelect = {
   total: true,
   vendidoEm: true,
   administradorId: true,
+
+  contaReceber: {
+    select: {
+      id: true,
+      vencimento: true,
+      valorEntrada: true,
+
+      _count: {
+        select: {
+          parcelas: true,
+        },
+      },
+
+      parcelas: {
+        orderBy: {
+          numero: 'asc',
+        },
+
+        select: {
+          numero: true,
+          vencimentoOriginal: true,
+        },
+      },
+
+      recebimentos: {
+        where: {
+          parcelaId: null,
+        },
+
+        select: {
+          formaPagamento: true,
+        },
+
+        take: 1,
+      },
+    },
+  },
 
   itens: {
     select: {
@@ -40,14 +79,31 @@ type VendaRegistrada = Prisma.VendaGetPayload<{
   select: typeof vendaSelect;
 }>;
 
-/* Serializar valores monetários */
+/* Serializar venda */
 
 function serializarVenda(venda: VendaRegistrada) {
   return {
     ...venda,
+
     totalBruto: venda.totalBruto.toFixed(2),
     desconto: venda.desconto.toFixed(2),
     total: venda.total.toFixed(2),
+
+    contaReceber: venda.contaReceber
+      ? {
+          id: venda.contaReceber.id,
+
+          vencimento: venda.contaReceber.vencimento
+            .toISOString()
+            .slice(0, 10),
+
+          valorEntrada:
+            venda.contaReceber.valorEntrada.toFixed(2),
+
+          quantidadeParcelas:
+            venda.contaReceber._count.parcelas,
+        }
+      : null,
 
     itens: venda.itens.map((item) => ({
       ...item,
@@ -57,7 +113,76 @@ function serializarVenda(venda: VendaRegistrada) {
   };
 }
 
-/* Verificar reenvio de venda */
+/* Comparar parcelamento */
+
+function mesmoPlanoPrazo(
+  venda: VendaRegistrada,
+  dados: RegistrarVendaInput,
+): boolean {
+  const conta = venda.contaReceber;
+
+  if (dados.formaPagamento !== 'fiado') {
+    return conta === null;
+  }
+
+  if (!conta) {
+    return false;
+  }
+
+  const mesmoPlano =
+    conta.vencimento.toISOString().slice(0, 10) ===
+      dados.vencimento &&
+
+    conta.valorEntrada.eq(
+      dados.valorEntrada.toFixed(2),
+    ) &&
+
+    conta._count.parcelas ===
+      (dados.quantidadeParcelas ?? 1) &&
+
+    conta.recebimentos[0]?.formaPagamento ===
+      dados.formaPagamentoEntrada;
+
+  if (!mesmoPlano) {
+    return false;
+  }
+
+  const plano = gerarPlanoPrazo(venda.total, dados);
+
+  if (!plano) {
+    return false;
+  }
+
+  if (conta.parcelas.length !== plano.parcelas.length) {
+    return false;
+  }
+
+  return conta.parcelas.every((parcela, indice) => {
+    const esperada = plano.parcelas[indice];
+
+    if (!esperada || parcela.numero !== esperada.numero) {
+      return false;
+    }
+
+    /* Compatibilidade com vendas antigas */
+
+    if (!parcela.vencimentoOriginal) {
+      return dados.vencimentosParcelas === undefined;
+    }
+
+    return (
+      parcela.vencimentoOriginal
+        .toISOString()
+        .slice(0, 10) ===
+
+      esperada.vencimento
+        .toISOString()
+        .slice(0, 10)
+    );
+  });
+}
+
+/* Verificar duplicação */
 
 function mesmaVenda(
   venda: VendaRegistrada,
@@ -68,6 +193,7 @@ function mesmaVenda(
     venda.administradorId === administradorId &&
     venda.formaPagamento === dados.formaPagamento &&
     venda.clienteNome === (dados.clienteNome || null) &&
+
     venda.desconto.eq(dados.desconto.toFixed(2)) &&
     venda.itens.length === dados.itens.length &&
 
@@ -79,7 +205,9 @@ function mesmaVenda(
           item.precoEsperado.toFixed(2),
         ),
       ),
-    )
+    ) &&
+
+    mesmoPlanoPrazo(venda, dados)
   );
 }
 
@@ -128,6 +256,7 @@ export async function registrarVenda(
               },
               arquivadoEm: null,
             },
+
             select: {
               id: true,
               nome: true,
@@ -211,7 +340,11 @@ export async function registrarVenda(
 
           const total = totalBruto.minus(desconto);
 
-          /* Registrar venda e itens */
+          /* Gerar parcelamento */
+
+          const plano = gerarPlanoPrazo(total, dados);
+
+          /* Registrar venda */
 
           const venda = await tx.venda.create({
             data: {
@@ -221,6 +354,32 @@ export async function registrarVenda(
               totalBruto,
               desconto,
               total,
+
+              ...(plano
+                ? {
+                    contaReceber: {
+                      create: {
+                        valorOriginal: total,
+                        valorEntrada: plano.entrada,
+                        valorRecebido: plano.entrada,
+
+                        status: plano.entrada.gt(0)
+                          ? ('parcial' as const)
+                          : ('pendente' as const),
+
+                        vencimento:
+                          plano.primeiroVencimento,
+
+                        proximoVencimento:
+                          plano.primeiroVencimento,
+
+                        parcelas: {
+                          create: plano.parcelas,
+                        },
+                      },
+                    },
+                  }
+                : {}),
 
               administrador: {
                 connect: {
@@ -280,8 +439,6 @@ export async function registrarVenda(
               );
             }
 
-            /* Registrar movimentação de estoque */
-
             await tx.movimentacaoEstoque.create({
               data: {
                 tipo: 'venda',
@@ -299,7 +456,7 @@ export async function registrarVenda(
             });
           }
 
-          /* Registrar entrada no caixa */
+          /* Pagamento à vista */
 
           if (
             venda.total.gt(0) &&
@@ -312,6 +469,46 @@ export async function registrarVenda(
                 valor: venda.total,
                 formaPagamento: venda.formaPagamento,
                 vendaId: venda.id,
+                administradorId,
+              },
+            });
+          }
+
+          /* Entrada de venda a prazo */
+
+          if (plano && plano.entrada.gt(0)) {
+            const formaPagamento =
+              dados.formaPagamentoEntrada;
+
+            if (!formaPagamento || !venda.contaReceber) {
+              throw new AppError(
+                'Dados da entrada inválidos.',
+                400,
+              );
+            }
+
+            const recebimento =
+              await tx.recebimentoConta.create({
+                data: {
+                  chaveOperacao: dados.chaveOperacao,
+                  valor: plano.entrada,
+                  formaPagamento,
+                  contaId: venda.contaReceber.id,
+                  administradorId,
+                },
+
+                select: {
+                  id: true,
+                },
+              });
+
+            await tx.movimentacaoCaixa.create({
+              data: {
+                tipo: 'recebimento_fiado',
+                descricao: 'Entrada de venda a prazo',
+                valor: plano.entrada,
+                formaPagamento,
+                recebimentoId: recebimento.id,
                 administradorId,
               },
             });
@@ -350,7 +547,7 @@ export async function registrarVenda(
   }
 }
 
-/* Buscar produtos disponíveis para venda */
+/* Buscar produtos para venda */
 
 export async function buscarProdutosVenda(
   filtros: BuscarProdutosVendaInput,
@@ -358,6 +555,7 @@ export async function buscarProdutosVenda(
   const where: Prisma.PerfumeWhereInput = {
     arquivadoEm: null,
     controlaEstoque: true,
+
     quantidade: {
       gt: 0,
     },
@@ -376,12 +574,14 @@ export async function buscarProdutosVenda(
           mode: 'insensitive',
         },
       },
+
       {
         marca: {
           contains: termo,
           mode: 'insensitive',
         },
       },
+
       {
         codigo: {
           contains: termo,

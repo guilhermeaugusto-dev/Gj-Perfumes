@@ -1,18 +1,21 @@
-import {
-  verificarResposta,
-} from '../../shared/adminHttp';
+import { verificarResposta } from '../../shared/adminHttp';
+
+import type { FormaPagamentoVenda } from './salesApi';
 
 import type {
-  FormaPagamentoVenda,
-} from './salesApi';
+  StatusConta,
+} from '../../receivables/services/receivablesApi';
+
+const API_URL = '/api/admin/vendas';
+
+/* Resumo da venda */
 
 export interface VendaResumo {
   id: string;
   chaveOperacao: string;
   clienteNome: string | null;
 
-  formaPagamento: FormaPagamentoVenda | 'fiado';
-
+  formaPagamento: FormaPagamentoVenda;
   status: 'registrada' | 'cancelada';
 
   totalBruto: string;
@@ -29,7 +32,20 @@ export interface VendaResumo {
   };
 }
 
+/* Detalhes da venda */
+
 export interface VendaDetalhes extends VendaResumo {
+  entradaCaixa: boolean;
+  estornadoEm: string | null;
+custoTotal: string | null;
+lucroBruto: string | null;
+margemBruta: string | null;
+  contaReceber: {
+    id: string;
+    valorRecebido: string;
+    status: StatusConta;
+  } | null;
+
   itens: {
     id: string;
     perfumeId: string;
@@ -54,6 +70,13 @@ interface RespostaVendas {
   };
 }
 
+/* Cancelamento */
+
+export interface CancelarVendaInput {
+  confirmarDevolucaoRecebimentos?: boolean;
+  valorDevolucaoConfirmado?: string;
+}
+
 export const pagamentoLabels = {
   pix: 'Pix',
   dinheiro: 'Dinheiro',
@@ -68,17 +91,13 @@ export async function listarVendas(
   params: URLSearchParams,
   signal?: AbortSignal,
 ): Promise<RespostaVendas> {
-
   const response = await fetch(
-
-    `/api/admin/vendas?${params.toString()}`,
-
+    `${API_URL}?${params.toString()}`,
     {
       credentials: 'same-origin',
       cache: 'no-store',
       ...(signal ? { signal } : {}),
     },
-
   );
 
   await verificarResposta(
@@ -87,7 +106,6 @@ export async function listarVendas(
   );
 
   return response.json();
-
 }
 
 /* Consultar detalhes */
@@ -96,17 +114,13 @@ export async function buscarVendaPorId(
   id: string,
   signal?: AbortSignal,
 ): Promise<VendaDetalhes | null> {
-
   const response = await fetch(
-
-    `/api/admin/vendas/${encodeURIComponent(id)}`,
-
+    `${API_URL}/${encodeURIComponent(id)}`,
     {
       credentials: 'same-origin',
       cache: 'no-store',
       ...(signal ? { signal } : {}),
     },
-
   );
 
   if (response.status === 404) {
@@ -119,19 +133,29 @@ export async function buscarVendaPorId(
   );
 
   return response.json();
-
 }
+
+/* Cancelar venda */
+
 export async function cancelarVenda(
   id: string,
+  dados: CancelarVendaInput = {},
 ): Promise<{
+  message: string;
   canceladoEm: string | null;
   repetida: boolean;
 }> {
   const response = await fetch(
-    `/api/admin/vendas/${encodeURIComponent(id)}/cancelar`,
+    `${API_URL}/${encodeURIComponent(id)}/cancelar`,
     {
       method: 'PATCH',
       credentials: 'same-origin',
+
+      headers: {
+        'Content-Type': 'application/json',
+      },
+
+      body: JSON.stringify(dados),
     },
   );
 

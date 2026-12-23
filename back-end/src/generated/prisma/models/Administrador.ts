@@ -190,9 +190,10 @@ export type AdministradorWhereInput = {
   senhaHash?: Prisma.StringFilter<"Administrador"> | string
   criadoEm?: Prisma.DateTimeFilter<"Administrador"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Administrador"> | Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaListRelationFilter
   vendas?: Prisma.VendaListRelationFilter
   movimentacoes?: Prisma.MovimentacaoEstoqueListRelationFilter
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaListRelationFilter
+  recebimentos?: Prisma.RecebimentoContaListRelationFilter
 }
 
 export type AdministradorOrderByWithRelationInput = {
@@ -202,9 +203,10 @@ export type AdministradorOrderByWithRelationInput = {
   senhaHash?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaOrderByRelationAggregateInput
   vendas?: Prisma.VendaOrderByRelationAggregateInput
   movimentacoes?: Prisma.MovimentacaoEstoqueOrderByRelationAggregateInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaOrderByRelationAggregateInput
+  recebimentos?: Prisma.RecebimentoContaOrderByRelationAggregateInput
 }
 
 export type AdministradorWhereUniqueInput = Prisma.AtLeast<{
@@ -217,9 +219,10 @@ export type AdministradorWhereUniqueInput = Prisma.AtLeast<{
   senhaHash?: Prisma.StringFilter<"Administrador"> | string
   criadoEm?: Prisma.DateTimeFilter<"Administrador"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Administrador"> | Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaListRelationFilter
   vendas?: Prisma.VendaListRelationFilter
   movimentacoes?: Prisma.MovimentacaoEstoqueListRelationFilter
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaListRelationFilter
+  recebimentos?: Prisma.RecebimentoContaListRelationFilter
 }, "id" | "email">
 
 export type AdministradorOrderByWithAggregationInput = {
@@ -253,9 +256,10 @@ export type AdministradorCreateInput = {
   senhaHash: string
   criadoEm?: Date | string
   atualizadoEm?: Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutAdministradorInput
   vendas?: Prisma.VendaCreateNestedManyWithoutAdministradorInput
   movimentacoes?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutAdministradorInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutAdministradorInput
+  recebimentos?: Prisma.RecebimentoContaCreateNestedManyWithoutAdministradorInput
 }
 
 export type AdministradorUncheckedCreateInput = {
@@ -265,9 +269,10 @@ export type AdministradorUncheckedCreateInput = {
   senhaHash: string
   criadoEm?: Date | string
   atualizadoEm?: Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutAdministradorInput
   vendas?: Prisma.VendaUncheckedCreateNestedManyWithoutAdministradorInput
   movimentacoes?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutAdministradorInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutAdministradorInput
+  recebimentos?: Prisma.RecebimentoContaUncheckedCreateNestedManyWithoutAdministradorInput
 }
 
 export type AdministradorUpdateInput = {
@@ -277,9 +282,10 @@ export type AdministradorUpdateInput = {
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutAdministradorNestedInput
   vendas?: Prisma.VendaUpdateManyWithoutAdministradorNestedInput
   movimentacoes?: Prisma.MovimentacaoEstoqueUpdateManyWithoutAdministradorNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutAdministradorNestedInput
+  recebimentos?: Prisma.RecebimentoContaUpdateManyWithoutAdministradorNestedInput
 }
 
 export type AdministradorUncheckedUpdateInput = {
@@ -289,9 +295,10 @@ export type AdministradorUncheckedUpdateInput = {
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutAdministradorNestedInput
   vendas?: Prisma.VendaUncheckedUpdateManyWithoutAdministradorNestedInput
   movimentacoes?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutAdministradorNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutAdministradorNestedInput
+  recebimentos?: Prisma.RecebimentoContaUncheckedUpdateManyWithoutAdministradorNestedInput
 }
 
 export type AdministradorCreateManyInput = {
@@ -395,6 +402,20 @@ export type AdministradorUpdateOneRequiredWithoutMovimentacoesCaixaNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.AdministradorUpdateToOneWithWhereWithoutMovimentacoesCaixaInput, Prisma.AdministradorUpdateWithoutMovimentacoesCaixaInput>, Prisma.AdministradorUncheckedUpdateWithoutMovimentacoesCaixaInput>
 }
 
+export type AdministradorCreateNestedOneWithoutRecebimentosInput = {
+  create?: Prisma.XOR<Prisma.AdministradorCreateWithoutRecebimentosInput, Prisma.AdministradorUncheckedCreateWithoutRecebimentosInput>
+  connectOrCreate?: Prisma.AdministradorCreateOrConnectWithoutRecebimentosInput
+  connect?: Prisma.AdministradorWhereUniqueInput
+}
+
+export type AdministradorUpdateOneRequiredWithoutRecebimentosNestedInput = {
+  create?: Prisma.XOR<Prisma.AdministradorCreateWithoutRecebimentosInput, Prisma.AdministradorUncheckedCreateWithoutRecebimentosInput>
+  connectOrCreate?: Prisma.AdministradorCreateOrConnectWithoutRecebimentosInput
+  upsert?: Prisma.AdministradorUpsertWithoutRecebimentosInput
+  connect?: Prisma.AdministradorWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdministradorUpdateToOneWithWhereWithoutRecebimentosInput, Prisma.AdministradorUpdateWithoutRecebimentosInput>, Prisma.AdministradorUncheckedUpdateWithoutRecebimentosInput>
+}
+
 export type AdministradorCreateWithoutMovimentacoesInput = {
   id?: string
   nome: string
@@ -402,8 +423,9 @@ export type AdministradorCreateWithoutMovimentacoesInput = {
   senhaHash: string
   criadoEm?: Date | string
   atualizadoEm?: Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutAdministradorInput
   vendas?: Prisma.VendaCreateNestedManyWithoutAdministradorInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutAdministradorInput
+  recebimentos?: Prisma.RecebimentoContaCreateNestedManyWithoutAdministradorInput
 }
 
 export type AdministradorUncheckedCreateWithoutMovimentacoesInput = {
@@ -413,8 +435,9 @@ export type AdministradorUncheckedCreateWithoutMovimentacoesInput = {
   senhaHash: string
   criadoEm?: Date | string
   atualizadoEm?: Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutAdministradorInput
   vendas?: Prisma.VendaUncheckedCreateNestedManyWithoutAdministradorInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutAdministradorInput
+  recebimentos?: Prisma.RecebimentoContaUncheckedCreateNestedManyWithoutAdministradorInput
 }
 
 export type AdministradorCreateOrConnectWithoutMovimentacoesInput = {
@@ -440,8 +463,9 @@ export type AdministradorUpdateWithoutMovimentacoesInput = {
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutAdministradorNestedInput
   vendas?: Prisma.VendaUpdateManyWithoutAdministradorNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutAdministradorNestedInput
+  recebimentos?: Prisma.RecebimentoContaUpdateManyWithoutAdministradorNestedInput
 }
 
 export type AdministradorUncheckedUpdateWithoutMovimentacoesInput = {
@@ -451,8 +475,9 @@ export type AdministradorUncheckedUpdateWithoutMovimentacoesInput = {
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutAdministradorNestedInput
   vendas?: Prisma.VendaUncheckedUpdateManyWithoutAdministradorNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutAdministradorNestedInput
+  recebimentos?: Prisma.RecebimentoContaUncheckedUpdateManyWithoutAdministradorNestedInput
 }
 
 export type AdministradorCreateWithoutVendasInput = {
@@ -462,8 +487,9 @@ export type AdministradorCreateWithoutVendasInput = {
   senhaHash: string
   criadoEm?: Date | string
   atualizadoEm?: Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutAdministradorInput
   movimentacoes?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutAdministradorInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutAdministradorInput
+  recebimentos?: Prisma.RecebimentoContaCreateNestedManyWithoutAdministradorInput
 }
 
 export type AdministradorUncheckedCreateWithoutVendasInput = {
@@ -473,8 +499,9 @@ export type AdministradorUncheckedCreateWithoutVendasInput = {
   senhaHash: string
   criadoEm?: Date | string
   atualizadoEm?: Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutAdministradorInput
   movimentacoes?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutAdministradorInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutAdministradorInput
+  recebimentos?: Prisma.RecebimentoContaUncheckedCreateNestedManyWithoutAdministradorInput
 }
 
 export type AdministradorCreateOrConnectWithoutVendasInput = {
@@ -500,8 +527,9 @@ export type AdministradorUpdateWithoutVendasInput = {
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutAdministradorNestedInput
   movimentacoes?: Prisma.MovimentacaoEstoqueUpdateManyWithoutAdministradorNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutAdministradorNestedInput
+  recebimentos?: Prisma.RecebimentoContaUpdateManyWithoutAdministradorNestedInput
 }
 
 export type AdministradorUncheckedUpdateWithoutVendasInput = {
@@ -511,8 +539,9 @@ export type AdministradorUncheckedUpdateWithoutVendasInput = {
   senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutAdministradorNestedInput
   movimentacoes?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutAdministradorNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutAdministradorNestedInput
+  recebimentos?: Prisma.RecebimentoContaUncheckedUpdateManyWithoutAdministradorNestedInput
 }
 
 export type AdministradorCreateWithoutMovimentacoesCaixaInput = {
@@ -524,6 +553,7 @@ export type AdministradorCreateWithoutMovimentacoesCaixaInput = {
   atualizadoEm?: Date | string
   vendas?: Prisma.VendaCreateNestedManyWithoutAdministradorInput
   movimentacoes?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutAdministradorInput
+  recebimentos?: Prisma.RecebimentoContaCreateNestedManyWithoutAdministradorInput
 }
 
 export type AdministradorUncheckedCreateWithoutMovimentacoesCaixaInput = {
@@ -535,6 +565,7 @@ export type AdministradorUncheckedCreateWithoutMovimentacoesCaixaInput = {
   atualizadoEm?: Date | string
   vendas?: Prisma.VendaUncheckedCreateNestedManyWithoutAdministradorInput
   movimentacoes?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutAdministradorInput
+  recebimentos?: Prisma.RecebimentoContaUncheckedCreateNestedManyWithoutAdministradorInput
 }
 
 export type AdministradorCreateOrConnectWithoutMovimentacoesCaixaInput = {
@@ -562,6 +593,7 @@ export type AdministradorUpdateWithoutMovimentacoesCaixaInput = {
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendas?: Prisma.VendaUpdateManyWithoutAdministradorNestedInput
   movimentacoes?: Prisma.MovimentacaoEstoqueUpdateManyWithoutAdministradorNestedInput
+  recebimentos?: Prisma.RecebimentoContaUpdateManyWithoutAdministradorNestedInput
 }
 
 export type AdministradorUncheckedUpdateWithoutMovimentacoesCaixaInput = {
@@ -573,6 +605,71 @@ export type AdministradorUncheckedUpdateWithoutMovimentacoesCaixaInput = {
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendas?: Prisma.VendaUncheckedUpdateManyWithoutAdministradorNestedInput
   movimentacoes?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutAdministradorNestedInput
+  recebimentos?: Prisma.RecebimentoContaUncheckedUpdateManyWithoutAdministradorNestedInput
+}
+
+export type AdministradorCreateWithoutRecebimentosInput = {
+  id?: string
+  nome: string
+  email: string
+  senhaHash: string
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+  vendas?: Prisma.VendaCreateNestedManyWithoutAdministradorInput
+  movimentacoes?: Prisma.MovimentacaoEstoqueCreateNestedManyWithoutAdministradorInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaCreateNestedManyWithoutAdministradorInput
+}
+
+export type AdministradorUncheckedCreateWithoutRecebimentosInput = {
+  id?: string
+  nome: string
+  email: string
+  senhaHash: string
+  criadoEm?: Date | string
+  atualizadoEm?: Date | string
+  vendas?: Prisma.VendaUncheckedCreateNestedManyWithoutAdministradorInput
+  movimentacoes?: Prisma.MovimentacaoEstoqueUncheckedCreateNestedManyWithoutAdministradorInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedCreateNestedManyWithoutAdministradorInput
+}
+
+export type AdministradorCreateOrConnectWithoutRecebimentosInput = {
+  where: Prisma.AdministradorWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdministradorCreateWithoutRecebimentosInput, Prisma.AdministradorUncheckedCreateWithoutRecebimentosInput>
+}
+
+export type AdministradorUpsertWithoutRecebimentosInput = {
+  update: Prisma.XOR<Prisma.AdministradorUpdateWithoutRecebimentosInput, Prisma.AdministradorUncheckedUpdateWithoutRecebimentosInput>
+  create: Prisma.XOR<Prisma.AdministradorCreateWithoutRecebimentosInput, Prisma.AdministradorUncheckedCreateWithoutRecebimentosInput>
+  where?: Prisma.AdministradorWhereInput
+}
+
+export type AdministradorUpdateToOneWithWhereWithoutRecebimentosInput = {
+  where?: Prisma.AdministradorWhereInput
+  data: Prisma.XOR<Prisma.AdministradorUpdateWithoutRecebimentosInput, Prisma.AdministradorUncheckedUpdateWithoutRecebimentosInput>
+}
+
+export type AdministradorUpdateWithoutRecebimentosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vendas?: Prisma.VendaUpdateManyWithoutAdministradorNestedInput
+  movimentacoes?: Prisma.MovimentacaoEstoqueUpdateManyWithoutAdministradorNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUpdateManyWithoutAdministradorNestedInput
+}
+
+export type AdministradorUncheckedUpdateWithoutRecebimentosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vendas?: Prisma.VendaUncheckedUpdateManyWithoutAdministradorNestedInput
+  movimentacoes?: Prisma.MovimentacaoEstoqueUncheckedUpdateManyWithoutAdministradorNestedInput
+  movimentacoesCaixa?: Prisma.MovimentacaoCaixaUncheckedUpdateManyWithoutAdministradorNestedInput
 }
 
 
@@ -581,15 +678,17 @@ export type AdministradorUncheckedUpdateWithoutMovimentacoesCaixaInput = {
  */
 
 export type AdministradorCountOutputType = {
-  movimentacoesCaixa: number
   vendas: number
   movimentacoes: number
+  movimentacoesCaixa: number
+  recebimentos: number
 }
 
 export type AdministradorCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  movimentacoesCaixa?: boolean | AdministradorCountOutputTypeCountMovimentacoesCaixaArgs
   vendas?: boolean | AdministradorCountOutputTypeCountVendasArgs
   movimentacoes?: boolean | AdministradorCountOutputTypeCountMovimentacoesArgs
+  movimentacoesCaixa?: boolean | AdministradorCountOutputTypeCountMovimentacoesCaixaArgs
+  recebimentos?: boolean | AdministradorCountOutputTypeCountRecebimentosArgs
 }
 
 /**
@@ -600,13 +699,6 @@ export type AdministradorCountOutputTypeDefaultArgs<ExtArgs extends runtime.Type
    * Select specific fields to fetch from the AdministradorCountOutputType
    */
   select?: Prisma.AdministradorCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * AdministradorCountOutputType without action
- */
-export type AdministradorCountOutputTypeCountMovimentacoesCaixaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.MovimentacaoCaixaWhereInput
 }
 
 /**
@@ -623,6 +715,20 @@ export type AdministradorCountOutputTypeCountMovimentacoesArgs<ExtArgs extends r
   where?: Prisma.MovimentacaoEstoqueWhereInput
 }
 
+/**
+ * AdministradorCountOutputType without action
+ */
+export type AdministradorCountOutputTypeCountMovimentacoesCaixaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MovimentacaoCaixaWhereInput
+}
+
+/**
+ * AdministradorCountOutputType without action
+ */
+export type AdministradorCountOutputTypeCountRecebimentosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecebimentoContaWhereInput
+}
+
 
 export type AdministradorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -631,9 +737,10 @@ export type AdministradorSelect<ExtArgs extends runtime.Types.Extensions.Interna
   senhaHash?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
-  movimentacoesCaixa?: boolean | Prisma.Administrador$movimentacoesCaixaArgs<ExtArgs>
   vendas?: boolean | Prisma.Administrador$vendasArgs<ExtArgs>
   movimentacoes?: boolean | Prisma.Administrador$movimentacoesArgs<ExtArgs>
+  movimentacoesCaixa?: boolean | Prisma.Administrador$movimentacoesCaixaArgs<ExtArgs>
+  recebimentos?: boolean | Prisma.Administrador$recebimentosArgs<ExtArgs>
   _count?: boolean | Prisma.AdministradorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["administrador"]>
 
@@ -666,9 +773,10 @@ export type AdministradorSelectScalar = {
 
 export type AdministradorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "email" | "senhaHash" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["administrador"]>
 export type AdministradorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  movimentacoesCaixa?: boolean | Prisma.Administrador$movimentacoesCaixaArgs<ExtArgs>
   vendas?: boolean | Prisma.Administrador$vendasArgs<ExtArgs>
   movimentacoes?: boolean | Prisma.Administrador$movimentacoesArgs<ExtArgs>
+  movimentacoesCaixa?: boolean | Prisma.Administrador$movimentacoesCaixaArgs<ExtArgs>
+  recebimentos?: boolean | Prisma.Administrador$recebimentosArgs<ExtArgs>
   _count?: boolean | Prisma.AdministradorCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AdministradorIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -677,9 +785,10 @@ export type AdministradorIncludeUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type $AdministradorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Administrador"
   objects: {
-    movimentacoesCaixa: Prisma.$MovimentacaoCaixaPayload<ExtArgs>[]
     vendas: Prisma.$VendaPayload<ExtArgs>[]
     movimentacoes: Prisma.$MovimentacaoEstoquePayload<ExtArgs>[]
+    movimentacoesCaixa: Prisma.$MovimentacaoCaixaPayload<ExtArgs>[]
+    recebimentos: Prisma.$RecebimentoContaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1082,9 +1191,10 @@ readonly fields: AdministradorFieldRefs;
  */
 export interface Prisma__AdministradorClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  movimentacoesCaixa<T extends Prisma.Administrador$movimentacoesCaixaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Administrador$movimentacoesCaixaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovimentacaoCaixaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   vendas<T extends Prisma.Administrador$vendasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Administrador$vendasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movimentacoes<T extends Prisma.Administrador$movimentacoesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Administrador$movimentacoesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovimentacaoEstoquePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  movimentacoesCaixa<T extends Prisma.Administrador$movimentacoesCaixaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Administrador$movimentacoesCaixaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovimentacaoCaixaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recebimentos<T extends Prisma.Administrador$recebimentosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Administrador$recebimentosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecebimentoContaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1513,30 +1623,6 @@ export type AdministradorDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * Administrador.movimentacoesCaixa
- */
-export type Administrador$movimentacoesCaixaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the MovimentacaoCaixa
-   */
-  select?: Prisma.MovimentacaoCaixaSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the MovimentacaoCaixa
-   */
-  omit?: Prisma.MovimentacaoCaixaOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MovimentacaoCaixaInclude<ExtArgs> | null
-  where?: Prisma.MovimentacaoCaixaWhereInput
-  orderBy?: Prisma.MovimentacaoCaixaOrderByWithRelationInput | Prisma.MovimentacaoCaixaOrderByWithRelationInput[]
-  cursor?: Prisma.MovimentacaoCaixaWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.MovimentacaoCaixaScalarFieldEnum | Prisma.MovimentacaoCaixaScalarFieldEnum[]
-}
-
-/**
  * Administrador.vendas
  */
 export type Administrador$vendasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1582,6 +1668,54 @@ export type Administrador$movimentacoesArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.MovimentacaoEstoqueScalarFieldEnum | Prisma.MovimentacaoEstoqueScalarFieldEnum[]
+}
+
+/**
+ * Administrador.movimentacoesCaixa
+ */
+export type Administrador$movimentacoesCaixaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MovimentacaoCaixa
+   */
+  select?: Prisma.MovimentacaoCaixaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MovimentacaoCaixa
+   */
+  omit?: Prisma.MovimentacaoCaixaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MovimentacaoCaixaInclude<ExtArgs> | null
+  where?: Prisma.MovimentacaoCaixaWhereInput
+  orderBy?: Prisma.MovimentacaoCaixaOrderByWithRelationInput | Prisma.MovimentacaoCaixaOrderByWithRelationInput[]
+  cursor?: Prisma.MovimentacaoCaixaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MovimentacaoCaixaScalarFieldEnum | Prisma.MovimentacaoCaixaScalarFieldEnum[]
+}
+
+/**
+ * Administrador.recebimentos
+ */
+export type Administrador$recebimentosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecebimentoConta
+   */
+  select?: Prisma.RecebimentoContaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RecebimentoConta
+   */
+  omit?: Prisma.RecebimentoContaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecebimentoContaInclude<ExtArgs> | null
+  where?: Prisma.RecebimentoContaWhereInput
+  orderBy?: Prisma.RecebimentoContaOrderByWithRelationInput | Prisma.RecebimentoContaOrderByWithRelationInput[]
+  cursor?: Prisma.RecebimentoContaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecebimentoContaScalarFieldEnum | Prisma.RecebimentoContaScalarFieldEnum[]
 }
 
 /**

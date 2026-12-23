@@ -71,3 +71,18 @@ export type ItemVenda = Prisma.ItemVendaModel
  * 
  */
 export type MovimentacaoCaixa = Prisma.MovimentacaoCaixaModel
+/**
+ * Model ContaReceber
+ * 
+ */
+export type ContaReceber = Prisma.ContaReceberModel
+/**
+ * Model ParcelaContaReceber
+ * 
+ */
+export type ParcelaContaReceber = Prisma.ParcelaContaReceberModel
+/**
+ * Model RecebimentoConta
+ * 
+ */
+export type RecebimentoConta = Prisma.RecebimentoContaModel

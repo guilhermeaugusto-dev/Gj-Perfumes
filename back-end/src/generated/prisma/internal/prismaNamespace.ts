@@ -402,7 +402,10 @@ export const ModelName = {
   MovimentacaoEstoque: 'MovimentacaoEstoque',
   Venda: 'Venda',
   ItemVenda: 'ItemVenda',
-  MovimentacaoCaixa: 'MovimentacaoCaixa'
+  MovimentacaoCaixa: 'MovimentacaoCaixa',
+  ContaReceber: 'ContaReceber',
+  ParcelaContaReceber: 'ParcelaContaReceber',
+  RecebimentoConta: 'RecebimentoConta'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "perfume" | "administrador" | "movimentacaoEstoque" | "venda" | "itemVenda" | "movimentacaoCaixa"
+    modelProps: "perfume" | "administrador" | "movimentacaoEstoque" | "venda" | "itemVenda" | "movimentacaoCaixa" | "contaReceber" | "parcelaContaReceber" | "recebimentoConta"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -866,6 +869,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ContaReceber: {
+      payload: Prisma.$ContaReceberPayload<ExtArgs>
+      fields: Prisma.ContaReceberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ContaReceberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ContaReceberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload>
+        }
+        findFirst: {
+          args: Prisma.ContaReceberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ContaReceberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload>
+        }
+        findMany: {
+          args: Prisma.ContaReceberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload>[]
+        }
+        create: {
+          args: Prisma.ContaReceberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload>
+        }
+        createMany: {
+          args: Prisma.ContaReceberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ContaReceberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload>[]
+        }
+        delete: {
+          args: Prisma.ContaReceberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload>
+        }
+        update: {
+          args: Prisma.ContaReceberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload>
+        }
+        deleteMany: {
+          args: Prisma.ContaReceberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ContaReceberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ContaReceberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload>[]
+        }
+        upsert: {
+          args: Prisma.ContaReceberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ContaReceberPayload>
+        }
+        aggregate: {
+          args: Prisma.ContaReceberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateContaReceber>
+        }
+        groupBy: {
+          args: Prisma.ContaReceberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContaReceberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ContaReceberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ContaReceberCountAggregateOutputType> | number
+        }
+      }
+    }
+    ParcelaContaReceber: {
+      payload: Prisma.$ParcelaContaReceberPayload<ExtArgs>
+      fields: Prisma.ParcelaContaReceberFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ParcelaContaReceberFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ParcelaContaReceberFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload>
+        }
+        findFirst: {
+          args: Prisma.ParcelaContaReceberFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ParcelaContaReceberFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload>
+        }
+        findMany: {
+          args: Prisma.ParcelaContaReceberFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload>[]
+        }
+        create: {
+          args: Prisma.ParcelaContaReceberCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload>
+        }
+        createMany: {
+          args: Prisma.ParcelaContaReceberCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ParcelaContaReceberCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload>[]
+        }
+        delete: {
+          args: Prisma.ParcelaContaReceberDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload>
+        }
+        update: {
+          args: Prisma.ParcelaContaReceberUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload>
+        }
+        deleteMany: {
+          args: Prisma.ParcelaContaReceberDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ParcelaContaReceberUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ParcelaContaReceberUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload>[]
+        }
+        upsert: {
+          args: Prisma.ParcelaContaReceberUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ParcelaContaReceberPayload>
+        }
+        aggregate: {
+          args: Prisma.ParcelaContaReceberAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateParcelaContaReceber>
+        }
+        groupBy: {
+          args: Prisma.ParcelaContaReceberGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ParcelaContaReceberGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ParcelaContaReceberCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ParcelaContaReceberCountAggregateOutputType> | number
+        }
+      }
+    }
+    RecebimentoConta: {
+      payload: Prisma.$RecebimentoContaPayload<ExtArgs>
+      fields: Prisma.RecebimentoContaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RecebimentoContaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RecebimentoContaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload>
+        }
+        findFirst: {
+          args: Prisma.RecebimentoContaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RecebimentoContaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload>
+        }
+        findMany: {
+          args: Prisma.RecebimentoContaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload>[]
+        }
+        create: {
+          args: Prisma.RecebimentoContaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload>
+        }
+        createMany: {
+          args: Prisma.RecebimentoContaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RecebimentoContaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload>[]
+        }
+        delete: {
+          args: Prisma.RecebimentoContaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload>
+        }
+        update: {
+          args: Prisma.RecebimentoContaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload>
+        }
+        deleteMany: {
+          args: Prisma.RecebimentoContaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RecebimentoContaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RecebimentoContaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload>[]
+        }
+        upsert: {
+          args: Prisma.RecebimentoContaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecebimentoContaPayload>
+        }
+        aggregate: {
+          args: Prisma.RecebimentoContaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRecebimentoConta>
+        }
+        groupBy: {
+          args: Prisma.RecebimentoContaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecebimentoContaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RecebimentoContaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecebimentoContaCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -998,10 +1223,57 @@ export const MovimentacaoCaixaScalarFieldEnum = {
   formaPagamento: 'formaPagamento',
   criadoEm: 'criadoEm',
   vendaId: 'vendaId',
+  recebimentoId: 'recebimentoId',
   administradorId: 'administradorId'
 } as const
 
 export type MovimentacaoCaixaScalarFieldEnum = (typeof MovimentacaoCaixaScalarFieldEnum)[keyof typeof MovimentacaoCaixaScalarFieldEnum]
+
+
+export const ContaReceberScalarFieldEnum = {
+  id: 'id',
+  valorOriginal: 'valorOriginal',
+  valorEntrada: 'valorEntrada',
+  valorRecebido: 'valorRecebido',
+  vencimento: 'vencimento',
+  proximoVencimento: 'proximoVencimento',
+  status: 'status',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm',
+  vendaId: 'vendaId'
+} as const
+
+export type ContaReceberScalarFieldEnum = (typeof ContaReceberScalarFieldEnum)[keyof typeof ContaReceberScalarFieldEnum]
+
+
+export const ParcelaContaReceberScalarFieldEnum = {
+  id: 'id',
+  numero: 'numero',
+  valorOriginal: 'valorOriginal',
+  valorRecebido: 'valorRecebido',
+  vencimento: 'vencimento',
+  status: 'status',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm',
+  vencimentoOriginal: 'vencimentoOriginal',
+  contaId: 'contaId'
+} as const
+
+export type ParcelaContaReceberScalarFieldEnum = (typeof ParcelaContaReceberScalarFieldEnum)[keyof typeof ParcelaContaReceberScalarFieldEnum]
+
+
+export const RecebimentoContaScalarFieldEnum = {
+  id: 'id',
+  chaveOperacao: 'chaveOperacao',
+  valor: 'valor',
+  formaPagamento: 'formaPagamento',
+  criadoEm: 'criadoEm',
+  contaId: 'contaId',
+  parcelaId: 'parcelaId',
+  administradorId: 'administradorId'
+} as const
+
+export type RecebimentoContaScalarFieldEnum = (typeof RecebimentoContaScalarFieldEnum)[keyof typeof RecebimentoContaScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1164,6 +1436,20 @@ export type EnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel> = FieldRefInput
  * Reference to a field of type 'TipoMovimentacaoCaixa[]'
  */
 export type ListEnumTipoMovimentacaoCaixaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoMovimentacaoCaixa[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusContaReceber'
+ */
+export type EnumStatusContaReceberFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusContaReceber'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusContaReceber[]'
+ */
+export type ListEnumStatusContaReceberFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusContaReceber[]'>
     
 
 
@@ -1337,6 +1623,9 @@ export type GlobalOmitConfig = {
   venda?: Prisma.VendaOmit
   itemVenda?: Prisma.ItemVendaOmit
   movimentacaoCaixa?: Prisma.MovimentacaoCaixaOmit
+  contaReceber?: Prisma.ContaReceberOmit
+  parcelaContaReceber?: Prisma.ParcelaContaReceberOmit
+  recebimentoConta?: Prisma.RecebimentoContaOmit
 }
 
 /* Types for Logging */

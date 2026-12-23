@@ -55,8 +55,28 @@ const limitarLogin = rateLimit({
 
 // Não armazenar respostas de autenticação em cache
 
-router.use((_req, res, next) => {
+router.use((req, res, next) => {
   res.set('Cache-Control', 'no-store');
+
+  res.on('finish', () => {
+    console.log('[AUTH DEBUG]', {
+      metodo: req.method,
+      rota: req.originalUrl,
+
+      origemRecebida: req.get('origin'),
+      origemPermitida: process.env.FRONTEND_ORIGIN,
+
+      status: res.statusCode,
+
+      cookieRecebido: Boolean(
+        req.cookies?.[COOKIE_NAME],
+      ),
+
+      cookieEnviado: Boolean(
+        res.getHeader('Set-Cookie'),
+      ),
+    });
+  });
 
   next();
 });

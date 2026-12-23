@@ -160,3 +160,43 @@
     grid-template-columns: 1fr;
   }
 }
+.entryHeading {
+  font-weight: 600;
+  cursor: pointer;
+  color: #492819;
+}
+
+.entryForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.entryForm fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.entryActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.primaryButton {
+  padding: 11px 20px;
+  border: 1px solid #d99d49;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ffe2b7, #edbd7b);
+  color: #492819;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

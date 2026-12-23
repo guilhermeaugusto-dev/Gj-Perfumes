@@ -253,3 +253,10 @@
     transform: rotate(360deg);
   }
 }
+.profitPositive {
+  color: #56703b;
+}
+
+.profitNegative {
+  color: #a13e30;
+}
