@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { siteConfig } from '../../config/site.config';
 
 import {
   Link,
@@ -9,11 +8,15 @@ import {
 } from 'react-router-dom';
 
 import { Search, Menu, X } from 'lucide-react';
+import { FaInstagram } from 'react-icons/fa';
+
+import logo from '../../assets/images/brand/oude-parfums.png';
+import { siteConfig } from '../../config/site.config';
 
 import styles from './Header.module.css';
 
-
 const navigation = siteConfig.navigation;
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -21,9 +24,13 @@ export default function Header() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleSearch = (
-    event: FormEvent<HTMLFormElement>
-  ) => {
+  const { instagram } = siteConfig.contact;
+
+  /* Pesquisa */
+
+  function handleSearch(
+    event: FormEvent<HTMLFormElement>,
+  ) {
     event.preventDefault();
 
     const query = search.trim();
@@ -38,9 +45,11 @@ export default function Header() {
 
     setMenuOpen(false);
     setSearch('');
-  };
+  }
 
-  const isActive = (path: string) => {
+  /* Identificar página ativa */
+
+  function isActive(path: string) {
     const [pathname, query] = path.split('?');
 
     if (location.pathname !== pathname) {
@@ -48,7 +57,7 @@ export default function Header() {
     }
 
     const currentParams = new URLSearchParams(
-      location.search
+      location.search,
     );
 
     const targetParams = new URLSearchParams(query);
@@ -57,10 +66,11 @@ export default function Header() {
       currentParams.get('categoria') ===
       targetParams.get('categoria')
     );
-  };
+  }
 
   return (
     <header className={styles.header}>
+
       <div className={`container ${styles.content}`}>
 
         {/* Logo */}
@@ -68,29 +78,35 @@ export default function Header() {
         <Link
           to="/"
           className={styles.logo}
-          aria-label="GJ Parfums - Página inicial"
+          aria-label="Oude Parfums - Página inicial"
           onClick={() => setMenuOpen(false)}
         >
-          <span className={styles.logoTitle}>GJ</span>
-
-          <span className={styles.logoSubtitle}>
-            PARFUMS
-          </span>
+          <img
+            src={logo}
+            alt="Oude Parfums"
+            className={styles.logoImage}
+          />
         </Link>
 
-        {/* Menu para celulares */}
+        {/* Menu mobile */}
 
         <button
           type="button"
           className={styles.menuButton}
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() =>
+            setMenuOpen((anterior) => !anterior)
+          }
           aria-label={
             menuOpen ? 'Fechar menu' : 'Abrir menu'
           }
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
         >
-          {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          {menuOpen ? (
+            <X size={26} />
+          ) : (
+            <Menu size={26} />
+          )}
         </button>
 
         {/* Navegação */}
@@ -119,34 +135,55 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Pesquisa */}
+        {/* Pesquisa e redes sociais */}
 
-        <form
-          className={styles.searchForm}
-          onSubmit={handleSearch}
-          role="search"
-        >
-          <input
-            type="search"
-            placeholder="Buscar fragrância..."
-            aria-label="Pesquisar perfumes"
-            className={styles.searchInput}
-            value={search}
-            maxLength={100}
-            onChange={(event) =>
-              setSearch(event.target.value)
-            }
-          />
+        <div className={styles.headerActions}>
 
-          <button
-            type="submit"
-            className={styles.searchButton}
-            aria-label="Pesquisar"
+          <form
+            className={styles.searchForm}
+            onSubmit={handleSearch}
+            role="search"
           >
-            <Search size={20} strokeWidth={1.5} />
-          </button>
-        </form>
+            <input
+              type="search"
+              placeholder="Buscar fragrância..."
+              aria-label="Pesquisar perfumes"
+              className={styles.searchInput}
+              value={search}
+              maxLength={100}
+              onChange={(event) =>
+                setSearch(event.target.value)
+              }
+            />
+
+            <button
+              type="submit"
+              className={styles.searchButton}
+              aria-label="Pesquisar"
+            >
+              <Search size={20} strokeWidth={1.5} />
+            </button>
+
+          </form>
+
+          {/* Instagram */}
+
+          {instagram && (
+            <a
+              href={`https://www.instagram.com/${instagram}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram da Oude Parfums"
+              className={styles.instagramLink}
+            >
+              <FaInstagram size={24} />
+            </a>
+          )}
+
+        </div>
+
       </div>
+
     </header>
   );
 }

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-
 import { siteConfig } from '../../../../config/site.config';
 
 import styles from './Hero.module.css';

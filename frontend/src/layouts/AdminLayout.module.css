@@ -1,23 +1,17 @@
-/* =========================
-   ESTRUTURA PRINCIPAL
-========================= */
+/* Estrutura principal */
 
 .layout {
   display: grid;
-
   grid-template-columns: 250px minmax(0, 1fr);
 
   width: 100%;
   min-height: 100dvh;
 
   background-color: #f8f6f2;
-
   font-family: var(--font-body);
 }
 
-/* =========================
-   MENU LATERAL
-========================= */
+/* Menu lateral */
 
 .sidebar {
   position: sticky;
@@ -36,70 +30,67 @@
   );
 
   overflow-y: auto;
-
   color: #ffffff;
 }
 
-/* =========================
-   IDENTIDADE VISUAL
-========================= */
+/* Identidade visual */
 
 .brand {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 
   padding-block: 12px 24px;
 }
 
-.logoTitle {
-  font-family: var(--font-title);
-  font-size: 4rem;
-  font-weight: 500;
-  line-height: 0.9;
+.brand > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  letter-spacing: -3px;
-
-  color: #e5bd80;
+  max-width: 100%;
+  text-decoration: none;
 }
 
-.logoSubtitle {
-  margin-top: 10px;
+.brand > a:focus-visible {
+  outline: 2px solid #e5bd80;
+  outline-offset: 4px;
+}
 
-  font-family: var(--font-title);
-  font-size: 0.85rem;
-  font-weight: 600;
+.logoImage {
+  display: block;
 
-  letter-spacing: 6px;
+  width: 195px;
+  max-width: 100%;
+  height: auto;
 
-  color: #e5bd80;
+  object-fit: contain;
+
+  filter: brightness(1.6) saturate(0.8);
 }
 
 .brandDescription {
-  margin-top: 18px;
+  margin-top: 14px;
 
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   font-weight: 500;
-
   letter-spacing: 2px;
 
   color: #c9b7a6;
 }
 
-/* =========================
-   DIVISÓRIA
-========================= */
+/* Divisórias */
 
 .divider {
   width: 100%;
   height: 1px;
+  flex-shrink: 0;
 
   background-color: rgba(229, 189, 128, 0.2);
 }
 
-/* =========================
-   NAVEGAÇÃO
-========================= */
+/* Navegação */
 
 .navigation {
   display: flex;
@@ -122,14 +113,11 @@
   color: #c9b7a6;
 }
 
-/* Links */
-
 .navLink {
   position: relative;
 
   display: flex;
   align-items: center;
-
   gap: 12px;
 
   min-height: 46px;
@@ -141,7 +129,6 @@
   font-weight: 500;
 
   color: #e0d3c6;
-
   text-decoration: none;
 
   transition:
@@ -153,10 +140,14 @@
   flex-shrink: 0;
 }
 
-.navLink:not(.disabled):hover {
+.navLink:not(:disabled):hover {
   background-color: rgba(229, 189, 128, 0.1);
-
   color: #e5bd80;
+}
+
+.navLink:focus-visible {
+  outline: 2px solid #e5bd80;
+  outline-offset: 2px;
 }
 
 /* Página selecionada */
@@ -165,7 +156,6 @@
   background-color: #6b4931;
 
   font-weight: 600;
-
   color: #e5bd80;
 }
 
@@ -180,9 +170,10 @@
   width: 3px;
 
   border-radius: 0 3px 3px 0;
-
   background-color: #e5bd80;
 }
+
+/* Parte inferior do menu */
 
 .sidebarFooter {
   display: flex;
@@ -198,9 +189,62 @@
   margin-bottom: 14px;
 }
 
-/* =========================
-   ÁREA PRINCIPAL
-========================= */
+/* Encerrar sessão */
+
+.logoutButton {
+  width: 100%;
+
+  justify-content: flex-start;
+
+  border: none;
+  background: transparent;
+
+  font-family: inherit;
+  font-weight: 500;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.logoutButton:not(:disabled):hover {
+  background-color: #faeae6;
+  color: #943b2a;
+}
+
+.logoutButton:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.logoutButton:focus-visible {
+  outline: 2px solid #c6a16b;
+  outline-offset: 3px;
+}
+
+/* Erro ao encerrar sessão */
+
+.logoutError {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 8px;
+  padding: 10px;
+  margin-top: 8px;
+
+  border-radius: 6px;
+  background-color: #faeae6;
+
+  color: #943b2a;
+
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.logoutError svg {
+  flex-shrink: 0;
+}
+
+/* Área principal */
 
 .main {
   display: flex;
@@ -211,9 +255,7 @@
   min-height: 100dvh;
 }
 
-/* =========================
-   CABEÇALHO ADMINISTRATIVO
-========================= */
+/* Cabeçalho administrativo */
 
 .header {
   display: flex;
@@ -226,7 +268,6 @@
   padding: 16px 32px;
 
   background-color: #ffffff;
-
   border-bottom: 1px solid #e5ded5;
 }
 
@@ -246,13 +287,10 @@
 
 .headerDescription {
   font-size: 0.75rem;
-
   color: #756458;
 }
 
-/* =========================
-   PERFIL
-========================= */
+/* Perfil */
 
 .profile {
   display: flex;
@@ -266,7 +304,6 @@
   flex-direction: column;
 
   gap: 4px;
-
   text-align: right;
 }
 
@@ -279,7 +316,6 @@
 
 .profileRole {
   font-size: 0.7rem;
-
   color: #756458;
 }
 
@@ -301,9 +337,7 @@
   color: #9c7138;
 }
 
-/* =========================
-   CONTEÚDO DAS PÁGINAS
-========================= */
+/* Conteúdo das páginas */
 
 .content {
   flex: 1;
@@ -314,18 +348,7 @@
   padding: 32px;
 }
 
-/* =========================
-   ACESSIBILIDADE
-========================= */
-
-.navLink:focus-visible {
-  outline: 2px solid #e5bd80;
-  outline-offset: 2px;
-}
-
-/* =========================
-   TABLETS
-========================= */
+/* Tablets */
 
 @media (max-width: 1024px) {
   .layout {
@@ -334,6 +357,10 @@
 
   .sidebar {
     padding-inline: 12px;
+  }
+
+  .logoImage {
+    width: 170px;
   }
 
   .header {
@@ -349,9 +376,7 @@
   }
 }
 
-/* =========================
-   CELULARES
-========================= */
+/* Celulares */
 
 @media (max-width: 768px) {
   .layout {
@@ -373,12 +398,8 @@
     padding-block: 8px 16px;
   }
 
-  .logoTitle {
-    font-size: 3rem;
-  }
-
-  .logoSubtitle {
-    font-size: 0.7rem;
+  .logoImage {
+    width: 185px;
   }
 
   .brandDescription {
@@ -387,12 +408,9 @@
 
   .navigation {
     display: grid;
-
-    grid-template-columns:
-      repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
     gap: 8px;
-
     margin-top: 16px;
   }
 
@@ -404,7 +422,6 @@
     justify-content: center;
 
     gap: 7px;
-
     padding: 10px;
 
     font-size: 0.75rem;
@@ -419,13 +436,15 @@
 
   .sidebarFooter .divider {
     grid-column: 1 / -1;
-
     margin-bottom: 8px;
+  }
+
+  .logoutError {
+    grid-column: 1 / -1;
   }
 
   .header {
     min-height: 70px;
-
     padding: 14px 18px;
   }
 
@@ -446,18 +465,19 @@
   }
 }
 
-/* =========================
-   CELULARES MENORES
-========================= */
+/* Celulares menores */
 
 @media (max-width: 480px) {
   .navigation {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .navLink {
     justify-content: flex-start;
+  }
+
+  .logoImage {
+    width: 170px;
   }
 
   .content {
@@ -470,67 +490,10 @@
   }
 }
 
+/* Acessibilidade */
+
 @media (prefers-reduced-motion: reduce) {
   .navLink {
     transition: none;
   }
-}
-/* Encerrar sessão */
-
-.logoutButton {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-
-  border: none;
-  background: transparent;
-
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 500;
-  text-align: left;
-
-  cursor: pointer;
-
-  transition: background-color 0.2s,
-              color 0.2s;
-}
-
-.logoutButton:not(:disabled):hover {
-  background-color: #faeae6;
-  color: #943b2a;
-}
-
-.logoutButton:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
-
-.logoutButton:focus-visible {
-  outline: 2px solid #c6a16b;
-  outline-offset: 3px;
-}
-  
-/* Erro ao encerrar sessão */
-
-.logoutError {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-
-  padding: 10px;
-  margin-top: 8px;
-
-  border-radius: 6px;
-  background-color: #faeae6;
-
-  color: #943b2a;
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.logoutError svg {
-  flex-shrink: 0;
 }

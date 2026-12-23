@@ -6,6 +6,7 @@ import {
 import { Link } from 'react-router-dom';
 import { LockKeyhole } from 'lucide-react';
 
+import logo from '../../assets/images/brand/oude-parfums.png';
 import { siteConfig } from '../../config/site.config';
 
 import styles from './Footer.module.css';
@@ -20,7 +21,7 @@ const navigation = [
 function formatPhone(phone: string): string {
   return phone.replace(
     /^55(\d{2})(\d{5})(\d{4})$/,
-    '($1) $2-$3'
+    '($1) $2-$3',
   );
 }
 
@@ -37,20 +38,18 @@ export default function Footer() {
         <Link
           to="/"
           className={styles.logo}
-          aria-label="GJ Parfums - Página inicial"
+          aria-label="Oude Parfums - Página inicial"
         >
-          <span className={styles.logoTitle}>
-            GJ
-          </span>
-
-          <span className={styles.logoSubtitle}>
-            PARFUMS
-          </span>
+          <img
+            src={logo}
+            alt="Oude Parfums"
+            className={styles.logoImage}
+          />
         </Link>
 
         <div className={styles.divider} />
 
-        {/* Menu de navegação */}
+        {/* Navegação */}
 
         <nav
           className={styles.navigation}
@@ -93,7 +92,6 @@ export default function Footer() {
         {/* Redes sociais */}
 
         <div className={styles.social}>
-
           {contact.instagram && (
             <a
               href={`https://www.instagram.com/${contact.instagram}/`}
@@ -105,17 +103,16 @@ export default function Footer() {
               <FaInstagram />
             </a>
           )}
-
         </div>
 
       </div>
 
-      {/* Parte inferior do rodapé */}
+      {/* Parte inferior */}
 
       <div className={`container ${styles.bottom}`}>
 
         <span className={styles.copyright}>
-          © {new Date().getFullYear()} GJ Parfums.
+          © {new Date().getFullYear()} Oude Parfums.
           Todos os direitos reservados.
         </span>
 
@@ -124,7 +121,6 @@ export default function Footer() {
           className={styles.adminLink}
         >
           <LockKeyhole size={14} />
-
           Área administrativa
         </Link>
 

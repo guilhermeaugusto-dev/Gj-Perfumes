@@ -23,6 +23,8 @@ import {
   AlertCircle,
 } from 'lucide-react';
 
+import logo from '../assets/images/brand/oude-parfums.png';
+
 import { useAuth } from '../features/auth/hooks/useAuth';
 
 import styles from './AdminLayout.module.css';
@@ -53,36 +55,37 @@ const navigation = [
     end: true,
   },
   {
-  label: 'Contas a receber',
-  path: '/admin/recebimentos',
-  icon: HandCoins,
-  end: false,
-},
+    label: 'Contas a receber',
+    path: '/admin/recebimentos',
+    icon: HandCoins,
+    end: false,
+  },
   {
-  label: 'Lixeira',
-  path: '/admin/lixeira',
-  icon: Trash2,
-  end: true,
-},
-{
-  label: 'Vendas',
-  path: '/admin/vendas',
-  icon: ShoppingBag,
-  end: true,
-},
-{
-  label: 'Histórico de vendas',
-  path: '/admin/vendas/historico',
-  icon: ReceiptText,
-  end: false,
-},
-{
-  label: 'Caixa',
-  path: '/admin/caixa',
-  icon: Wallet,
-  end: true,
-},
+    label: 'Lixeira',
+    path: '/admin/lixeira',
+    icon: Trash2,
+    end: true,
+  },
+  {
+    label: 'Vendas',
+    path: '/admin/vendas',
+    icon: ShoppingBag,
+    end: true,
+  },
+  {
+    label: 'Histórico de vendas',
+    path: '/admin/vendas/historico',
+    icon: ReceiptText,
+    end: false,
+  },
+  {
+    label: 'Caixa',
+    path: '/admin/caixa',
+    icon: Wallet,
+    end: true,
+  },
 ];
+
 export default function AdminLayout() {
   const navigate = useNavigate();
 
@@ -97,9 +100,7 @@ export default function AdminLayout() {
   /* Encerrar sessão */
 
   async function handleLogout() {
-    if (isLoggingOut) {
-      return;
-    }
+    if (isLoggingOut) return;
 
     setIsLoggingOut(true);
     setLogoutError('');
@@ -112,7 +113,7 @@ export default function AdminLayout() {
       });
     } catch {
       setLogoutError(
-        'Não foi possível sair da conta. Tente novamente.'
+        'Não foi possível sair da conta. Tente novamente.',
       );
     } finally {
       setIsLoggingOut(false);
@@ -138,13 +139,16 @@ export default function AdminLayout() {
 
         <div className={styles.brand}>
 
-          <span className={styles.logoTitle}>
-            GJ
-          </span>
-
-          <span className={styles.logoSubtitle}>
-            PARFUMS
-          </span>
+          <Link
+            to="/admin"
+            aria-label="Oude Parfums - Dashboard"
+          >
+            <img
+              src={logo}
+              alt="Oude Parfums"
+              className={styles.logoImage}
+            />
+          </Link>
 
           <span className={styles.brandDescription}>
             ADMINISTRAÇÃO
@@ -160,7 +164,6 @@ export default function AdminLayout() {
           className={styles.navigation}
           aria-label="Menu administrativo"
         >
-
           <span className={styles.navTitle}>
             Gerenciamento
           </span>
@@ -179,15 +182,12 @@ export default function AdminLayout() {
                   }`
                 }
               >
-
                 <Icon size={20} />
 
                 <span>{item.label}</span>
-
               </NavLink>
             );
           })}
-
         </nav>
 
         {/* Links inferiores */}
@@ -202,11 +202,9 @@ export default function AdminLayout() {
             target="_blank"
             rel="noopener noreferrer"
           >
-
             <ExternalLink size={19} />
 
             <span>Ver catálogo</span>
-
           </Link>
 
           {/* Encerrar sessão */}
@@ -218,7 +216,6 @@ export default function AdminLayout() {
             disabled={isLoggingOut}
             aria-busy={isLoggingOut}
           >
-
             <LogOut size={19} />
 
             <span>
@@ -226,7 +223,6 @@ export default function AdminLayout() {
                 ? 'Saindo...'
                 : 'Sair da conta'}
             </span>
-
           </button>
 
           {/* Erro ao encerrar sessão */}
@@ -261,7 +257,7 @@ export default function AdminLayout() {
             </h1>
 
             <p className={styles.headerDescription}>
-              Gerenciamento do catálogo GJ Parfums
+              Gerenciamento da Oude Parfums
             </p>
 
           </div>
@@ -283,9 +279,7 @@ export default function AdminLayout() {
             </div>
 
             <div className={styles.avatar}>
-
               <UserRound size={22} />
-
             </div>
 
           </div>
@@ -295,9 +289,7 @@ export default function AdminLayout() {
         {/* Conteúdo das páginas */}
 
         <main className={styles.content}>
-
           <Outlet />
-
         </main>
 
       </div>

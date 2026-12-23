@@ -1,34 +1,12 @@
-.adminLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #d8b780;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.adminLink:hover {
-  color: #ffffff;
-}
-
-.adminLink:focus-visible {
-  outline: 2px solid #d8b780;
-  outline-offset: 4px;
-}.footer {
+.footer {
   width: 100%;
-
   margin-top: 28px;
 
   background-color: #fefcfb;
-
   border-top: 1px solid #e5ded5;
 }
 
-/* =========================
-   ESTRUTURA PRINCIPAL
-========================= */
+/* Estrutura */
 
 .content {
   display: flex;
@@ -36,52 +14,32 @@
   justify-content: space-between;
 
   gap: 28px;
-
   min-height: 100px;
   padding-block: 12px;
 }
 
-/* =========================
-   LOGO
-========================= */
+/* Logo */
 
 .logo {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
 
   flex-shrink: 0;
-
-  min-width: 125px;
-
-  color: #a67938;
+  text-decoration: none;
 }
 
-.logoTitle {
-  font-family: var(--font-title);
-  font-size: 3.5rem;
-  font-weight: 500;
-  line-height: 0.9;
+.logoImage {
+  display: block;
 
-  color: #a67938;
+  width: 190px;
+  max-width: 100%;
+  height: auto;
+
+  object-fit: contain;
 }
 
-.logoSubtitle {
-  margin-top: 8px;
-
-  font-family: var(--font-title);
-  font-size: 0.75rem;
-  font-weight: 600;
-
-  letter-spacing: 5px;
-
-  color: #492819;
-}
-
-/* =========================
-   LINHAS DIVISÓRIAS
-========================= */
+/* Linhas divisórias */
 
 .divider {
   width: 1px;
@@ -99,9 +57,7 @@
   );
 }
 
-/* =========================
-   MENU DE NAVEGAÇÃO
-========================= */
+/* Navegação */
 
 .navigation {
   display: flex;
@@ -109,7 +65,6 @@
   justify-content: center;
 
   flex: 1;
-
   gap: 38px;
 }
 
@@ -119,7 +74,6 @@
   font-weight: 500;
 
   white-space: nowrap;
-
   color: #262626;
 
   transition: color var(--transition-fast);
@@ -129,9 +83,7 @@
   color: #a67938;
 }
 
-/* =========================
-   CONTATO
-========================= */
+/* Contato */
 
 .contact {
   display: flex;
@@ -152,7 +104,6 @@
   font-weight: 500;
 
   white-space: nowrap;
-
   color: #262626;
 
   transition: color var(--transition-fast);
@@ -160,15 +111,14 @@
 
 .whatsapp svg {
   color: #8c6635;
+  flex-shrink: 0;
 }
 
 .whatsapp:hover {
   color: #a67938;
 }
 
-/* =========================
-   REDES SOCIAIS
-========================= */
+/* Redes sociais */
 
 .social {
   display: flex;
@@ -176,7 +126,6 @@
   justify-content: center;
 
   gap: 24px;
-
   flex-shrink: 0;
 }
 
@@ -186,7 +135,6 @@
   justify-content: center;
 
   font-size: 23px;
-
   color: #8c6635;
 
   transition:
@@ -199,9 +147,53 @@
   transform: translateY(-2px);
 }
 
-/* =========================
-   TABLETS
-========================= */
+/* Parte inferior */
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  padding-block: 14px;
+
+  border-top: 1px solid #e5ded5;
+}
+
+.copyright {
+  font-size: 0.8rem;
+  font-weight: 400;
+
+  color: #74665b;
+}
+
+/* Acesso administrativo */
+
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  color: #78592b;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.adminLink:hover {
+  color: #492819;
+}
+
+.adminLink:focus-visible {
+  outline: 2px solid #a67938;
+  outline-offset: 4px;
+}
+
+/* Tablets */
 
 @media (max-width: 1200px) {
   .content {
@@ -216,14 +208,12 @@
     gap: 18px;
   }
 
-  .logo {
-    min-width: 100px;
+  .logoImage {
+    width: 170px;
   }
 }
 
-/* =========================
-   TABLETS MENORES
-========================= */
+/* Tablets menores */
 
 @media (max-width: 1024px) {
   .content {
@@ -243,9 +233,7 @@
   }
 }
 
-/* =========================
-   CELULARES
-========================= */
+/* Celulares */
 
 @media (max-width: 768px) {
   .content {
@@ -255,9 +243,12 @@
     padding-block: 28px;
   }
 
+  .logoImage {
+    width: 180px;
+  }
+
   .navigation {
     flex-wrap: wrap;
-
     gap: 20px;
   }
 
@@ -265,20 +256,25 @@
     font-size: 0.85rem;
   }
 
-  .logoTitle {
-    font-size: 3rem;
-  }
-
   .social {
     gap: 28px;
   }
+
+  .bottom {
+    flex-direction: column;
+
+    gap: 10px;
+    text-align: center;
+  }
 }
 
-/* =========================
-   CELULARES MENORES
-========================= */
+/* Celulares menores */
 
 @media (max-width: 480px) {
+  .logoImage {
+    width: 165px;
+  }
+
   .navigation {
     gap: 16px;
   }
@@ -289,58 +285,5 @@
 
   .socialLink {
     font-size: 22px;
-  }
-}
-/* Parte inferior do rodapé */
-
-.bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 16px;
-  padding-block: 12px;
-
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.copyright {
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: #e3d4c5;
-}
-
-/* Acesso administrativo */
-
-.adminLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-
-  font-size: 0.85rem;
-  font-weight: 500;
-
-  color: #d8b780;
-  text-decoration: none;
-
-  transition: color 0.2s ease;
-}
-
-.adminLink:hover {
-  color: #ffffff;
-}
-
-.adminLink:focus-visible {
-  outline: 2px solid #d8b780;
-  outline-offset: 4px;
-}
-
-/* Responsividade */
-
-@media (max-width: 768px) {
-  .bottom {
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
   }
 }

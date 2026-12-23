@@ -1,6 +1,4 @@
-/* =========================
-   PÁGINA PRINCIPAL
-========================= */
+/* Página principal */
 
 .page {
   display: flex;
@@ -32,13 +30,10 @@
   max-width: 440px;
 }
 
-/* =========================
-   CARD DE LOGIN
-========================= */
+/* Card */
 
 .card {
   width: 100%;
-
   padding: 36px;
 
   background-color: #fffdfb;
@@ -46,13 +41,10 @@
   border: 1px solid #d8c7af;
   border-radius: 16px;
 
-  box-shadow:
-    0 8px 32px rgba(73, 40, 25, 0.08);
+  box-shadow: 0 8px 32px rgba(73, 40, 25, 0.08);
 }
 
-/* =========================
-   CABEÇALHO
-========================= */
+/* Cabeçalho */
 
 .header {
   display: flex;
@@ -60,55 +52,35 @@
   align-items: center;
 
   text-align: center;
-
   margin-bottom: 28px;
 }
 
-/* =========================
-   LOGO PROVISÓRIA
-========================= */
+/* Logo */
 
 .logo {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  justify-content: center;
+
+  width: 100%;
 }
 
-.logoTitle {
-  font-family: var(--font-title);
-  font-size: 4.5rem;
-  font-weight: 500;
-  line-height: 0.9;
-
-  letter-spacing: -4px;
-
-  color: #9c7138;
+.logoImage {
+  display: block;
+  width: 220px;
+  height: 65px;
+  object-fit: contain;
 }
-
-.logoSubtitle {
-  margin-top: 10px;
-
-  font-family: var(--font-title);
-  font-size: 0.85rem;
-  font-weight: 600;
-
-  letter-spacing: 7px;
-
-  color: #492819;
-}
-
 .divider {
   width: 45px;
   height: 2px;
 
-  margin-block: 22px;
+  margin-block: 20px;
 
   background-color: #c6a16b;
 }
 
-/* =========================
-   TÍTULO E DESCRIÇÃO
-========================= */
+/* Título */
 
 .title {
   font-family: var(--font-title);
@@ -129,9 +101,7 @@
   color: #756458;
 }
 
-/* =========================
-   FORMULÁRIO
-========================= */
+/* Formulário */
 
 .form {
   display: flex;
@@ -155,18 +125,14 @@
   color: #492819;
 }
 
-/* =========================
-   CAMPOS DE ENTRADA
-========================= */
+/* Campos */
 
 .inputWrapper {
   display: flex;
   align-items: center;
 
   gap: 12px;
-
   min-height: 48px;
-
   padding-inline: 14px;
 
   background-color: #ffffff;
@@ -188,14 +154,12 @@
 
 .inputIcon {
   flex-shrink: 0;
-
   color: #9c7138;
 }
 
 .inputWrapper input {
   width: 100%;
   min-width: 0;
-
   height: 46px;
 
   background: transparent;
@@ -213,9 +177,11 @@
   color: #958b81;
 }
 
-/* =========================
-   MOSTRAR E OCULTAR SENHA
-========================= */
+.inputWrapper input:disabled {
+  cursor: not-allowed;
+}
+
+/* Mostrar e ocultar senha */
 
 .passwordToggle {
   display: flex;
@@ -223,26 +189,27 @@
   justify-content: center;
 
   flex-shrink: 0;
-
   padding: 5px;
 
   background: transparent;
   border: none;
 
   color: #9c7138;
-
   cursor: pointer;
 
   transition: color 0.2s ease;
 }
 
-.passwordToggle:hover {
+.passwordToggle:not(:disabled):hover {
   color: #492819;
 }
 
-/* =========================
-   BOTÃO ENTRAR
-========================= */
+.passwordToggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Botão entrar */
 
 .submitButton {
   display: flex;
@@ -270,7 +237,6 @@
   font-weight: 700;
 
   color: #492819;
-
   cursor: pointer;
 
   transition:
@@ -279,24 +245,24 @@
     color 0.2s ease;
 }
 
-.submitButton:hover {
+.submitButton:not(:disabled):hover {
   background: #8c6635;
-
   border-color: #8c6635;
-
   color: #ffffff;
 }
 
-/* =========================
-   MENSAGEM DE ERRO
-========================= */
+.submitButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Mensagem de erro */
 
 .error {
   display: flex;
   align-items: flex-start;
 
   gap: 10px;
-
   padding: 12px;
 
   background-color: #fff2ef;
@@ -315,9 +281,7 @@
   flex-shrink: 0;
 }
 
-/* =========================
-   RODAPÉ DO CARD
-========================= */
+/* Rodapé */
 
 .footer {
   display: flex;
@@ -348,9 +312,7 @@
   color: #492819;
 }
 
-/* =========================
-   INFORMAÇÃO DE ACESSO
-========================= */
+/* Informação de acesso */
 
 .security {
   display: flex;
@@ -358,7 +320,6 @@
   justify-content: center;
 
   gap: 8px;
-
   margin-top: 20px;
 
   font-family: var(--font-body);
@@ -368,12 +329,11 @@
 }
 
 .security svg {
+  flex-shrink: 0;
   color: #9c7138;
 }
 
-/* =========================
-   ACESSIBILIDADE
-========================= */
+/* Acessibilidade */
 
 .submitButton:focus-visible,
 .passwordToggle:focus-visible,
@@ -382,9 +342,7 @@
   outline-offset: 3px;
 }
 
-/* =========================
-   CELULARES
-========================= */
+/* Celulares */
 
 @media (max-width: 480px) {
   .page {
@@ -393,12 +351,11 @@
 
   .card {
     padding: 28px 22px;
-
     border-radius: 12px;
   }
 
-  .logoTitle {
-    font-size: 4rem;
+  .logoImage {
+    width: 210px;
   }
 
   .title {
@@ -421,16 +378,12 @@
     font-size: 0.7rem;
   }
 }
-.submitButton:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-}
 
-.inputWrapper input:disabled {
-  cursor: not-allowed;
-}
-
-.passwordToggle:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+@media (prefers-reduced-motion: reduce) {
+  .inputWrapper,
+  .passwordToggle,
+  .submitButton,
+  .backLink {
+    transition: none;
+  }
 }

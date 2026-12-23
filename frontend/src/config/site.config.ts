@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: 'GJ Parfums',
+  name: 'OUDE PARFUMS',
 
   description: 'Uma curadoria de fragrâncias.',
 

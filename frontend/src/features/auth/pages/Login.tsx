@@ -16,6 +16,8 @@ import {
   AlertCircle,
 } from 'lucide-react';
 
+import logo from '../../../assets/images/brand/oude-parfums.png';
+
 import { useAuth } from '../context/AuthContext';
 
 import styles from './Login.module.css';
@@ -24,28 +26,20 @@ export default function Login() {
   const { estado, entrar } = useAuth();
 
   const [email, setEmail] = useState('');
-
   const [password, setPassword] = useState('');
-
-  const [showPassword, setShowPassword] =
-    useState(false);
-
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
-
-  const [submitting, setSubmitting] =
-    useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const verificando =
     estado.status === 'verificando';
 
   const bloqueado = submitting || verificando;
 
-  /* Redirecionar se já estiver autenticado */
+  /* Redirecionar se estiver autenticado */
 
   if (estado.status === 'autenticado') {
-    return (
-      <Navigate to="/admin" replace />
-    );
+    return <Navigate to="/admin" replace />;
   }
 
   /* Realizar login */
@@ -55,9 +49,7 @@ export default function Login() {
   ) {
     event.preventDefault();
 
-    if (bloqueado) {
-      return;
-    }
+    if (bloqueado) return;
 
     setError('');
 
@@ -69,10 +61,7 @@ export default function Login() {
     setSubmitting(true);
 
     try {
-      await entrar(
-        email.trim(),
-        password,
-      );
+      await entrar(email.trim(), password);
 
       setPassword('');
       setShowPassword(false);
@@ -112,15 +101,11 @@ export default function Login() {
           <div className={styles.header}>
 
             <div className={styles.logo}>
-
-              <span className={styles.logoTitle}>
-                GJ
-              </span>
-
-              <span className={styles.logoSubtitle}>
-                PARFUMS
-              </span>
-
+              <img
+                src={logo}
+                alt="Oude Parfums"
+                className={styles.logoImage}
+              />
             </div>
 
             <div
@@ -136,7 +121,7 @@ export default function Login() {
             </h1>
 
             <p className={styles.description}>
-              Acesse sua conta para gerenciar o catálogo.
+              Acesse sua conta para gerenciar a Oude Parfums.
             </p>
 
           </div>
@@ -148,8 +133,6 @@ export default function Login() {
             onSubmit={handleSubmit}
             aria-busy={bloqueado}
           >
-
-            {/* Mensagem de erro */}
 
             {mensagemErro && (
               <div
@@ -217,11 +200,7 @@ export default function Login() {
                 <input
                   id="password"
                   name="password"
-                  type={
-                    showPassword
-                      ? 'text'
-                      : 'password'
-                  }
+                  type={showPassword ? 'text' : 'password'}
                   placeholder="Digite sua senha"
                   autoComplete="current-password"
                   value={password}
@@ -249,13 +228,11 @@ export default function Login() {
                       : 'Mostrar senha'
                   }
                 >
-
                   {showPassword ? (
                     <EyeOff size={19} />
                   ) : (
                     <Eye size={19} />
                   )}
-
                 </button>
 
               </div>
@@ -278,7 +255,7 @@ export default function Login() {
 
           </form>
 
-          {/* Voltar ao site */}
+          {/* Voltar ao catálogo */}
 
           <div className={styles.footer}>
 
