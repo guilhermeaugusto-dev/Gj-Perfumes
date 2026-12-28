@@ -326,6 +326,13 @@ router.patch(
 
     } catch (error) {
 
+      if (error instanceof AppError) {
+        res.status(error.statusCode).json({
+          message: error.message,
+        });
+        return;
+      }
+
       /* Código duplicado */
 
       if (verificarConflitoCodigo(error)) {

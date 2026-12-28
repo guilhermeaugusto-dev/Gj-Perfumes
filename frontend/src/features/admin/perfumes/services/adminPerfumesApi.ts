@@ -1,4 +1,5 @@
 import type {
+  CondicaoDesconto,
   Perfume,
   PerfumeCategory,
 } from '../../../catalog/types/perfume';
@@ -29,13 +30,18 @@ export interface CriarPerfumeInput {
 
 export type AtualizarPerfumeInput = Partial<
   Omit<CriarPerfumeInput, 'quantidade'>
->;
+> & {
+  precoPromocional?: number | null;
+  promocaoDestaque?: boolean;
+  condicoesDesconto?: CondicaoDesconto[];
+};
 
 type PerfumeApi = Omit<
   PerfumeAdministrativo,
-  'imagemUrl'
+  'imagemUrl' | 'imagensUrl'
 > & {
   imagemUrl: string | null;
+  imagensUrl: string[];
 };
 
 /* Adaptar resposta da API */
@@ -46,8 +52,13 @@ function adaptarPerfume(
 
   const {
     imagemUrl,
+    imagensUrl,
     ...perfume
   } = item;
+
+  const galeria = imagemUrl && !imagensUrl.includes(imagemUrl)
+    ? [imagemUrl, ...imagensUrl]
+    : imagensUrl;
 
   return {
     ...perfume,
@@ -55,6 +66,7 @@ function adaptarPerfume(
     ...(imagemUrl
       ? { imagemUrl }
       : {}),
+    imagensUrl: galeria,
   };
 
 }
@@ -188,20 +200,22 @@ export async function excluirPerfume(
 
 }
 
-/* Enviar fotografia */
+/* Enviar fotografias */
 
-export async function enviarImagemPerfume(
+export async function enviarImagensPerfume(
   id: string,
-  arquivo: File,
-): Promise<string> {
+  arquivos: File[],
+): Promise<{ imagemUrl: string; imagensUrl: string[] }> {
 
   const formData = new FormData();
 
-  formData.append('imagem', arquivo);
+  for (const arquivo of arquivos) {
+    formData.append('imagens', arquivo);
+  }
 
   const response = await fetch(
 
-    `${API_URL}/${encodeURIComponent(id)}/imagem`,
+    `${API_URL}/${encodeURIComponent(id)}/imagens`,
 
     {
       method: 'POST',
@@ -218,9 +232,10 @@ export async function enviarImagemPerfume(
 
   const resultado: {
     imagemUrl: string;
+    imagensUrl: string[];
   } = await response.json();
 
-  return resultado.imagemUrl;
+  return resultado;
 
 }
 

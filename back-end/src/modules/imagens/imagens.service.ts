@@ -105,7 +105,10 @@ export async function removerImagemSemReferencia(
     const perfume = await prisma.perfume.findFirst({
 
       where: {
-        imagemUrl,
+        OR: [
+          { imagemUrl },
+          { imagensUrl: { has: imagemUrl } },
+        ],
       },
 
       select: {

@@ -3,7 +3,7 @@ import 'dotenv/config';
 import { input, password } from '@inquirer/prompts';
 import { z } from 'zod';
 
-import { prisma } from '../database/prisma.js';
+import { prismaAdmin as prisma } from './prisma-admin.js';
 
 import {
   gerarHashSenha,

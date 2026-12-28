@@ -18,8 +18,8 @@ import styles from './PerfumeForm.module.css';
 
 interface Props {
   nome?: string | undefined;
-  imagemPreview?: string | undefined;
-  imagemSelecionada: ImagemSelecionada | null;
+  imagensPreview: string[];
+  imagensSelecionadas: ImagemSelecionada[];
   destaque: boolean;
   disabled: boolean;
 
@@ -27,14 +27,14 @@ interface Props {
     event: ChangeEvent<HTMLInputElement>,
   ) => void;
 
-  onCancelarImagem: () => void;
+  onCancelarImagem: (index: number) => void;
   onDestaque: (valor: boolean) => void;
 }
 
 export default function PerfumeSidebar({
   nome,
-  imagemPreview,
-  imagemSelecionada,
+  imagensPreview,
+  imagensSelecionadas,
   destaque,
   disabled,
   onSelecionarImagem,
@@ -57,14 +57,38 @@ export default function PerfumeSidebar({
 
         <div className={styles.imageContent}>
 
-          <div className={styles.imagePreview}>
+          <div className={styles.imageGallery}>
 
-            {imagemPreview ? (
+            {imagensPreview.length > 0 ? (
 
-              <img
-                src={imagemPreview}
-                alt={nome ?? 'Fotografia do perfume'}
-              />
+              imagensPreview.map((imagem, index) => (
+                <div
+                  className={styles.imageThumbnail}
+                  key={`${imagem}-${index}`}
+                >
+                  <img
+                    src={imagem}
+                    alt={`${nome ?? 'Fotografia do perfume'} ${index + 1}`}
+                  />
+                  {imagensSelecionadas.some((selecionada) =>
+                    selecionada.previewUrl === imagem
+                  ) && (
+                    <button
+                      type="button"
+                      className={styles.removeImageButton}
+                      onClick={() => onCancelarImagem(
+                        imagensSelecionadas.findIndex((selecionada) =>
+                          selecionada.previewUrl === imagem
+                        )
+                      )}
+                      disabled={disabled}
+                    >
+                      <X size={15} />
+                      Remover
+                    </button>
+                  )}
+                </div>
+              ))
 
             ) : (
 
@@ -81,6 +105,7 @@ export default function PerfumeSidebar({
             ref={inputRef}
             type="file"
             accept="image/jpeg,image/png,image/webp"
+            multiple
             onChange={onSelecionarImagem}
             disabled={disabled}
             hidden
@@ -94,33 +119,13 @@ export default function PerfumeSidebar({
           >
             <ImagePlus size={21} />
 
-            {imagemPreview
-              ? 'Trocar fotografia'
-              : 'Selecionar fotografia'}
+            {imagensPreview.length > 0
+              ? 'Adicionar fotografias'
+              : 'Selecionar fotografias'}
           </button>
 
-          {imagemSelecionada && (
-
-            <>
-              <p className={styles.selectedImageName}>
-                {imagemSelecionada.arquivo.name}
-              </p>
-
-              <button
-                type="button"
-                className={styles.removeImageButton}
-                onClick={onCancelarImagem}
-                disabled={disabled}
-              >
-                <X size={17} />
-                Cancelar seleção
-              </button>
-            </>
-
-          )}
-
           <p className={styles.imageHint}>
-            JPEG, PNG ou WebP. Até 5 MB.
+            JPEG, PNG ou WebP. Até 5 MB cada, máximo de 10 fotografias.
           </p>
 
         </div>

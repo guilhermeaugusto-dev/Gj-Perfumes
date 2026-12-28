@@ -7,11 +7,12 @@ import {
   useNavigate,
 } from 'react-router-dom';
 
-import { Search, Menu, X } from 'lucide-react';
+import { Search, Menu, X, ShoppingCart } from 'lucide-react';
 import { FaInstagram } from 'react-icons/fa';
 
 import logo from '../../assets/images/brand/oude-parfums.png';
 import { siteConfig } from '../../config/site.config';
+import { useCart } from '../../features/cart/context/CartContext';
 
 import styles from './Header.module.css';
 
@@ -23,6 +24,7 @@ export default function Header() {
 
   const navigate = useNavigate();
   const location = useLocation();
+  const { itemCount } = useCart();
 
   const { instagram } = siteConfig.contact;
 
@@ -165,6 +167,22 @@ export default function Header() {
             </button>
 
           </form>
+
+          <Link
+            to="/carrinho"
+            className={styles.cartLink}
+            aria-label={`Carrinho, ${itemCount} ${
+              itemCount === 1 ? 'item' : 'itens'
+            }`}
+          >
+            <ShoppingCart size={23} />
+            <span>Carrinho</span>
+            {itemCount > 0 && (
+              <span className={styles.cartCount}>
+                {itemCount > 99 ? '99+' : itemCount}
+              </span>
+            )}
+          </Link>
 
           {/* Instagram */}
 

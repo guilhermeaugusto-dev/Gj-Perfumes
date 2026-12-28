@@ -6,6 +6,10 @@ import type {
   StatusConta,
 } from '../../receivables/services/receivablesApi';
 
+import type {
+  PacotePlanilhaVendas,
+} from './salesSpreadsheet';
+
 const API_URL = '/api/admin/vendas';
 
 /* Resumo da venda */
@@ -70,6 +74,35 @@ interface RespostaVendas {
   };
 }
 
+export interface ErroImportacaoPlanilha {
+  linha: number;
+  codigo?: string;
+  mensagem: string;
+}
+
+export interface PreviaImportacaoPlanilha {
+  arquivoHash: string;
+  linhas: PacotePlanilhaVendas['linhas'];
+  linhasValidas: number;
+  linhasComErro: number;
+  repetidas: number;
+  totalVendas: string;
+  erros: ErroImportacaoPlanilha[];
+}
+
+export interface ResultadoImportacaoPlanilha {
+  importadas: number;
+  repetidas: number;
+  linhasComErro: number;
+  erros: ErroImportacaoPlanilha[];
+}
+
+export type FormaPagamentoPadraoImportacao =
+  | 'pix'
+  | 'dinheiro'
+  | 'debito'
+  | 'credito';
+
 /* Cancelamento */
 
 export interface CancelarVendaInput {
@@ -106,6 +139,65 @@ export async function listarVendas(
   );
 
   return response.json();
+}
+
+export async function analisarImportacaoVendas(
+  pacote: PacotePlanilhaVendas,
+): Promise<PreviaImportacaoPlanilha> {
+  const response = await fetch(`${API_URL}/importacao/preview`, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(pacote),
+  });
+
+  await verificarResposta(
+    response,
+    'Não foi possível analisar a planilha.',
+  );
+
+  return response.json();
+}
+
+export async function importarPlanilhaVendas(
+  pacote: PacotePlanilhaVendas,
+): Promise<ResultadoImportacaoPlanilha> {
+  const response = await fetch(`${API_URL}/importacao`, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(pacote),
+  });
+
+  await verificarResposta(
+    response,
+    'Não foi possível importar as vendas.',
+  );
+
+  return response.json();
+}
+
+export async function exportarPlanilhaVendas(
+  params: URLSearchParams,
+): Promise<Blob> {
+  const response = await fetch(
+    `${API_URL}/exportar?${params.toString()}`,
+    {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    },
+  );
+
+  await verificarResposta(
+    response,
+    'Não foi possível exportar a planilha.',
+  );
+
+  return response.blob();
 }
 
 /* Consultar detalhes */

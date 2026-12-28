@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Perfume: 'Perfume',
   Administrador: 'Administrador',
+  SessaoAdministrador: 'SessaoAdministrador',
   MovimentacaoEstoque: 'MovimentacaoEstoque',
   Venda: 'Venda',
   ItemVenda: 'ItemVenda',
@@ -88,10 +89,14 @@ export const PerfumeScalarFieldEnum = {
   volumeMl: 'volumeMl',
   custoUnitario: 'custoUnitario',
   preco: 'preco',
+  precoPromocional: 'precoPromocional',
   quantidade: 'quantidade',
   controlaEstoque: 'controlaEstoque',
   imagemUrl: 'imagemUrl',
+  imagensUrl: 'imagensUrl',
   destaque: 'destaque',
+  promocaoDestaque: 'promocaoDestaque',
+  condicoesDesconto: 'condicoesDesconto',
   ordemDestaque: 'ordemDestaque',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm',
@@ -111,6 +116,17 @@ export const AdministradorScalarFieldEnum = {
 } as const
 
 export type AdministradorScalarFieldEnum = (typeof AdministradorScalarFieldEnum)[keyof typeof AdministradorScalarFieldEnum]
+
+
+export const SessaoAdministradorScalarFieldEnum = {
+  id: 'id',
+  criadoEm: 'criadoEm',
+  expiraEm: 'expiraEm',
+  revogadoEm: 'revogadoEm',
+  administradorId: 'administradorId'
+} as const
+
+export type SessaoAdministradorScalarFieldEnum = (typeof SessaoAdministradorScalarFieldEnum)[keyof typeof SessaoAdministradorScalarFieldEnum]
 
 
 export const MovimentacaoEstoqueScalarFieldEnum = {

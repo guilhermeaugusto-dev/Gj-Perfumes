@@ -15,6 +15,7 @@ export async function listarPerfumes(
     marca,
     status,
     destaque,
+    promocaoDestaque,
     ordenacao,
     pagina,
     limite,
@@ -69,6 +70,16 @@ export async function listarPerfumes(
   // Perfumes em destaque
   if (destaque !== undefined) {
     where.destaque = destaque;
+  }
+
+  if (promocaoDestaque !== undefined) {
+    where.promocaoDestaque = promocaoDestaque;
+
+    if (promocaoDestaque) {
+      where.precoPromocional = {
+        not: null,
+      };
+    }
   }
 
   // Ordenação
@@ -130,9 +141,13 @@ const skip = (pagina - 1) * limite;
         categoria: true,
         volumeMl: true,
         preco: true,
+        precoPromocional: true,
         quantidade: true,
         imagemUrl: true,
+        imagensUrl: true,
         destaque: true,
+        promocaoDestaque: true,
+        condicoesDesconto: true,
       },
     }),
 
@@ -148,6 +163,10 @@ const skip = (pagina - 1) * limite;
       ...perfume,
 
       preco: Number(perfume.preco),
+      precoPromocional:
+        perfume.precoPromocional !== null
+          ? Number(perfume.precoPromocional)
+          : null,
 
       status:
         perfume.quantidade > 0
@@ -195,9 +214,13 @@ export async function buscarPerfumePorId(
       categoria: true,
       volumeMl: true,
       preco: true,
+      precoPromocional: true,
       quantidade: true,
       imagemUrl: true,
+      imagensUrl: true,
       destaque: true,
+      promocaoDestaque: true,
+      condicoesDesconto: true,
     },
   });
 
@@ -209,6 +232,10 @@ export async function buscarPerfumePorId(
     ...perfume,
 
     preco: Number(perfume.preco),
+    precoPromocional:
+      perfume.precoPromocional !== null
+        ? Number(perfume.precoPromocional)
+        : null,
 
     status:
       perfume.quantidade > 0

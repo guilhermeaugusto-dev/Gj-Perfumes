@@ -67,10 +67,14 @@ model Perfume {
   volumeMl        Int
   custoUnitario   Decimal?  @db.Decimal(10, 2)
   preco           Decimal   @db.Decimal(10, 2)
+  precoPromocional Decimal? @db.Decimal(10, 2)
   quantidade      Int       @default(0)
   controlaEstoque Boolean   @default(true)
   imagemUrl       String?
+  imagensUrl      String[]  @default([])
   destaque        Boolean   @default(false)
+  promocaoDestaque Boolean  @default(false)
+  condicoesDesconto String[] @default([])
   ordemDestaque   Int?      @unique
   criadoEm        DateTime  @default(now())
   atualizadoEm    DateTime  @updatedAt
@@ -97,7 +101,7 @@ model Administrador {
   senhaHash    String
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
-
+  sessoes SessaoAdministrador[]
   vendas             Venda[]
   movimentacoes      MovimentacaoEstoque[]
   movimentacoesCaixa MovimentacaoCaixa[]
@@ -105,7 +109,19 @@ model Administrador {
 
   @@map("administradores")
 }
+model SessaoAdministrador {
+  id         String    @id @default(uuid()) @db.Uuid
+  criadoEm   DateTime  @default(now()) @db.Timestamptz(3)
+  expiraEm   DateTime  @db.Timestamptz(3)
+  revogadoEm DateTime? @db.Timestamptz(3)
 
+  administradorId String        @db.Uuid
+  administrador   Administrador @relation(fields: [administradorId], references: [id], onDelete: Restrict)
+
+  @@index([administradorId, expiraEm])
+  @@index([expiraEm])
+  @@map("sessoes_administradores")
+}
 // MOVIMENTAÇÕES DE ESTOQUE
 
 model MovimentacaoEstoque {

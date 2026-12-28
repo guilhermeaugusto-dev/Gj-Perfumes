@@ -133,6 +133,8 @@ app.use((req, res, next) => {
 app.use(
   express.json({
     limit: '100kb',
+    type: (req) =>
+      !req.url?.startsWith('/api/admin/vendas/importacao'),
   }),
 );
 
@@ -157,7 +159,7 @@ app.use(
 
 app.use('/api', apiRoutes);
 
-/* Rotas inexistentes da API */
+
 
 app.use('/api', (_req, res) => {
   res.status(404).json({

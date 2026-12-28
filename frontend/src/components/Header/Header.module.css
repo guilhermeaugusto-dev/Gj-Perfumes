@@ -101,6 +101,40 @@
   flex-shrink: 0;
 }
 
+.cartLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: #79552c;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cartLink:hover {
+  background: #f4ebe1;
+  color: #492819;
+}
+
+.cartCount {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: #943b2a;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
 /* Pesquisa */
 
 .searchForm {
@@ -191,6 +225,11 @@
 }
 
 .instagramLink:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 3px;
+}
+
+.cartLink:focus-visible {
   outline: 2px solid #9c7138;
   outline-offset: 3px;
 }

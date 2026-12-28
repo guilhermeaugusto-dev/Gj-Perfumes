@@ -1,8 +1,10 @@
 import { Router } from 'express';
+import express from 'express';
 import { z } from 'zod';
 
 import { AppError } from '../../errors/AppError.js';
 import { verificarOrigem } from '../../middlewares/origem.middleware.js';
+import { limitarUpload } from '../../middlewares/upload.middleware.js';
 import {
   resumoFinanceiroSchema,
 } from './vendas.schema.js';
@@ -29,6 +31,11 @@ import {
 import {
   cancelarVenda,
 } from './vendas-cancelamento.service.js';
+import {
+  analisarImportacaoVendas,
+  importarVendasPlanilha,
+} from './vendas-planilha.service.js';
+import { exportarPlanilhaVendas } from './vendas-planilha-exportacao.service.js';
 
 const router = Router();
 
@@ -106,6 +113,67 @@ router.get('/', async (req, res) => {
   const resultado = await listarVendas(validacao.data);
 
   res.status(200).json(resultado);
+});
+
+/* Pré-visualizar importação de vendas */
+router.post(
+  '/importacao/preview',
+  limitarUpload,
+  express.json({ limit: '2mb' }),
+  async (req, res) => {
+    const resultado = await analisarImportacaoVendas(req.body);
+
+    res.status(200).json(resultado);
+  },
+);
+
+/* Importar vendas históricas */
+router.post(
+  '/importacao',
+  verificarOrigem,
+  limitarUpload,
+  express.json({ limit: '2mb' }),
+  async (req, res) => {
+    const administrador = z.uuid().safeParse(
+      res.locals.administrador?.id,
+    );
+
+    if (!administrador.success) {
+      throw new AppError('Sessão inválida ou expirada.', 401);
+    }
+
+    const resultado = await importarVendasPlanilha(
+      req.body,
+      administrador.data,
+    );
+
+    res.status(200).json(resultado);
+  },
+);
+
+/* Exportar planilha de vendas */
+router.get('/exportar', async (req, res) => {
+  const validacao = listarVendasSchema.safeParse({
+    ...req.query,
+    pagina: 1,
+    limite: 48,
+  });
+
+  if (!validacao.success) {
+    throw new AppError('Filtros de exportação inválidos.', 400);
+  }
+
+  const arquivo = await exportarPlanilhaVendas(validacao.data);
+  const nome = `vendas-gj-parfums-${new Date()
+    .toISOString()
+    .slice(0, 10)}.xlsx`;
+
+  res.setHeader(
+    'Content-Type',
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  );
+  res.setHeader('Content-Disposition', `attachment; filename="${nome}"`);
+  res.status(200).send(arquivo);
 });
 
 /* Detalhes da venda */

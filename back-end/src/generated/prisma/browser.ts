@@ -28,6 +28,11 @@ export type Perfume = Prisma.PerfumeModel
  */
 export type Administrador = Prisma.AdministradorModel
 /**
+ * Model SessaoAdministrador
+ * 
+ */
+export type SessaoAdministrador = Prisma.SessaoAdministradorModel
+/**
  * Model MovimentacaoEstoque
  * 
  */

@@ -44,6 +44,7 @@
 /* Fotografia */
 
 .imageContainer {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -56,12 +57,96 @@
   border-radius: 10px;
 }
 
+.productGallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.imageThumbnails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.imageThumbnail {
+  width: 72px;
+  height: 72px;
+  padding: 4px;
+  overflow: hidden;
+  background: #f9f6f1;
+  border: 1px solid #e5ded5;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.imageThumbnailActive {
+  border: 2px solid #9c7138;
+}
+
+.imageThumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .image {
   display: block;
   width: 100%;
   height: 100%;
   padding: 24px;
   object-fit: contain;
+}
+
+.galleryArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #d8c7af;
+  border-radius: 50%;
+  color: #492819;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(73, 40, 25, 0.12);
+}
+
+.galleryArrow:hover {
+  background: #ffffff;
+  color: #79552c;
+}
+
+.galleryArrowPrevious {
+  left: 12px;
+}
+
+.galleryArrowNext {
+  right: 12px;
+}
+
+.galleryArrow:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 3px;
+}
+
+.promotionBadge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  padding: 8px 12px;
+  background: #943b2a;
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .placeholder {
@@ -129,6 +214,31 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: #79552c;
+}
+
+.promotionPrice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-block: 12px;
+  color: #943b2a;
+  font-size: 2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.promotionPrice del {
+  color: #756458;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.promotionTerms {
+  color: #756458;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .divider {

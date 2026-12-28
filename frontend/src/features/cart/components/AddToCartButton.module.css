@@ -1,0 +1,61 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid #9c7138;
+  border-radius: 7px;
+  color: #492819;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background: #f4ebe1;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button:disabled:hover {
+  background: #ffffff;
+}
+
+.button:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 3px;
+}
+
+.button svg {
+  flex-shrink: 0;
+}
+
+.compact {
+  font-size: 0.95rem;
+}
+
+.confirmation {
+  color: #466324;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

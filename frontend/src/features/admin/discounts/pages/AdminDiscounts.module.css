@@ -1,0 +1,421 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+  color: #492819;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.titleIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  background: #f4ebe1;
+  border-radius: 12px;
+  color: #79552c;
+}
+
+.heading h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 600;
+}
+
+.heading p {
+  margin: 5px 0 0;
+  color: #756458;
+  line-height: 1.5;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 14px;
+  background: #ffffff;
+  border: 1px solid #d8c7af;
+  border-radius: 7px;
+  color: #79552c;
+}
+
+.search:focus-within {
+  border-color: #9c7138;
+  box-shadow: 0 0 0 3px rgba(198, 161, 107, 0.12);
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #492819;
+  font: inherit;
+}
+
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e5ded5;
+  border-radius: 8px;
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.productInfo > strong {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+}
+
+.productInfo > span {
+  color: #756458;
+  font-size: 0.9rem;
+}
+
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+.prices strong,
+.featured {
+  color: #943b2a;
+}
+
+.conditionsSummary {
+  color: #79552c !important;
+}
+
+.featured {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.editButton,
+.cancelButton,
+.removeDiscount,
+.saveButton,
+.pagination button,
+.error button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.editButton {
+  flex: 0 0 auto;
+  background: #79552c;
+  border: 1px solid #79552c;
+  color: #ffffff;
+}
+
+.editButton:hover,
+.saveButton:hover {
+  background: #492819;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #d8c7af;
+  border-radius: 9px;
+  box-shadow: 0 4px 16px rgba(73, 40, 25, 0.06);
+}
+
+.editorHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.editorHeading h3 {
+  margin: 4px 0;
+  font-family: var(--font-title);
+  font-size: 1.65rem;
+}
+
+.editorHeading p {
+  margin: 0;
+  color: #756458;
+}
+
+.editorEyebrow {
+  color: #79552c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.cancelButton {
+  background: #ffffff;
+  border: 1px solid #d8c7af;
+  color: #79552c;
+}
+
+.editorGrid {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.8fr) minmax(300px, 1.2fr);
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label,
+.conditions legend {
+  color: #492819;
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #d8c7af;
+  border-radius: 6px;
+  color: #492819;
+  font: inherit;
+}
+
+.conditions {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 12px 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #e5ded5;
+  border-radius: 7px;
+}
+
+.conditions legend {
+  padding: 0 5px;
+}
+
+.conditions label,
+.highlightOption {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.conditions input,
+.highlightOption input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: #9c7138;
+}
+
+.highlightOption {
+  align-self: flex-start;
+  gap: 12px;
+}
+
+.highlightOption span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.highlightOption small {
+  color: #756458;
+  line-height: 1.5;
+}
+
+.editorActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.removeDiscount {
+  margin-right: auto;
+  background: #ffffff;
+  border: 1px solid #c98e80;
+  color: #943b2a;
+}
+
+.saveButton {
+  min-width: 150px;
+  background: #79552c;
+  border: 1px solid #79552c;
+  color: #ffffff;
+}
+
+.success,
+.error,
+.status,
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 7px;
+}
+
+.success {
+  background: #edf3e6;
+  color: #466324;
+}
+
+.error {
+  flex-wrap: wrap;
+  background: #faeae6;
+  color: #943b2a;
+}
+
+.error button {
+  margin-left: auto;
+  min-height: 34px;
+  padding: 5px 8px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.status {
+  background: #f4ebe1;
+  color: #79552c;
+}
+
+.empty {
+  justify-content: center;
+  min-height: 110px;
+  background: #ffffff;
+  border: 1px solid #e5ded5;
+  color: #756458;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.pagination button {
+  min-width: 42px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #d8c7af;
+  color: #79552c;
+}
+
+.pagination button:disabled,
+.editButton:disabled,
+.saveButton:disabled,
+.removeDiscount:disabled,
+.cancelButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.success,
+.error,
+.status,
+.empty {
+  line-height: 1.5;
+}
+
+.editButton:focus-visible,
+.cancelButton:focus-visible,
+.removeDiscount:focus-visible,
+.saveButton:focus-visible,
+.pagination button:focus-visible,
+.error button:focus-visible,
+.field input:focus-visible,
+.conditions input:focus-visible,
+.highlightOption input:focus-visible {
+  outline: 2px solid #9c7138;
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .editorGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .product {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .editButton {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .editor {
+    padding: 16px;
+  }
+
+  .editorActions {
+    flex-direction: column;
+  }
+
+  .removeDiscount {
+    margin: 0;
+  }
+
+  .saveButton {
+    width: 100%;
+  }
+}

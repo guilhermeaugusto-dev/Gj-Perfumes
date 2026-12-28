@@ -4,8 +4,9 @@ import type {
   PerfumeStatus,
 } from '../types/perfume';
 
-interface PerfumeApi extends Omit<Perfume, 'imagemUrl'> {
+interface PerfumeApi extends Omit<Perfume, 'imagemUrl' | 'imagensUrl'> {
   imagemUrl: string | null;
+  imagensUrl: string[];
   status: PerfumeStatus;
 }
 
@@ -15,6 +16,7 @@ export interface FiltrosCatalogo {
   marca?: string | undefined;
 status?: PerfumeStatus | 'baixo' | undefined;
   destaque?: boolean | undefined;
+  promocaoDestaque?: boolean | undefined;
 
   ordenacao?:
     | 'nome'
@@ -44,6 +46,11 @@ interface RespostaCatalogoApi {
 }
 
 function adaptarPerfume(item: PerfumeApi): Perfume {
+  const imagensUrl = item.imagemUrl &&
+    !item.imagensUrl.includes(item.imagemUrl)
+    ? [item.imagemUrl, ...item.imagensUrl]
+    : item.imagensUrl;
+
   return {
     id: item.id,
     nome: item.nome,
@@ -52,8 +59,12 @@ function adaptarPerfume(item: PerfumeApi): Perfume {
     categoria: item.categoria,
     volumeMl: item.volumeMl,
     preco: item.preco,
+    precoPromocional: item.precoPromocional,
     quantidade: item.quantidade,
     destaque: item.destaque,
+    promocaoDestaque: item.promocaoDestaque,
+    condicoesDesconto: item.condicoesDesconto,
+    imagensUrl,
 
     ...(item.imagemUrl
       ? { imagemUrl: item.imagemUrl }
@@ -87,6 +98,13 @@ export async function listarPerfumes(
     params.set(
       'destaque',
       String(filtros.destaque),
+    );
+  }
+
+  if (filtros.promocaoDestaque !== undefined) {
+    params.set(
+      'promocaoDestaque',
+      String(filtros.promocaoDestaque),
     );
   }
 

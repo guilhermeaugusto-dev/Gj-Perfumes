@@ -27,6 +27,11 @@ export const filtrosPerfumesSchema = z.strictObject({
     .transform((valor) => valor === 'true')
     .optional(),
 
+  promocaoDestaque: z
+    .enum(['true', 'false'])
+    .transform((valor) => valor === 'true')
+    .optional(),
+
   ordenacao: z
     .enum([
       'nome',

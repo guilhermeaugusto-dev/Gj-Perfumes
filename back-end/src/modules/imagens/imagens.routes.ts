@@ -9,6 +9,7 @@ import {
 
 import {
   receberImagem,
+  receberImagens,
   limitarUpload,
 } from '../../middlewares/upload.middleware.js';
 
@@ -216,6 +217,150 @@ router.post(
 
     }
 
+  },
+);
+
+/* Upload de várias fotografias */
+
+router.post(
+  '/:id/imagens',
+
+  verificarOrigem,
+  limitarUpload,
+  receberImagens,
+
+  async (req, res) => {
+
+    const validacao = z.uuid().safeParse(
+      req.params.id,
+    );
+
+    if (!validacao.success) {
+      res.status(400).json({
+        message: 'ID do perfume inválido.',
+      });
+      return;
+    }
+
+    const arquivos = req.files;
+
+    if (!Array.isArray(arquivos) || arquivos.length === 0) {
+      res.status(400).json({
+        message: 'Nenhuma fotografia enviada.',
+      });
+      return;
+    }
+
+    const imagensSalvas: string[] = [];
+
+    try {
+      const perfume = await prisma.perfume.findFirst({
+        where: {
+          id: validacao.data,
+          arquivadoEm: null,
+        },
+        select: {
+          id: true,
+          imagemUrl: true,
+          imagensUrl: true,
+        },
+      });
+
+      if (!perfume) {
+        res.status(404).json({
+          message: 'Perfume não encontrado.',
+        });
+        return;
+      }
+
+      for (const arquivo of arquivos) {
+        imagensSalvas.push(
+          await salvarImagem(arquivo.buffer),
+        );
+      }
+
+      const imagensAtuais = perfume.imagensUrl.includes(
+        perfume.imagemUrl ?? '',
+      )
+        ? perfume.imagensUrl
+        : perfume.imagemUrl
+          ? [perfume.imagemUrl, ...perfume.imagensUrl]
+          : perfume.imagensUrl;
+
+      if (imagensAtuais.length + imagensSalvas.length > 10) {
+        for (const imagemUrl of imagensSalvas) {
+          await tentarRemoverImagem(imagemUrl);
+        }
+
+        res.status(400).json({
+          message: 'O perfume pode ter até 10 fotografias.',
+        });
+        return;
+      }
+
+      const primeiraImagem = imagensSalvas[0];
+
+      if (!primeiraImagem) {
+        throw new Error('Nenhuma fotografia foi processada.');
+      }
+
+      const todasImagens = [
+        ...imagensAtuais,
+        ...imagensSalvas,
+      ];
+
+      const resultado = await prisma.perfume.updateMany({
+        where: {
+          id: perfume.id,
+          arquivadoEm: null,
+          imagemUrl: perfume.imagemUrl,
+          imagensUrl: {
+            equals: perfume.imagensUrl,
+          },
+        },
+        data: {
+          imagemUrl: perfume.imagemUrl ?? primeiraImagem,
+          imagensUrl: todasImagens,
+        },
+      });
+
+      if (resultado.count === 0) {
+        for (const imagemUrl of imagensSalvas) {
+          await tentarRemoverImagem(imagemUrl);
+        }
+
+        res.status(409).json({
+          message: 'O perfume foi alterado. Tente novamente.',
+        });
+        return;
+      }
+
+      res.status(200).json({
+        message: 'Fotografias salvas com sucesso.',
+        imagemUrl: perfume.imagemUrl ?? primeiraImagem,
+        imagensUrl: todasImagens,
+      });
+    } catch (error) {
+      for (const imagemUrl of imagensSalvas) {
+        await tentarRemoverImagem(imagemUrl);
+      }
+
+      if (error instanceof ImagemInvalidaError) {
+        res.status(400).json({
+          message: error.message,
+        });
+        return;
+      }
+
+      console.error(
+        'Erro ao salvar fotografias:',
+        error,
+      );
+
+      res.status(500).json({
+        message: 'Não foi possível salvar as fotografias.',
+      });
+    }
   },
 );
 

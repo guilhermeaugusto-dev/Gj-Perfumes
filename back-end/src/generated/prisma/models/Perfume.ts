@@ -30,6 +30,7 @@ export type PerfumeAvgAggregateOutputType = {
   volumeMl: number | null
   custoUnitario: runtime.Decimal | null
   preco: runtime.Decimal | null
+  precoPromocional: runtime.Decimal | null
   quantidade: number | null
   ordemDestaque: number | null
 }
@@ -38,6 +39,7 @@ export type PerfumeSumAggregateOutputType = {
   volumeMl: number | null
   custoUnitario: runtime.Decimal | null
   preco: runtime.Decimal | null
+  precoPromocional: runtime.Decimal | null
   quantidade: number | null
   ordemDestaque: number | null
 }
@@ -52,10 +54,12 @@ export type PerfumeMinAggregateOutputType = {
   volumeMl: number | null
   custoUnitario: runtime.Decimal | null
   preco: runtime.Decimal | null
+  precoPromocional: runtime.Decimal | null
   quantidade: number | null
   controlaEstoque: boolean | null
   imagemUrl: string | null
   destaque: boolean | null
+  promocaoDestaque: boolean | null
   ordemDestaque: number | null
   criadoEm: Date | null
   atualizadoEm: Date | null
@@ -72,10 +76,12 @@ export type PerfumeMaxAggregateOutputType = {
   volumeMl: number | null
   custoUnitario: runtime.Decimal | null
   preco: runtime.Decimal | null
+  precoPromocional: runtime.Decimal | null
   quantidade: number | null
   controlaEstoque: boolean | null
   imagemUrl: string | null
   destaque: boolean | null
+  promocaoDestaque: boolean | null
   ordemDestaque: number | null
   criadoEm: Date | null
   atualizadoEm: Date | null
@@ -92,10 +98,14 @@ export type PerfumeCountAggregateOutputType = {
   volumeMl: number
   custoUnitario: number
   preco: number
+  precoPromocional: number
   quantidade: number
   controlaEstoque: number
   imagemUrl: number
+  imagensUrl: number
   destaque: number
+  promocaoDestaque: number
+  condicoesDesconto: number
   ordemDestaque: number
   criadoEm: number
   atualizadoEm: number
@@ -108,6 +118,7 @@ export type PerfumeAvgAggregateInputType = {
   volumeMl?: true
   custoUnitario?: true
   preco?: true
+  precoPromocional?: true
   quantidade?: true
   ordemDestaque?: true
 }
@@ -116,6 +127,7 @@ export type PerfumeSumAggregateInputType = {
   volumeMl?: true
   custoUnitario?: true
   preco?: true
+  precoPromocional?: true
   quantidade?: true
   ordemDestaque?: true
 }
@@ -130,10 +142,12 @@ export type PerfumeMinAggregateInputType = {
   volumeMl?: true
   custoUnitario?: true
   preco?: true
+  precoPromocional?: true
   quantidade?: true
   controlaEstoque?: true
   imagemUrl?: true
   destaque?: true
+  promocaoDestaque?: true
   ordemDestaque?: true
   criadoEm?: true
   atualizadoEm?: true
@@ -150,10 +164,12 @@ export type PerfumeMaxAggregateInputType = {
   volumeMl?: true
   custoUnitario?: true
   preco?: true
+  precoPromocional?: true
   quantidade?: true
   controlaEstoque?: true
   imagemUrl?: true
   destaque?: true
+  promocaoDestaque?: true
   ordemDestaque?: true
   criadoEm?: true
   atualizadoEm?: true
@@ -170,10 +186,14 @@ export type PerfumeCountAggregateInputType = {
   volumeMl?: true
   custoUnitario?: true
   preco?: true
+  precoPromocional?: true
   quantidade?: true
   controlaEstoque?: true
   imagemUrl?: true
+  imagensUrl?: true
   destaque?: true
+  promocaoDestaque?: true
+  condicoesDesconto?: true
   ordemDestaque?: true
   criadoEm?: true
   atualizadoEm?: true
@@ -277,10 +297,14 @@ export type PerfumeGroupByOutputType = {
   volumeMl: number
   custoUnitario: runtime.Decimal | null
   preco: runtime.Decimal
+  precoPromocional: runtime.Decimal | null
   quantidade: number
   controlaEstoque: boolean
   imagemUrl: string | null
+  imagensUrl: string[]
   destaque: boolean
+  promocaoDestaque: boolean
+  condicoesDesconto: string[]
   ordemDestaque: number | null
   criadoEm: Date
   atualizadoEm: Date
@@ -320,10 +344,14 @@ export type PerfumeWhereInput = {
   volumeMl?: Prisma.IntFilter<"Perfume"> | number
   custoUnitario?: Prisma.DecimalNullableFilter<"Perfume"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalFilter<"Perfume"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.DecimalNullableFilter<"Perfume"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntFilter<"Perfume"> | number
   controlaEstoque?: Prisma.BoolFilter<"Perfume"> | boolean
   imagemUrl?: Prisma.StringNullableFilter<"Perfume"> | string | null
+  imagensUrl?: Prisma.StringNullableListFilter<"Perfume">
   destaque?: Prisma.BoolFilter<"Perfume"> | boolean
+  promocaoDestaque?: Prisma.BoolFilter<"Perfume"> | boolean
+  condicoesDesconto?: Prisma.StringNullableListFilter<"Perfume">
   ordemDestaque?: Prisma.IntNullableFilter<"Perfume"> | number | null
   criadoEm?: Prisma.DateTimeFilter<"Perfume"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Perfume"> | Date | string
@@ -342,10 +370,14 @@ export type PerfumeOrderByWithRelationInput = {
   volumeMl?: Prisma.SortOrder
   custoUnitario?: Prisma.SortOrderInput | Prisma.SortOrder
   preco?: Prisma.SortOrder
+  precoPromocional?: Prisma.SortOrderInput | Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   controlaEstoque?: Prisma.SortOrder
   imagemUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imagensUrl?: Prisma.SortOrder
   destaque?: Prisma.SortOrder
+  promocaoDestaque?: Prisma.SortOrder
+  condicoesDesconto?: Prisma.SortOrder
   ordemDestaque?: Prisma.SortOrderInput | Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
@@ -368,10 +400,14 @@ export type PerfumeWhereUniqueInput = Prisma.AtLeast<{
   volumeMl?: Prisma.IntFilter<"Perfume"> | number
   custoUnitario?: Prisma.DecimalNullableFilter<"Perfume"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalFilter<"Perfume"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.DecimalNullableFilter<"Perfume"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntFilter<"Perfume"> | number
   controlaEstoque?: Prisma.BoolFilter<"Perfume"> | boolean
   imagemUrl?: Prisma.StringNullableFilter<"Perfume"> | string | null
+  imagensUrl?: Prisma.StringNullableListFilter<"Perfume">
   destaque?: Prisma.BoolFilter<"Perfume"> | boolean
+  promocaoDestaque?: Prisma.BoolFilter<"Perfume"> | boolean
+  condicoesDesconto?: Prisma.StringNullableListFilter<"Perfume">
   criadoEm?: Prisma.DateTimeFilter<"Perfume"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Perfume"> | Date | string
   arquivadoEm?: Prisma.DateTimeNullableFilter<"Perfume"> | Date | string | null
@@ -389,10 +425,14 @@ export type PerfumeOrderByWithAggregationInput = {
   volumeMl?: Prisma.SortOrder
   custoUnitario?: Prisma.SortOrderInput | Prisma.SortOrder
   preco?: Prisma.SortOrder
+  precoPromocional?: Prisma.SortOrderInput | Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   controlaEstoque?: Prisma.SortOrder
   imagemUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imagensUrl?: Prisma.SortOrder
   destaque?: Prisma.SortOrder
+  promocaoDestaque?: Prisma.SortOrder
+  condicoesDesconto?: Prisma.SortOrder
   ordemDestaque?: Prisma.SortOrderInput | Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
@@ -417,10 +457,14 @@ export type PerfumeScalarWhereWithAggregatesInput = {
   volumeMl?: Prisma.IntWithAggregatesFilter<"Perfume"> | number
   custoUnitario?: Prisma.DecimalNullableWithAggregatesFilter<"Perfume"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalWithAggregatesFilter<"Perfume"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.DecimalNullableWithAggregatesFilter<"Perfume"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntWithAggregatesFilter<"Perfume"> | number
   controlaEstoque?: Prisma.BoolWithAggregatesFilter<"Perfume"> | boolean
   imagemUrl?: Prisma.StringNullableWithAggregatesFilter<"Perfume"> | string | null
+  imagensUrl?: Prisma.StringNullableListFilter<"Perfume">
   destaque?: Prisma.BoolWithAggregatesFilter<"Perfume"> | boolean
+  promocaoDestaque?: Prisma.BoolWithAggregatesFilter<"Perfume"> | boolean
+  condicoesDesconto?: Prisma.StringNullableListFilter<"Perfume">
   ordemDestaque?: Prisma.IntNullableWithAggregatesFilter<"Perfume"> | number | null
   criadoEm?: Prisma.DateTimeWithAggregatesFilter<"Perfume"> | Date | string
   atualizadoEm?: Prisma.DateTimeWithAggregatesFilter<"Perfume"> | Date | string
@@ -437,10 +481,14 @@ export type PerfumeCreateInput = {
   volumeMl: number
   custoUnitario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: number
   controlaEstoque?: boolean
   imagemUrl?: string | null
+  imagensUrl?: Prisma.PerfumeCreateimagensUrlInput | string[]
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: Prisma.PerfumeCreatecondicoesDescontoInput | string[]
   ordemDestaque?: number | null
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -459,10 +507,14 @@ export type PerfumeUncheckedCreateInput = {
   volumeMl: number
   custoUnitario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: number
   controlaEstoque?: boolean
   imagemUrl?: string | null
+  imagensUrl?: Prisma.PerfumeCreateimagensUrlInput | string[]
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: Prisma.PerfumeCreatecondicoesDescontoInput | string[]
   ordemDestaque?: number | null
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -481,10 +533,14 @@ export type PerfumeUpdateInput = {
   volumeMl?: Prisma.IntFieldUpdateOperationsInput | number
   custoUnitario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntFieldUpdateOperationsInput | number
   controlaEstoque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imagemUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagensUrl?: Prisma.PerfumeUpdateimagensUrlInput | string[]
   destaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  promocaoDestaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicoesDesconto?: Prisma.PerfumeUpdatecondicoesDescontoInput | string[]
   ordemDestaque?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -503,10 +559,14 @@ export type PerfumeUncheckedUpdateInput = {
   volumeMl?: Prisma.IntFieldUpdateOperationsInput | number
   custoUnitario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntFieldUpdateOperationsInput | number
   controlaEstoque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imagemUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagensUrl?: Prisma.PerfumeUpdateimagensUrlInput | string[]
   destaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  promocaoDestaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicoesDesconto?: Prisma.PerfumeUpdatecondicoesDescontoInput | string[]
   ordemDestaque?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -525,10 +585,14 @@ export type PerfumeCreateManyInput = {
   volumeMl: number
   custoUnitario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: number
   controlaEstoque?: boolean
   imagemUrl?: string | null
+  imagensUrl?: Prisma.PerfumeCreateimagensUrlInput | string[]
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: Prisma.PerfumeCreatecondicoesDescontoInput | string[]
   ordemDestaque?: number | null
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -545,10 +609,14 @@ export type PerfumeUpdateManyMutationInput = {
   volumeMl?: Prisma.IntFieldUpdateOperationsInput | number
   custoUnitario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntFieldUpdateOperationsInput | number
   controlaEstoque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imagemUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagensUrl?: Prisma.PerfumeUpdateimagensUrlInput | string[]
   destaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  promocaoDestaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicoesDesconto?: Prisma.PerfumeUpdatecondicoesDescontoInput | string[]
   ordemDestaque?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -565,14 +633,26 @@ export type PerfumeUncheckedUpdateManyInput = {
   volumeMl?: Prisma.IntFieldUpdateOperationsInput | number
   custoUnitario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntFieldUpdateOperationsInput | number
   controlaEstoque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imagemUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagensUrl?: Prisma.PerfumeUpdateimagensUrlInput | string[]
   destaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  promocaoDestaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicoesDesconto?: Prisma.PerfumeUpdatecondicoesDescontoInput | string[]
   ordemDestaque?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   arquivadoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type PerfumeCountOrderByAggregateInput = {
@@ -585,10 +665,14 @@ export type PerfumeCountOrderByAggregateInput = {
   volumeMl?: Prisma.SortOrder
   custoUnitario?: Prisma.SortOrder
   preco?: Prisma.SortOrder
+  precoPromocional?: Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   controlaEstoque?: Prisma.SortOrder
   imagemUrl?: Prisma.SortOrder
+  imagensUrl?: Prisma.SortOrder
   destaque?: Prisma.SortOrder
+  promocaoDestaque?: Prisma.SortOrder
+  condicoesDesconto?: Prisma.SortOrder
   ordemDestaque?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
@@ -599,6 +683,7 @@ export type PerfumeAvgOrderByAggregateInput = {
   volumeMl?: Prisma.SortOrder
   custoUnitario?: Prisma.SortOrder
   preco?: Prisma.SortOrder
+  precoPromocional?: Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   ordemDestaque?: Prisma.SortOrder
 }
@@ -613,10 +698,12 @@ export type PerfumeMaxOrderByAggregateInput = {
   volumeMl?: Prisma.SortOrder
   custoUnitario?: Prisma.SortOrder
   preco?: Prisma.SortOrder
+  precoPromocional?: Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   controlaEstoque?: Prisma.SortOrder
   imagemUrl?: Prisma.SortOrder
   destaque?: Prisma.SortOrder
+  promocaoDestaque?: Prisma.SortOrder
   ordemDestaque?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
@@ -633,10 +720,12 @@ export type PerfumeMinOrderByAggregateInput = {
   volumeMl?: Prisma.SortOrder
   custoUnitario?: Prisma.SortOrder
   preco?: Prisma.SortOrder
+  precoPromocional?: Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   controlaEstoque?: Prisma.SortOrder
   imagemUrl?: Prisma.SortOrder
   destaque?: Prisma.SortOrder
+  promocaoDestaque?: Prisma.SortOrder
   ordemDestaque?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
@@ -647,6 +736,7 @@ export type PerfumeSumOrderByAggregateInput = {
   volumeMl?: Prisma.SortOrder
   custoUnitario?: Prisma.SortOrder
   preco?: Prisma.SortOrder
+  precoPromocional?: Prisma.SortOrder
   quantidade?: Prisma.SortOrder
   ordemDestaque?: Prisma.SortOrder
 }
@@ -654,6 +744,14 @@ export type PerfumeSumOrderByAggregateInput = {
 export type PerfumeScalarRelationFilter = {
   is?: Prisma.PerfumeWhereInput
   isNot?: Prisma.PerfumeWhereInput
+}
+
+export type PerfumeCreateimagensUrlInput = {
+  set: string[]
+}
+
+export type PerfumeCreatecondicoesDescontoInput = {
+  set: string[]
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -694,6 +792,16 @@ export type DecimalFieldUpdateOperationsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type PerfumeUpdateimagensUrlInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type PerfumeUpdatecondicoesDescontoInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
@@ -750,10 +858,14 @@ export type PerfumeCreateWithoutMovimentacoesInput = {
   volumeMl: number
   custoUnitario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: number
   controlaEstoque?: boolean
   imagemUrl?: string | null
+  imagensUrl?: Prisma.PerfumeCreateimagensUrlInput | string[]
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: Prisma.PerfumeCreatecondicoesDescontoInput | string[]
   ordemDestaque?: number | null
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -771,10 +883,14 @@ export type PerfumeUncheckedCreateWithoutMovimentacoesInput = {
   volumeMl: number
   custoUnitario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: number
   controlaEstoque?: boolean
   imagemUrl?: string | null
+  imagensUrl?: Prisma.PerfumeCreateimagensUrlInput | string[]
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: Prisma.PerfumeCreatecondicoesDescontoInput | string[]
   ordemDestaque?: number | null
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -808,10 +924,14 @@ export type PerfumeUpdateWithoutMovimentacoesInput = {
   volumeMl?: Prisma.IntFieldUpdateOperationsInput | number
   custoUnitario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntFieldUpdateOperationsInput | number
   controlaEstoque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imagemUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagensUrl?: Prisma.PerfumeUpdateimagensUrlInput | string[]
   destaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  promocaoDestaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicoesDesconto?: Prisma.PerfumeUpdatecondicoesDescontoInput | string[]
   ordemDestaque?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -829,10 +949,14 @@ export type PerfumeUncheckedUpdateWithoutMovimentacoesInput = {
   volumeMl?: Prisma.IntFieldUpdateOperationsInput | number
   custoUnitario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntFieldUpdateOperationsInput | number
   controlaEstoque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imagemUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagensUrl?: Prisma.PerfumeUpdateimagensUrlInput | string[]
   destaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  promocaoDestaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicoesDesconto?: Prisma.PerfumeUpdatecondicoesDescontoInput | string[]
   ordemDestaque?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -850,10 +974,14 @@ export type PerfumeCreateWithoutItensVendaInput = {
   volumeMl: number
   custoUnitario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: number
   controlaEstoque?: boolean
   imagemUrl?: string | null
+  imagensUrl?: Prisma.PerfumeCreateimagensUrlInput | string[]
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: Prisma.PerfumeCreatecondicoesDescontoInput | string[]
   ordemDestaque?: number | null
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -871,10 +999,14 @@ export type PerfumeUncheckedCreateWithoutItensVendaInput = {
   volumeMl: number
   custoUnitario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco: runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: number
   controlaEstoque?: boolean
   imagemUrl?: string | null
+  imagensUrl?: Prisma.PerfumeCreateimagensUrlInput | string[]
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: Prisma.PerfumeCreatecondicoesDescontoInput | string[]
   ordemDestaque?: number | null
   criadoEm?: Date | string
   atualizadoEm?: Date | string
@@ -908,10 +1040,14 @@ export type PerfumeUpdateWithoutItensVendaInput = {
   volumeMl?: Prisma.IntFieldUpdateOperationsInput | number
   custoUnitario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntFieldUpdateOperationsInput | number
   controlaEstoque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imagemUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagensUrl?: Prisma.PerfumeUpdateimagensUrlInput | string[]
   destaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  promocaoDestaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicoesDesconto?: Prisma.PerfumeUpdatecondicoesDescontoInput | string[]
   ordemDestaque?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -929,10 +1065,14 @@ export type PerfumeUncheckedUpdateWithoutItensVendaInput = {
   volumeMl?: Prisma.IntFieldUpdateOperationsInput | number
   custoUnitario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   preco?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  precoPromocional?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quantidade?: Prisma.IntFieldUpdateOperationsInput | number
   controlaEstoque?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imagemUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imagensUrl?: Prisma.PerfumeUpdateimagensUrlInput | string[]
   destaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  promocaoDestaque?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  condicoesDesconto?: Prisma.PerfumeUpdatecondicoesDescontoInput | string[]
   ordemDestaque?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -990,10 +1130,14 @@ export type PerfumeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   volumeMl?: boolean
   custoUnitario?: boolean
   preco?: boolean
+  precoPromocional?: boolean
   quantidade?: boolean
   controlaEstoque?: boolean
   imagemUrl?: boolean
+  imagensUrl?: boolean
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: boolean
   ordemDestaque?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
@@ -1013,10 +1157,14 @@ export type PerfumeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   volumeMl?: boolean
   custoUnitario?: boolean
   preco?: boolean
+  precoPromocional?: boolean
   quantidade?: boolean
   controlaEstoque?: boolean
   imagemUrl?: boolean
+  imagensUrl?: boolean
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: boolean
   ordemDestaque?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
@@ -1033,10 +1181,14 @@ export type PerfumeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   volumeMl?: boolean
   custoUnitario?: boolean
   preco?: boolean
+  precoPromocional?: boolean
   quantidade?: boolean
   controlaEstoque?: boolean
   imagemUrl?: boolean
+  imagensUrl?: boolean
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: boolean
   ordemDestaque?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
@@ -1053,17 +1205,21 @@ export type PerfumeSelectScalar = {
   volumeMl?: boolean
   custoUnitario?: boolean
   preco?: boolean
+  precoPromocional?: boolean
   quantidade?: boolean
   controlaEstoque?: boolean
   imagemUrl?: boolean
+  imagensUrl?: boolean
   destaque?: boolean
+  promocaoDestaque?: boolean
+  condicoesDesconto?: boolean
   ordemDestaque?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
   arquivadoEm?: boolean
 }
 
-export type PerfumeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "marca" | "descricao" | "categoria" | "volumeMl" | "custoUnitario" | "preco" | "quantidade" | "controlaEstoque" | "imagemUrl" | "destaque" | "ordemDestaque" | "criadoEm" | "atualizadoEm" | "arquivadoEm", ExtArgs["result"]["perfume"]>
+export type PerfumeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "codigo" | "nome" | "marca" | "descricao" | "categoria" | "volumeMl" | "custoUnitario" | "preco" | "precoPromocional" | "quantidade" | "controlaEstoque" | "imagemUrl" | "imagensUrl" | "destaque" | "promocaoDestaque" | "condicoesDesconto" | "ordemDestaque" | "criadoEm" | "atualizadoEm" | "arquivadoEm", ExtArgs["result"]["perfume"]>
 export type PerfumeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   itensVenda?: boolean | Prisma.Perfume$itensVendaArgs<ExtArgs>
   movimentacoes?: boolean | Prisma.Perfume$movimentacoesArgs<ExtArgs>
@@ -1088,10 +1244,14 @@ export type $PerfumePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     volumeMl: number
     custoUnitario: runtime.Decimal | null
     preco: runtime.Decimal
+    precoPromocional: runtime.Decimal | null
     quantidade: number
     controlaEstoque: boolean
     imagemUrl: string | null
+    imagensUrl: string[]
     destaque: boolean
+    promocaoDestaque: boolean
+    condicoesDesconto: string[]
     ordemDestaque: number | null
     criadoEm: Date
     atualizadoEm: Date
@@ -1530,10 +1690,14 @@ export interface PerfumeFieldRefs {
   readonly volumeMl: Prisma.FieldRef<"Perfume", 'Int'>
   readonly custoUnitario: Prisma.FieldRef<"Perfume", 'Decimal'>
   readonly preco: Prisma.FieldRef<"Perfume", 'Decimal'>
+  readonly precoPromocional: Prisma.FieldRef<"Perfume", 'Decimal'>
   readonly quantidade: Prisma.FieldRef<"Perfume", 'Int'>
   readonly controlaEstoque: Prisma.FieldRef<"Perfume", 'Boolean'>
   readonly imagemUrl: Prisma.FieldRef<"Perfume", 'String'>
+  readonly imagensUrl: Prisma.FieldRef<"Perfume", 'String[]'>
   readonly destaque: Prisma.FieldRef<"Perfume", 'Boolean'>
+  readonly promocaoDestaque: Prisma.FieldRef<"Perfume", 'Boolean'>
+  readonly condicoesDesconto: Prisma.FieldRef<"Perfume", 'String[]'>
   readonly ordemDestaque: Prisma.FieldRef<"Perfume", 'Int'>
   readonly criadoEm: Prisma.FieldRef<"Perfume", 'DateTime'>
   readonly atualizadoEm: Prisma.FieldRef<"Perfume", 'DateTime'>

@@ -9,6 +9,8 @@ import {
   Info,
   LoaderCircle,
   AlertCircle,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 
 import { FaWhatsapp } from 'react-icons/fa';
@@ -26,6 +28,11 @@ import {
 import {
   siteConfig,
 } from '../../../config/site.config';
+
+import AddToCartButton from '../../cart/components/AddToCartButton';
+import {
+  formatarCondicoesDesconto,
+} from '../utils/discountConditions';
 
 import styles from './PerfumeDetails.module.css';
 
@@ -58,6 +65,7 @@ export default function PerfumeDetails() {
     });
 
   const [tentativa, setTentativa] = useState(0);
+  const [imagemAtiva, setImagemAtiva] = useState<string | null>(null);
 
   /* Posicionar página no topo */
 
@@ -233,6 +241,30 @@ export default function PerfumeDetails() {
   }
 
   const perfume = estado.perfume;
+  const imagens = perfume.imagensUrl?.length
+    ? perfume.imagensUrl
+    : perfume.imagemUrl
+      ? [perfume.imagemUrl]
+      : [];
+  const imagemExibida = imagemAtiva && imagens.includes(imagemAtiva)
+    ? imagemAtiva
+    : perfume.imagemUrl ?? imagens[0];
+  const indiceImagemExibida = Math.max(
+    0,
+    imagens.indexOf(imagemExibida ?? ''),
+  );
+
+  function moverImagem(direcao: -1 | 1) {
+    if (imagens.length < 2) {
+      return;
+    }
+
+    const proximoIndice =
+      (indiceImagemExibida + direcao + imagens.length) %
+      imagens.length;
+
+    setImagemAtiva(imagens[proximoIndice] ?? null);
+  }
 
   /* Disponibilidade */
 
@@ -253,8 +285,16 @@ export default function PerfumeDetails() {
   const whatsappNumber =
     siteConfig.contact.whatsapp.replace(/\D/g, '');
 
+  const condicoesPromocao =
+    perfume.precoPromocional !== null &&
+    perfume.condicoesDesconto.length > 0
+      ? ` (desconto válido em ${formatarCondicoesDesconto(
+          perfume.condicoesDesconto,
+        )})`
+      : '';
+
   const whatsappMessage = isAvailable
-    ? `Olá! Gostaria de reservar o perfume ${perfume.nome}, da marca ${perfume.marca}, de ${perfume.volumeMl} ml, no valor de ${formatCurrency(perfume.preco)}. Podemos confirmar a reserva?`
+    ? `Olá! Gostaria de reservar o perfume ${perfume.nome}, da marca ${perfume.marca}, de ${perfume.volumeMl} ml, no valor de ${formatCurrency(perfume.precoPromocional ?? perfume.preco)}${condicoesPromocao}. Podemos confirmar a reserva?`
     : `Olá! Gostaria de encomendar o perfume ${perfume.nome}, da marca ${perfume.marca}, de ${perfume.volumeMl} ml. Poderia verificar a disponibilidade para encomenda?`;
 
   const whatsappUrl = whatsappNumber
@@ -289,25 +329,74 @@ export default function PerfumeDetails() {
 
           {/* Fotografia */}
 
-          <div className={styles.imageContainer}>
+          <div className={styles.productGallery}>
 
-            {perfume.imagemUrl ? (
-              <img
-                src={perfume.imagemUrl}
-                alt={perfume.nome}
-                className={styles.image}
-                decoding="async"
-              />
-            ) : (
-              <div className={styles.placeholder}>
-
-                <ImageOff
-                  size={70}
-                  strokeWidth={1.2}
+            <div className={styles.imageContainer}>
+              {perfume.precoPromocional !== null && (
+                <span className={styles.promotionBadge}>
+                  Promoção
+                </span>
+              )}
+              {imagemExibida ? (
+                <img
+                  src={imagemExibida}
+                  alt={perfume.nome}
+                  className={styles.image}
+                  decoding="async"
                 />
+              ) : (
+                <div className={styles.placeholder}>
 
-                <span>Sem fotografia</span>
+                  <ImageOff
+                    size={70}
+                    strokeWidth={1.2}
+                  />
 
+                  <span>Sem fotografia</span>
+
+                </div>
+              )}
+              {imagens.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className={`${styles.galleryArrow} ${styles.galleryArrowPrevious}`}
+                    onClick={() => moverImagem(-1)}
+                    aria-label="Mostrar fotografia anterior"
+                  >
+                    <ChevronLeft size={25} />
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.galleryArrow} ${styles.galleryArrowNext}`}
+                    onClick={() => moverImagem(1)}
+                    aria-label="Mostrar próxima fotografia"
+                  >
+                    <ChevronRight size={25} />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {imagens.length > 1 && (
+              <div
+                className={styles.imageThumbnails}
+                aria-label="Fotografias do perfume"
+              >
+                {imagens.map((imagem, index) => (
+                  <button
+                    type="button"
+                    className={`${styles.imageThumbnail} ${
+                      imagemExibida === imagem ? styles.imageThumbnailActive : ''
+                    }`}
+                    key={imagem}
+                    onClick={() => setImagemAtiva(imagem)}
+                    aria-label={`Mostrar fotografia ${index + 1}`}
+                    aria-pressed={imagemExibida === imagem}
+                  >
+                    <img src={imagem} alt="" />
+                  </button>
+                ))}
               </div>
             )}
 
@@ -337,9 +426,26 @@ export default function PerfumeDetails() {
 
             {/* Preço */}
 
-            <strong className={styles.price}>
-              {formatCurrency(perfume.preco)}
-            </strong>
+            {perfume.precoPromocional !== null ? (
+              <div className={styles.promotionPrice}>
+                <del>{formatCurrency(perfume.preco)}</del>
+                <strong>
+                  {formatCurrency(perfume.precoPromocional)}
+                </strong>
+                {perfume.condicoesDesconto.length > 0 && (
+                  <span className={styles.promotionTerms}>
+                    Desconto válido em{' '}
+                    {formatarCondicoesDesconto(
+                      perfume.condicoesDesconto,
+                    )}
+                  </span>
+                )}
+              </div>
+            ) : (
+              <strong className={styles.price}>
+                {formatCurrency(perfume.preco)}
+              </strong>
+            )}
 
             <div className={styles.divider} />
 
@@ -404,6 +510,8 @@ export default function PerfumeDetails() {
                   {buttonLabel}
                 </button>
               )}
+
+              <AddToCartButton perfume={perfume} />
 
               <div className={styles.contactNotice}>
 

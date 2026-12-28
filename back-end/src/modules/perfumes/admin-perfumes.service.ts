@@ -1,5 +1,6 @@
 import { prisma } from '../../database/prisma.js';
 import { Prisma } from '../../generated/prisma/client.js';
+import { AppError } from '../../errors/AppError.js';
 
 import type {
   CriarPerfumeInput,
@@ -21,9 +22,13 @@ const perfumeSelect = {
   volumeMl: true,
   custoUnitario: true,
   preco: true,
+  precoPromocional: true,
   quantidade: true,
   imagemUrl: true,
+  imagensUrl: true,
   destaque: true,
+  promocaoDestaque: true,
+  condicoesDesconto: true,
   criadoEm: true,
   atualizadoEm: true,
 } satisfies Prisma.PerfumeSelect;
@@ -55,9 +60,15 @@ export async function criarPerfume(
             : null,
 
         preco: dados.preco.toFixed(2),
+        precoPromocional:
+          dados.precoPromocional !== null
+            ? dados.precoPromocional.toFixed(2)
+            : null,
         quantidade: dados.quantidade,
         imagemUrl: null,
         destaque: false,
+        promocaoDestaque: dados.promocaoDestaque,
+        condicoesDesconto: dados.condicoesDesconto,
         ordemDestaque: null,
       },
 
@@ -96,6 +107,10 @@ export async function criarPerfume(
       ...perfume,
 
       preco: Number(perfume.preco),
+      precoPromocional:
+        perfume.precoPromocional !== null
+          ? Number(perfume.precoPromocional)
+          : null,
 
       custoUnitario:
         perfume.custoUnitario !== null
@@ -116,9 +131,32 @@ export async function atualizarPerfume(
 
   const {
     preco,
+    precoPromocional,
     custoUnitario,
     ...outrosDados
   } = dados;
+
+  if (preco !== undefined && precoPromocional === undefined) {
+    const atual = await prisma.perfume.findFirst({
+      where: {
+        id,
+        arquivadoEm: null,
+      },
+      select: {
+        precoPromocional: true,
+      },
+    });
+
+    if (
+      atual?.precoPromocional !== null &&
+      atual?.precoPromocional !== undefined &&
+      preco <= Number(atual.precoPromocional)
+    ) {
+      throw new AppError(
+        'O preço de venda não pode ficar abaixo do preço promocional. Ajuste o desconto na tela de Descontos.',
+      );
+    }
+  }
 
   const perfumes =
     await prisma.perfume.updateManyAndReturn({
@@ -133,6 +171,15 @@ export async function atualizarPerfume(
 
         ...(preco !== undefined
           ? { preco: preco.toFixed(2) }
+          : {}),
+
+        ...(precoPromocional !== undefined
+          ? {
+              precoPromocional:
+                precoPromocional === null
+                  ? null
+                  : precoPromocional.toFixed(2),
+            }
           : {}),
 
         ...(custoUnitario !== undefined
@@ -159,6 +206,10 @@ export async function atualizarPerfume(
     ...perfume,
 
     preco: Number(perfume.preco),
+    precoPromocional:
+      perfume.precoPromocional !== null
+        ? Number(perfume.precoPromocional)
+        : null,
 
     custoUnitario:
       perfume.custoUnitario !== null
@@ -276,6 +327,10 @@ export async function listarPerfumesArquivados(
     dados: perfumes.map((perfume) => ({
       ...perfume,
       preco: Number(perfume.preco),
+      precoPromocional:
+        perfume.precoPromocional !== null
+          ? Number(perfume.precoPromocional)
+          : null,
     })),
 
     paginacao: {
@@ -337,6 +392,10 @@ export async function buscarPerfumeAdministrativo(
     ...perfume,
 
     preco: Number(perfume.preco),
+    precoPromocional:
+      perfume.precoPromocional !== null
+        ? Number(perfume.precoPromocional)
+        : null,
 
     custoUnitario:
       perfume.custoUnitario !== null

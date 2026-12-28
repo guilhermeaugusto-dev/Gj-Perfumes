@@ -399,6 +399,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Perfume: 'Perfume',
   Administrador: 'Administrador',
+  SessaoAdministrador: 'SessaoAdministrador',
   MovimentacaoEstoque: 'MovimentacaoEstoque',
   Venda: 'Venda',
   ItemVenda: 'ItemVenda',
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "perfume" | "administrador" | "movimentacaoEstoque" | "venda" | "itemVenda" | "movimentacaoCaixa" | "contaReceber" | "parcelaContaReceber" | "recebimentoConta"
+    modelProps: "perfume" | "administrador" | "sessaoAdministrador" | "movimentacaoEstoque" | "venda" | "itemVenda" | "movimentacaoCaixa" | "contaReceber" | "parcelaContaReceber" | "recebimentoConta"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -570,6 +571,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.AdministradorCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.AdministradorCountAggregateOutputType> | number
+        }
+      }
+    }
+    SessaoAdministrador: {
+      payload: Prisma.$SessaoAdministradorPayload<ExtArgs>
+      fields: Prisma.SessaoAdministradorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SessaoAdministradorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SessaoAdministradorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload>
+        }
+        findFirst: {
+          args: Prisma.SessaoAdministradorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SessaoAdministradorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload>
+        }
+        findMany: {
+          args: Prisma.SessaoAdministradorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload>[]
+        }
+        create: {
+          args: Prisma.SessaoAdministradorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload>
+        }
+        createMany: {
+          args: Prisma.SessaoAdministradorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SessaoAdministradorCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload>[]
+        }
+        delete: {
+          args: Prisma.SessaoAdministradorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload>
+        }
+        update: {
+          args: Prisma.SessaoAdministradorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload>
+        }
+        deleteMany: {
+          args: Prisma.SessaoAdministradorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SessaoAdministradorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SessaoAdministradorUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload>[]
+        }
+        upsert: {
+          args: Prisma.SessaoAdministradorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SessaoAdministradorPayload>
+        }
+        aggregate: {
+          args: Prisma.SessaoAdministradorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSessaoAdministrador>
+        }
+        groupBy: {
+          args: Prisma.SessaoAdministradorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SessaoAdministradorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SessaoAdministradorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SessaoAdministradorCountAggregateOutputType> | number
         }
       }
     }
@@ -1140,10 +1215,14 @@ export const PerfumeScalarFieldEnum = {
   volumeMl: 'volumeMl',
   custoUnitario: 'custoUnitario',
   preco: 'preco',
+  precoPromocional: 'precoPromocional',
   quantidade: 'quantidade',
   controlaEstoque: 'controlaEstoque',
   imagemUrl: 'imagemUrl',
+  imagensUrl: 'imagensUrl',
   destaque: 'destaque',
+  promocaoDestaque: 'promocaoDestaque',
+  condicoesDesconto: 'condicoesDesconto',
   ordemDestaque: 'ordemDestaque',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm',
@@ -1163,6 +1242,17 @@ export const AdministradorScalarFieldEnum = {
 } as const
 
 export type AdministradorScalarFieldEnum = (typeof AdministradorScalarFieldEnum)[keyof typeof AdministradorScalarFieldEnum]
+
+
+export const SessaoAdministradorScalarFieldEnum = {
+  id: 'id',
+  criadoEm: 'criadoEm',
+  expiraEm: 'expiraEm',
+  revogadoEm: 'revogadoEm',
+  administradorId: 'administradorId'
+} as const
+
+export type SessaoAdministradorScalarFieldEnum = (typeof SessaoAdministradorScalarFieldEnum)[keyof typeof SessaoAdministradorScalarFieldEnum]
 
 
 export const MovimentacaoEstoqueScalarFieldEnum = {
@@ -1619,6 +1709,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   perfume?: Prisma.PerfumeOmit
   administrador?: Prisma.AdministradorOmit
+  sessaoAdministrador?: Prisma.SessaoAdministradorOmit
   movimentacaoEstoque?: Prisma.MovimentacaoEstoqueOmit
   venda?: Prisma.VendaOmit
   itemVenda?: Prisma.ItemVendaOmit

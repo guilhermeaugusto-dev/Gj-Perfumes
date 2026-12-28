@@ -28,6 +28,7 @@ import Catalog from '../features/catalog/pages/Catalog';
 import PerfumeDetails from '../features/catalog/pages/PerfumeDetails';
 import About from '../features/about/pages/About';
 import Contact from '../features/contact/pages/Contact';
+import CartPage from '../features/cart/pages/CartPage';
 
 import Login from '../features/auth/pages/Login';
 
@@ -41,6 +42,8 @@ import ReceivableDetails from
   '../features/admin/receivables/pages/ReceivableDetails';
 import AdminStock from
   '../features/admin/stock/pages/AdminStock';
+import AdminDiscounts from
+  '../features/admin/discounts/pages/AdminDiscounts';
 
 export default function AppRoutes() {
   return (
@@ -55,6 +58,11 @@ export default function AppRoutes() {
         <Route
           path="catalogo"
           element={<Catalog />}
+        />
+
+        <Route
+          path="carrinho"
+          element={<CartPage />}
         />
 
         <Route
@@ -115,6 +123,11 @@ export default function AppRoutes() {
             <Route
               path="perfumes"
               element={<AdminPerfumes />}
+            />
+
+            <Route
+              path="descontos"
+              element={<AdminDiscounts />}
             />
 
             <Route

@@ -74,8 +74,8 @@ export default function PerfumeForm({
 
           <PerfumeSidebar
             nome={perfume?.nome}
-            imagemPreview={form.imagemPreview}
-            imagemSelecionada={form.imagemSelecionada}
+            imagensPreview={form.imagensPreview}
+            imagensSelecionadas={form.imagensSelecionadas}
             destaque={form.destaque}
             disabled={form.isSaving}
             onSelecionarImagem={form.handleSelecionarImagem}

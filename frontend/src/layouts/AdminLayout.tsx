@@ -21,6 +21,7 @@ import {
   ShoppingBag,
   Wallet,
   AlertCircle,
+  Tag,
 } from 'lucide-react';
 
 import logo from '../assets/images/brand/oude-parfums.png';
@@ -41,6 +42,12 @@ const navigation = [
     path: '/admin/perfumes',
     icon: Package,
     end: false,
+  },
+  {
+    label: 'Descontos',
+    path: '/admin/descontos',
+    icon: Tag,
+    end: true,
   },
   {
     label: 'Estoque',

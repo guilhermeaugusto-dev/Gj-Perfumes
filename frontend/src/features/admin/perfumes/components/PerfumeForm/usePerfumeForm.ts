@@ -17,7 +17,7 @@ import {
 import {
   criarPerfume,
   atualizarPerfume,
-  enviarImagemPerfume,
+  enviarImagensPerfume,
   atualizarDestaquePerfume,
 } from '../../services/adminPerfumesApi';
 
@@ -32,6 +32,7 @@ export interface ImagemSelecionada {
 }
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+const MAX_IMAGES = 10;
 
 const FORMATOS_PERMITIDOS = [
   'image/jpeg',
@@ -48,6 +49,7 @@ export function usePerfumeForm(
 
   const isEditing = Boolean(perfume);
   const salvandoRef = useRef(false);
+  const imagemPreviewUrls = useRef(new Set<string>());
 
   const destaqueSalvo = useRef(
     perfume?.destaque ?? false,
@@ -60,11 +62,12 @@ export function usePerfumeForm(
     perfume?.destaque ?? false,
   );
 
-  const [imagemSalva, setImagemSalva] =
-    useState(perfume?.imagemUrl);
+  const [imagensSalvas, setImagensSalvas] = useState(
+    perfume?.imagensUrl ?? (perfume?.imagemUrl ? [perfume.imagemUrl] : []),
+  );
 
-  const [imagemSelecionada, setImagemSelecionada] =
-    useState<ImagemSelecionada | null>(null);
+  const [imagensSelecionadas, setImagensSelecionadas] =
+    useState<ImagemSelecionada[]>([]);
 
   const [error, setError] = useState(() => {
 
@@ -81,20 +84,14 @@ export function usePerfumeForm(
       : '';
   });
 
-  const imagemPreview =
-    imagemSelecionada?.previewUrl ?? imagemSalva;
-
-  /* Liberar memória da pré-visualização */
-
   useEffect(() => {
-
-    if (!imagemSelecionada) return;
-
-    const url = imagemSelecionada.previewUrl;
-
-    return () => URL.revokeObjectURL(url);
-
-  }, [imagemSelecionada]);
+    return () => {
+      for (const previewUrl of imagemPreviewUrls.current) {
+        URL.revokeObjectURL(previewUrl);
+      }
+      imagemPreviewUrls.current.clear();
+    };
+  }, []);
 
   /* Selecionar fotografia */
 
@@ -102,33 +99,61 @@ export function usePerfumeForm(
     event: ChangeEvent<HTMLInputElement>,
   ) {
 
-    const arquivo = event.target.files?.[0];
+    const arquivos = Array.from(event.target.files ?? []);
 
     event.target.value = '';
 
-    if (!arquivo) return;
+    if (arquivos.length === 0) return;
 
     setError('');
 
-    if (!FORMATOS_PERMITIDOS.includes(arquivo.type)) {
+    if (arquivos.some((arquivo) =>
+      !FORMATOS_PERMITIDOS.includes(arquivo.type)
+    )) {
       setError('Selecione uma imagem JPEG, PNG ou WebP.');
       return;
     }
 
-    if (arquivo.size === 0 || arquivo.size > MAX_IMAGE_SIZE) {
+    if (arquivos.some((arquivo) =>
+      arquivo.size === 0 || arquivo.size > MAX_IMAGE_SIZE
+    )) {
       setError('Selecione uma fotografia válida de até 5 MB.');
       return;
     }
 
-    setImagemSelecionada({
-      arquivo,
-      previewUrl: URL.createObjectURL(arquivo),
+    if (imagensSalvas.length + imagensSelecionadas.length + arquivos.length > MAX_IMAGES) {
+      setError(`O perfume pode ter até ${MAX_IMAGES} fotografias.`);
+      return;
+    }
+
+    const novasImagens = arquivos.map((arquivo) => {
+      const previewUrl = URL.createObjectURL(arquivo);
+      imagemPreviewUrls.current.add(previewUrl);
+
+      return {
+        arquivo,
+        previewUrl,
+      };
     });
+
+    setImagensSelecionadas((atuais) => [
+      ...atuais,
+      ...novasImagens,
+    ]);
 
   }
 
-  function cancelarImagem() {
-    setImagemSelecionada(null);
+  function cancelarImagem(index: number) {
+    const imagemRemovida = imagensSelecionadas[index];
+
+    if (imagemRemovida) {
+      URL.revokeObjectURL(imagemRemovida.previewUrl);
+      imagemPreviewUrls.current.delete(imagemRemovida.previewUrl);
+    }
+
+    setImagensSelecionadas((atuais) =>
+      atuais.filter((_, indice) => indice !== index)
+    );
     setError('');
   }
 
@@ -188,17 +213,21 @@ export function usePerfumeForm(
 
       etapa = 'fotografia';
 
-      if (imagemSelecionada) {
+      if (imagensSelecionadas.length > 0) {
 
         setIsUploading(true);
 
-        const imagemUrl = await enviarImagemPerfume(
+        const resultado = await enviarImagensPerfume(
           perfumeId,
-          imagemSelecionada.arquivo,
+          imagensSelecionadas.map((imagem) => imagem.arquivo),
         );
 
-        setImagemSalva(imagemUrl);
-        setImagemSelecionada(null);
+        setImagensSalvas(resultado.imagensUrl);
+        for (const imagem of imagensSelecionadas) {
+          URL.revokeObjectURL(imagem.previewUrl);
+          imagemPreviewUrls.current.delete(imagem.previewUrl);
+        }
+        setImagensSelecionadas([]);
         setIsUploading(false);
 
       }
@@ -287,8 +316,11 @@ export function usePerfumeForm(
     error,
     destaque,
     setDestaque,
-    imagemPreview,
-    imagemSelecionada,
+    imagensPreview: [
+      ...imagensSalvas,
+      ...imagensSelecionadas.map((imagem) => imagem.previewUrl),
+    ],
+    imagensSelecionadas,
     handleSelecionarImagem,
     cancelarImagem,
     handleSubmit,

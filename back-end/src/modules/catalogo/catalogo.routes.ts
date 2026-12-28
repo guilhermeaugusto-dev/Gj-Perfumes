@@ -20,8 +20,8 @@ router.get('/marcas', async (_req, res) => {
 
     res.status(200).json(marcas);
 
-  } catch {
-    console.error('Erro ao consultar marcas');
+  } catch (error) {
+    console.error('Erro ao consultar marcas:', error);
 
     res.status(500).json({
       message: 'Não foi possível consultar as marcas',
@@ -56,8 +56,8 @@ router.get('/', async (req, res) => {
 
     res.status(200).json(resultado);
 
-  } catch {
-    console.error('Erro ao consultar perfumes');
+  } catch (error) {
+    console.error('Erro ao consultar perfumes:', error);
 
     res.status(500).json({
       message: 'Não foi possível consultar os perfumes',
